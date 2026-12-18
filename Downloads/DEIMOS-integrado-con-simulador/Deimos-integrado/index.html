@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-dmx-theme="dark">
+<html lang="en" data-source-language="en" data-dmx-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,6 +20,8 @@
 
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="stylesheet" href="./css/styles.css" />
+  <script src="./js/i18n-dictionary.js"></script>
+  <script src="./js/i18n.js"></script>
 </head>
 <body class="dmx-body" data-dmx-nav-open="false">
 
@@ -47,10 +49,11 @@
       <img class="dmx-brand__mark" src="./assets/logo.png" alt="DEIMOS Logo" />
       <span class="dmx-brand__text">
         <span class="dmx-brand__name">DEIMOS</span>
-        <span class="dmx-brand__sub dmx-mono">Project</span>
+        <span class="dmx-brand__sub dmx-mono" data-i18n-ignore>Project</span>
       </span>
     </div>
     <div class="dmx-topbar__actions">
+      <select class="dmx-language-select dmx-language-select--mobile" data-deimos-language aria-label="Language"><option value="auto">Auto</option><option value="es">ES</option><option value="en">EN</option></select>
       <button class="dmx-theme-btn dmx-theme-btn--icon" id="dmx-theme-btn-mobile" type="button" aria-pressed="false" aria-label="Switch to light theme">
         <svg class="dmx-icon dmx-icon--sun" aria-hidden="true"><use href="#dmx-i-sun"/></svg>
         <svg class="dmx-icon dmx-icon--moon" aria-hidden="true"><use href="#dmx-i-moon"/></svg>
@@ -70,7 +73,7 @@
         <img class="dmx-brand__mark" src="./assets/logo.png" alt="DEIMOS Logo" />
         <span class="dmx-brand__text">
           <span class="dmx-brand__name">DEIMOS</span>
-          <span class="dmx-brand__sub dmx-mono">Project</span>
+          <span class="dmx-brand__sub dmx-mono" data-i18n-ignore>Project</span>
         </span>
       </div>
 
@@ -106,6 +109,8 @@
       </nav>
 
       <div class="dmx-sidebar__footer">
+        <label for="dmx-language-desktop" class="dmx-language-label dmx-mono">Language</label>
+        <select id="dmx-language-desktop" class="dmx-language-select" data-deimos-language aria-label="Language"><option value="auto">Automatic (browser)</option><option value="es">Español</option><option value="en">English</option></select>
         <button class="dmx-theme-btn" id="dmx-theme-btn-desktop" type="button" aria-pressed="false" aria-label="Switch to light theme">
           <svg class="dmx-icon dmx-icon--sun" aria-hidden="true"><use href="#dmx-i-sun"/></svg>
           <svg class="dmx-icon dmx-icon--moon" aria-hidden="true"><use href="#dmx-i-moon"/></svg>
