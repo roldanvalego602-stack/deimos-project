@@ -41,6 +41,9 @@ EXTS = {".html", ".htm", ".css", ".js", ".mjs", ".json", ".geojson", ".topojson"
         ".mp3", ".ogg", ".wav", ".mp4", ".webm", ".md", ".webmanifest"}
 
 def is_public(path):
+    # The app loads the standalone Cesium.js bundle, not the duplicate ESM entry.
+    if path.as_posix() == "mars-explorer/vendor/cesium/index.js":
+        return False
     if any(part.startswith(".") or part in BLOCK_DIRS for part in path.parts):
         return False
     if path.name in BLOCK_NAMES or path.suffix.lower() not in EXTS:

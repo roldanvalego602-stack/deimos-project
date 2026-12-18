@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const base = process.env.DEIMOS_TEST_SOURCE || path.resolve(__dirname, '../Downloads/DEIMOS-integrado-con-simulador/Deimos-integrado');
 const source = fs.readFileSync(path.join(base,'mars-explorer/js/map.js'),'utf8');
 async function simulate({webgl=true,token='test-token',library=true,failViewer=false,failData=false,partial=false,compact=false}={}) {
-  const elements=new Map(); let calls=0, released=false, destroyed=false, options;
+  const elements=new Map(), docEvents={}; let calls=0, released=false, destroyed=false, options, renders=0, resizes=0, stops=0;
   const element=id=>{
     if(!elements.has(id)) elements.set(id,{hidden:true,textContent:'',addEventListener(){},classList:{add(){}}});
     return elements.get(id);
@@ -15,7 +15,7 @@ async function simulate({webgl=true,token='test-token',library=true,failViewer=f
     matchMedia:()=>({matches:compact,addEventListener(){}}),
     marsLocations:[],
     document:{
-      body:{classList:{add(){}}},addEventListener(){},
+      body:{classList:{add(){}}},hidden:false,addEventListener(name,fn){docEvents[name]=fn},
       getElementById:element,
       createElement:()=>({getContext:()=>webgl?{getExtension:()=>({loseContext(){released=true}})}:null})
     },
@@ -25,7 +25,7 @@ async function simulate({webgl=true,token='test-token',library=true,failViewer=f
   if(library)ctx.Cesium={
     Ion:{},Ellipsoid:{},
     Viewer: function(_id, opts){calls++;options=opts;if(failViewer)throw Error('graphics failure');
-      return {zoomTo:async()=>true,clock:{onTick:{addEventListener(){}}},selectedEntityChanged:{addEventListener(){}},scene:{renderError:{addEventListener(){}},primitives:{add(){}}},canvas:{addEventListener(){}},isDestroyed:()=>destroyed,destroy(){destroyed=true}};
+      return {useDefaultRenderLoop:true,resize(){resizes++},zoomTo:async()=>true,clock:{onTick:{addEventListener(){}}},selectedEntityChanged:{addEventListener(){}},scene:{requestRender(){renders++},renderError:{addEventListener(){}},primitives:{add(){}}},canvas:{addEventListener(){}},isDestroyed:()=>destroyed,destroy(){destroyed=true}};
     },
     Cesium3DTileset:{fromIonAssetId:async()=>{if(failData)throw Error('test data error');return {};}}
   };
@@ -34,7 +34,11 @@ async function simulate({webgl=true,token='test-token',library=true,failViewer=f
   }
   vm.runInNewContext(source,ctx);
   await new Promise(resolve=>setImmediate(resolve));
-  return {status:ctx.window.DEIMOS_MAP_STATUS, calls, released, destroyed, options, elements, viewer:ctx.window.viewer, tileset:ctx.window.deimosTileset};
+  return {setVisible:v=>ctx.window.DEIMOS_MAP_SET_VISIBLE(v),
+    setTabHidden:value=>{ctx.document.hidden=value;docEvents.visibilitychange()},
+    attachStop:()=>{ctx.window.DEIMOS_VOICE_STOP=()=>stops++},
+    metrics:()=>({renders,resizes,stops}),
+    status:ctx.window.DEIMOS_MAP_STATUS, calls, released, destroyed, options, elements, viewer:ctx.window.viewer, tileset:ctx.window.deimosTileset};
 }
 (async()=>{
   let r=await simulate({library:false});assert.equal(r.status.errorCode,'library');assert.equal(r.calls,0);
@@ -44,6 +48,13 @@ async function simulate({webgl=true,token='test-token',library=true,failViewer=f
   r=await simulate({failData:true});assert.equal(r.status.errorCode,'connection');assert.equal(r.destroyed,true);
   r=await simulate();assert.equal(r.status.ready,true);assert.equal(r.status.failedModules,0);assert.equal(r.viewer.resolutionScale,1);
   r=await simulate({partial:true,compact:true});assert.equal(r.status.ready,true);assert.equal(r.status.failedModules,1);assert.equal(r.viewer.resolutionScale,.85);assert.equal(r.tileset.maximumScreenSpaceError,24);
-  console.log('PASS · 7 escenarios simulados de arranque, incluidos éxito y módulo parcial');
+  r.attachStop();
+  const prior=r.metrics();r.setVisible(false);
+  assert.equal(r.viewer.useDefaultRenderLoop,false);assert.equal(r.metrics().renders,prior.renders);
+  assert.equal(r.metrics().stops,prior.stops+1);
+  r.setTabHidden(true);r.setVisible(true);assert.equal(r.viewer.useDefaultRenderLoop,false);
+  r.setTabHidden(false);assert.equal(r.viewer.useDefaultRenderLoop,true);
+  assert(r.metrics().renders>prior.renders);assert(r.metrics().resizes>prior.resizes);
+  console.log('PASS · 7 escenarios de arranque y suspensión/reactivación del mapa');
 })().catch(error=>{console.error(error);process.exit(1)});
 

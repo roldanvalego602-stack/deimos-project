@@ -87,3 +87,7 @@ La sección **Noticias y cobertura** enlaza cuatro publicaciones de Facebook com
 
 Pruebas: `node tests/responsive.cjs`. Revisar también con un dispositivo táctil real en orientación vertical y horizontal: seleccionar regiones, capas, trazar/terminar expedición, conducir un rover, recolectar y crear bases; comprobar navegación, idioma y los tres temas.
 
+
+## Rendimiento — Fase 3
+
+El mapa conserva la escena al navegar, pero suspende su bucle de renderizado cuando no es visible. EVA suspende su bucle y limpia entradas retenidas; su HUD limita actualizaciones rutinarias a 10 Hz. El archivo ESM redundante de Cesium no se distribuye. Consulta [FASE3-PRELANZAMIENTO.md](FASE3-PRELANZAMIENTO.md) y ejecuta `node tests/performance.cjs`, `node tests/map-startup.cjs` y las pruebas de compilación antes de publicar.

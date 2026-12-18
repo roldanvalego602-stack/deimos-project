@@ -48,6 +48,30 @@ function showMapFailure(code, error) {
 document.getElementById("map-retry").addEventListener("click", () => window.location.reload());
 
 
+
+// Keep the loaded scene and route state, but stop rendering when it is not visible.
+let mapViewActive = true;
+function syncMapVisibility() {
+    const viewer = window.viewer;
+    const visible = mapViewActive && !document.hidden;
+    if (!visible) {
+        window.DEIMOS_VOICE_STOP?.();
+        window.DEIMOS_CLEAR_MAP_KEYS?.();
+        window.DEIMOS_PAUSE_LANDING?.();
+    }
+    if (!viewer || viewer.isDestroyed() || window.DEIMOS_MAP_STATUS?.errorCode) return;
+    viewer.useDefaultRenderLoop = visible;
+    if (visible) {
+        viewer.resize();
+        viewer.scene.requestRender();
+    }
+}
+window.DEIMOS_MAP_SET_VISIBLE = visible => {
+    mapViewActive = visible === true;
+    syncMapVisibility();
+};
+document.addEventListener("visibilitychange", syncMapVisibility);
+
 async function initMars() {
     if (typeof Cesium === "undefined") { showMapFailure("library"); return; }
     if (!hasWebGL2()) { showMapFailure("webgl"); return; }
@@ -76,6 +100,7 @@ async function initMars() {
         });
 
         window.viewer = viewer;
+        syncMapVisibility();
         const compact = matchMedia('(max-width: 760px), (pointer: coarse)');
         function setQuality(){ viewer.resolutionScale = compact.matches ? 0.85 : 1; if(window.deimosTileset) window.deimosTileset.maximumScreenSpaceError=compact.matches?24:16; }
         setQuality();
@@ -203,6 +228,7 @@ const modules = [
 
 
         window.DEIMOS_MAP_STATUS = { ready: true, failedModules };
+        syncMapVisibility();
         // INITIALIZATION REPORT
 
         if (failedModules === 0) {
@@ -231,6 +257,7 @@ const modules = [
 function enableKeyboardControls(viewer) {
 
     const keys = new Set();
+    window.DEIMOS_CLEAR_MAP_KEYS = () => keys.clear();
 
     const controls = [
         "w", "a", "s", "d", "q", "e",
@@ -412,3 +439,4 @@ if (closePanel) {
     });
 }
 initMars();
+

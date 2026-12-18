@@ -27,3 +27,6 @@ Referencias oficiales:
 - https://github.com/advisories
 
 Dictamen: NO-GO para publicación pública; implementación parcial de los hallazgos de seguridad y privacidad. Sin cambios en main, Cloudflare ni DNS.
+
+## Validación local posterior
+Diego mostró la configuración del token (assets:read, Mars 3644333, URLs restringidas a Quorumhex, DEIMOS y 127.0.0.1). Confirmó que todo funciona en la versión local a031d09. Quedan las verificaciones de revocación de tokens históricos, elección de terceros, dependencias y entorno final descritas arriba.

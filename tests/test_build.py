@@ -30,12 +30,16 @@ class BuildTests(unittest.TestCase):
 
     def test_preview_filters_and_replaces_token(self):
         self.write("mars-explorer/js/ion-config.js", "historical-token")
+        self.write("mars-explorer/vendor/cesium/index.js", "unused duplicate ESM")
+        self.write("mars-explorer/vendor/cesium/Workers/index.js", "worker fixture")
         self.write("mars-explorer/js/.env", "hidden")
         self.write("OneDrive/private.txt", "private")
         self.write("simulator/web/tests/example.js", "not public")
         builder.build(self.source, self.output, "", False, True)
         self.assertEqual((self.output / "mars-explorer/js/ion-config.js").read_text(), 'window.DEIMOS_ION_TOKEN = "";\n')
         self.assertFalse((self.output / "mars-explorer/js/.env").exists())
+        self.assertFalse((self.output / "mars-explorer/vendor/cesium/index.js").exists())
+        self.assertTrue((self.output / "mars-explorer/vendor/cesium/Workers/index.js").exists())
         self.assertFalse((self.output / "OneDrive").exists())
         headers = (self.output / "_headers").read_text()
         self.assertIn("object-src 'none'; form-action 'none'", headers)

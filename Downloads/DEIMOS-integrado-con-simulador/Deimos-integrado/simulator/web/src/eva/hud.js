@@ -17,6 +17,20 @@ function setBar(id, fraction, text, compactText = text) {
   }
 }
 
+// Limit routine DOM work to 10 Hz without limiting physics/input or urgent status changes.
+export function createHudUpdateGate(interval = 100) {
+  let last = -Infinity, previous;
+  return (now, state, extra) => {
+    const key = JSON.stringify([state.status, state.exhausted, extra.paused,
+      extra.blocked, extra.eventAlert?.text, extra.eventAlert?.level, extra.notice,
+      extra.interaction, extra.nearbyBase, extra.roverCount, extra.inventoryUsed]);
+    if (key === previous && now - last < interval) return false;
+    last = now;
+    previous = key;
+    return true;
+  };
+}
+
 export function createHud(cfg) {
   // Preferencias visuales locales: no modifican el estado de la campaña.
   const settings = $('ui-settings');
@@ -52,6 +66,7 @@ export function createHud(cfg) {
     $('r-rad').hidden = true;
   }
 
+  const shouldUpdate = createHudUpdateGate();
   return {
     // Muestra de dónde vienen los datos del terreno (procedural o DEM) y avisos de carga.
     setSource(source, notice = '') {
@@ -67,6 +82,7 @@ export function createHud(cfg) {
     },
 
     update(state, extra) {
+      if (!shouldUpdate(performance.now(), state, extra)) return;
       setBar('bar-o2', state.oxygen / a.oxygenMinutes, `${Math.ceil(state.oxygen)} min de aire`, `${Math.ceil(state.oxygen)} min`);
       setBar('bar-stamina', state.stamina / a.staminaMax, state.exhausted ? 'Agotado' : `${Math.round(state.stamina)}%`);
       const tempFrac = (state.suitTempC - a.suitTempMinC) / (a.suitTempStartC - a.suitTempMinC);
@@ -151,3 +167,4 @@ export function createHud(cfg) {
     },
   };
 }
+

@@ -1,5 +1,5 @@
 // Arranque del modo EVA: carga la configuración, crea el HUD y lanza Phaser.
-import { createHud } from './hud.js?v=mobile2';
+import { createHud } from './hud.js?v=perf1';
 import { EvaScene } from './scene.js?v=mobile2';
 import { createEvaInput } from './touch-input.js?v=mobile2';
 import { loadTerrain } from './terrain.js';
@@ -78,12 +78,26 @@ async function boot() {
   game.scene.add('eva', EvaScene, true);
 
   hud.onRestart(() => { touch.clear(); game.scene.getScene('eva').scene.restart(); });
-  // Suspend the game loop while the parent switches to another module.
+  // Suspend the game loop while the parent switches modules or the tab is hidden.
+  let viewActive = window.parent === window || window.parent.DEIMOS?.getCurrentView() === 'survival-simulator';
+  const syncVisibility = () => {
+    if (!game.isRunning) return;
+    const visible = viewActive && !document.hidden;
+    if (!visible) {
+      touch.clear();
+      game.scene.keys?.eva?.input?.keyboard?.resetKeys?.();
+      game.loop.sleep();
+    } else if (game.loop.running === false) game.loop.wake();
+  };
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== window.parent || event.data?.type !== 'deimos:eva-visible') return;
-    if (event.data.visible) game.loop.wake(); else { touch.clear(); game.loop.sleep(); }
+    viewActive = event.data.visible === true;
+    syncVisibility();
   });
-  if (window.parent !== window && window.parent.DEIMOS?.getCurrentView() !== 'survival-simulator') game.loop.sleep();
+  document.addEventListener('visibilitychange', syncVisibility);
+  // If Phaser has not started the loop yet, recheck once its boot completes.
+  game.events.once('ready', () => queueMicrotask(syncVisibility));
+  syncVisibility();
 }
 
 boot().catch((err) => {
@@ -92,3 +106,4 @@ boot().catch((err) => {
   box.hidden = false;
   box.textContent = err.message;
 });
+

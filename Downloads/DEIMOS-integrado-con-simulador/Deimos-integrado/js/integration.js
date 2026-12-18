@@ -7,13 +7,14 @@
   const simMount = api.clearPlaceholder('survival-simulator');
   function status(id, text) { document.querySelectorAll('[data-dmx-module-status="'+id+'"]').forEach(e=>e.textContent=text); }
   status('mars-explorer','Ready'); status('survival-simulator','Integrated'); status('mission-archives','Integrated');
-  let mapFrame, archiveFrame;
+  let mapFrame, archiveFrame, lastMapState;
   const bar=document.createElement('div'); bar.className='integration-toolbar';
   bar.innerHTML='<button class="dmx-btn dmx-btn--ghost" id="connect-map">Reload map</button><button class="dmx-btn dmx-btn--ghost" id="map-fullscreen">Full screen</button><a class="dmx-btn dmx-btn--ghost" href="./mars-explorer/index.html?v=mapmobile3" target="_blank" rel="noopener">Open separately</a><span id="map-connection" role="status">Map ready to launch</span>';
   mapMount.before(bar);
   function launchMap() {
-    if(mapFrame) mapFrame.remove();
-    mapFrame=document.createElement('iframe'); mapFrame.className='integration-frame map-frame'; mapFrame.title='Mars Explorer and Project voice assistant'; mapFrame.allow='microphone; fullscreen'; mapFrame.allowFullscreen=true; mapFrame.src='./mars-explorer/index.html?v=mapmobile3'; mapMount.append(mapFrame); $('map-connection').textContent='Connecting to Mars…'; status('mars-explorer','Connecting');
+    if(mapFrame){mapWindow()?.DEIMOS_MAP_SET_VISIBLE?.(false);mapFrame.remove();}
+    lastMapState=null;
+    mapFrame=document.createElement('iframe'); mapFrame.className='integration-frame map-frame'; mapFrame.title='Mars Explorer and Project voice assistant'; mapFrame.allow='microphone; fullscreen'; mapFrame.allowFullscreen=true; mapFrame.src='./mars-explorer/index.html?v=mapmobile3'; mapFrame.addEventListener('load',syncVisibility); mapMount.append(mapFrame); $('map-connection').textContent='Connecting to Mars…'; status('mars-explorer','Connecting');
   }
   $('connect-map').onclick=launchMap;
   $('map-fullscreen').onclick=()=>{ if(document.fullscreenElement) document.exitFullscreen(); else mapMount.requestFullscreen?.().catch(()=>{}); };
@@ -26,13 +27,35 @@
   const simBar=document.createElement('div'); simBar.className='integration-toolbar';
   simBar.innerHTML='<button class="dmx-btn dmx-btn--ghost" id="sim-reload">Reload simulator</button><button class="dmx-btn dmx-btn--ghost" id="sim-fullscreen">Full screen</button><a class="dmx-btn dmx-btn--ghost" href="./simulator/web/eva.html?v=mobile2" target="_blank" rel="noopener">Open separately</a><span> EVA training · independent simulation</span>';
   simMount.before(simBar);
-  function loadSim(){if(simFrame)return; simFrame=document.createElement('iframe'); simFrame.className='integration-frame sim-frame'; simFrame.title='EVA Mars survival simulator'; simFrame.allowFullscreen=true; simFrame.src='./simulator/web/eva.html?v=mobile2'; simMount.append(simFrame);}
+  function loadSim(){if(simFrame)return; simFrame=document.createElement('iframe'); simFrame.className='integration-frame sim-frame'; simFrame.title='EVA Mars survival simulator'; simFrame.allowFullscreen=true; simFrame.src='./simulator/web/eva.html?v=mobile2'; simFrame.addEventListener('load',syncVisibility); simMount.append(simFrame);}
   $('sim-reload').onclick=()=>{simFrame?.remove();simFrame=null;loadSim();};
   $('sim-fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else simMount.requestFullscreen?.().catch(()=>{});};
   window.addEventListener('message',e=>{if(e.origin===location.origin && e.source===simFrame?.contentWindow && e.data?.type==='deimos:eva-back') api.navigateTo('mars-explorer');});
-  function viewChanged(view){if(view==='mars-explorer'){if(!mapFrame)launchMap(); setTimeout(()=>mapWindow()?.viewer?.resize(),150);}else{mapWindow()?.DEIMOS_VOICE_STOP?.();} if(view==='mission-archives')loadArchive(); if(view==='survival-simulator'){loadSim();simFrame.contentWindow?.postMessage({type:'deimos:eva-visible',visible:true},location.origin);}else if(simFrame){simFrame.contentWindow?.postMessage({type:'deimos:eva-visible',visible:false},location.origin);}}
+  function syncVisibility(){
+    const view=api.getCurrentView();
+    const visible=!document.hidden;
+    mapWindow()?.DEIMOS_MAP_SET_VISIBLE?.(visible&&view==='mars-explorer');
+    if(simFrame) simFrame.contentWindow?.postMessage({type:'deimos:eva-visible',visible:visible&&view==='survival-simulator'},location.origin);
+  }
+  function viewChanged(view){
+    if(view==='mars-explorer'&&!mapFrame)launchMap();
+    if(view==='mission-archives')loadArchive();
+    if(view==='survival-simulator')loadSim();
+    syncVisibility();
+  }
   document.addEventListener('deimos:viewchange',e=>viewChanged(e.detail.view));
-  setInterval(()=>{if(mapFrame){const w=mapWindow(), state=w?.DEIMOS_MAP_STATUS; if(state?.ready){$('map-connection').textContent=state.failedModules?`${state.failedModules} module(s) need attention`:'Mars Explorer online';status('mars-explorer',state.failedModules?'Partial':'Integrated');}else if(state?.error){const messages={webgl:'WebGL 2 unavailable',renderer:'3D renderer unavailable',token:'Cesium token required',connection:'Mars data unavailable',library:'CesiumJS unavailable'}; $('map-connection').textContent=messages[state.errorCode]||'Cesium connection failed. Verify token and internet.';status('mars-explorer','Connection failed');}}},1000);
+  document.addEventListener('visibilitychange',syncVisibility);
+  setInterval(()=>{
+    if(!mapFrame||document.hidden||api.getCurrentView()!=='mars-explorer')return;
+    const state=mapWindow()?.DEIMOS_MAP_STATUS;
+    if(!state)return;
+    const key=JSON.stringify([state.ready,state.failedModules,state.errorCode]);
+    if(key===lastMapState)return;
+    lastMapState=key;
+    if(state.ready){$('map-connection').textContent=state.failedModules?`${state.failedModules} module(s) need attention`:'Mars Explorer online';status('mars-explorer',state.failedModules?'Partial':'Integrated');}
+    else if(state.error){const messages={webgl:'WebGL 2 unavailable',renderer:'3D renderer unavailable',token:'Cesium token required',connection:'Mars data unavailable',library:'CesiumJS unavailable'}; $('map-connection').textContent=messages[state.errorCode]||'Cesium connection failed. Verify token and internet.';status('mars-explorer','Connection failed');}
+  },1000);
   viewChanged(api.getCurrentView());
 })();
+
 

@@ -241,6 +241,8 @@ function enableLandingAssessment() {
         timer = null;
     }
 
+    window.DEIMOS_PAUSE_LANDING = pauseLanding;
+
     function resetLanding() {
 
         pauseLanding();
@@ -382,3 +384,4 @@ function enableLandingAssessment() {
         "DEIMOS: Landing Assessment initialized."
     );
 }
+
