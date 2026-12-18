@@ -42,3 +42,11 @@ La compilación de producción se bloquea si falta aprobación o token. Los domi
 Sólo se copian los HTML y directorios públicos de los tres módulos, los recursos de la interfaz y licencias de bibliotecas. No se despliegan el árbol OneDrive, datos de desarrollo, repositorio Git ni scripts internos. Se detectan objetos Git LFS no materializados y archivos que excedan el límite de tamaño.
 
 Referencias: [Cloudflare Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/), [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), [Cesium ion access tokens](https://cesium.com/learn/ion/cesium-ion-access-tokens/).
+
+## Idioma de la interfaz
+
+El selector **Automático / Español / English** de Mission Control usa los idiomas preferidos por el navegador y guarda la elección en `localStorage`. El idioma se comunica a los módulos incrustados y ajusta inicialmente el reconocimiento de voz. Se traducen la interfaz principal, los controles del mapa y los textos de los paneles locales; los contenidos narrativos originales del archivo y algunos mensajes de EVA, textos de gráficas y proveedores externos todavía requieren una revisión de traducción completa. No se utiliza ningún traductor en línea.
+
+`node tests/i18n.cjs` comprueba la resolución de idioma, traducciones y carga de los scripts. Para el navegador real, revisar las dos opciones y el modo automático, en escritorio y móvil.
+
+El archivo RAD CSV se incluye ahora en el paquete. El dataset MOLA `.img` de 129,761,280 bytes no forma parte del paquete estático; requiere una estrategia de alojamiento aparte antes de verificar el análisis MOLA.
