@@ -509,3 +509,17 @@ body {
 #voice-crosshair::before,#voice-crosshair::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#22d3ee99;}
 #voice-crosshair::before{width:35px;height:1px;}
 #voice-crosshair::after{width:1px;height:35px;}
+
+
+/* The host stays usable when this device cannot render Mars in 3D. */
+.map-failure[hidden], .map-failure a[hidden] { display: none !important; }
+.map-failure { position: absolute; inset: 0; z-index: 300; box-sizing: border-box; display: grid; place-items: center; overflow: auto; padding: 24px; background: radial-gradient(ellipse at 50% 35%, #17353c 0%, #08181e 55%, #030c12 100%); color: #d8eef0; }
+.map-failure-card { width: min(100%, 520px); box-sizing: border-box; padding: clamp(20px, 5vw, 36px); border: 1px solid #28555c; border-radius: 12px; background: rgba(4, 19, 25, .92); box-shadow: 0 16px 60px #0006; }
+.map-failure-card h2 { font-size: clamp(20px, 4vw, 26px); line-height: 1.25; color: #ecfcff; margin: 12px 0; }
+.map-failure-card p { margin: 0 0 20px; line-height: 1.65; color: #a8c7cb; font-size: 14px; }
+.map-failure-kicker { font: 12px monospace; color: #70c8d2; letter-spacing: .1em; }
+.map-failure-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.map-failure-actions button, .map-failure-actions a { display: inline-flex; padding: 11px 15px; align-items: center; text-decoration: none; border: 1px solid #36727e; border-radius: 6px; font: inherit; font-size: 14px; cursor: pointer; color: #ddfaff; background: #113039; }
+.map-failure-actions :focus-visible { outline: 2px solid #86edff; outline-offset: 3px; }
+.map-failure-card .map-failure-note { margin: 22px 0 0; font-size: 12px; }
+.map-unavailable :is(#science-layers, #voice-control, #voice-crosshair, #region-panel, #open-mission, #mission-panel, .mission-header) { display: none !important; }
