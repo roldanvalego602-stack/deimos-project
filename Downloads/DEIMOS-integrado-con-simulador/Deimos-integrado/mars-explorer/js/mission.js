@@ -211,27 +211,11 @@ function enableMissionPlanner(viewer, tileset) {
                     Number.POSITIVE_INFINITY
             },
 
-            label: {
-
-                text: number === 1
-                    ? "HABITAT"
-                    : `WP-${number - 1}`,
-
-                font: "12px monospace",
-                fillColor: Cesium.Color.WHITE,
-
-                pixelOffset:
-                    new Cesium.Cartesian2(0, -22),
-
-                outlineColor: Cesium.Color.BLACK,
-                outlineWidth: 3,
-
-                style:
-                    Cesium.LabelStyle.FILL_AND_OUTLINE,
-
-                disableDepthTestDistance:
-                    Number.POSITIVE_INFINITY
-            }
+            label: window.DEIMOS_MAP_LABELS.create(
+                Cesium,
+                number === 1 ? "HABITAT" : `WP-${number - 1}`,
+                "waypoint"
+            )
 
         });
 
