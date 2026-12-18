@@ -20,7 +20,8 @@
 
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="stylesheet" href="./css/styles.css" />
-  <script src="./js/i18n-dictionary.js"></script>
+  <link rel="stylesheet" href="./css/team.css" />
+  <script src="./js/i18n-dictionary.js?v=team1"></script>
   <script src="./js/i18n.js"></script>
 </head>
 <body class="dmx-body" data-dmx-nav-open="false">
@@ -30,6 +31,7 @@
     <symbol id="dmx-i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
     <symbol id="dmx-i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
     <symbol id="dmx-i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></symbol>
+    <symbol id="dmx-i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 4v2"/></symbol>
     <symbol id="dmx-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
     <symbol id="dmx-i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="dmx-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
@@ -103,6 +105,11 @@
           <li>
             <button class="dmx-nav__btn" type="button" data-dmx-nav="about-mission">
               <svg class="dmx-icon" aria-hidden="true"><use href="#dmx-i-info"/></svg> About Mission <span class="dmx-nav__code" aria-hidden="true">04</span>
+            </button>
+          </li>
+          <li>
+            <button class="dmx-nav__btn" type="button" data-dmx-nav="our-team">
+              <svg class="dmx-icon" aria-hidden="true"><use href="#dmx-i-team"/></svg> About us <span class="dmx-nav__code" aria-hidden="true">05</span>
             </button>
           </li>
         </ul>
@@ -342,12 +349,7 @@
             <span class="dmx-eyebrow dmx-mono">Credits</span>
             <h2>Team ORBITRON V2</h2>
             <p>DEIMOS is a collective project developed for NASA Space Apps Challenge 2026. Every module is part of the team’s shared work. Quorumhex provides web hosting for this demonstration; it does not replace the original team’s authorship.</p>
-            <ul class="dmx-credits">
-              <li><span class="dmx-mono">Mission Control</span><strong>ORBITRON V2 · Interface and integration</strong></li>
-              <li><span class="dmx-mono">Mars Explorer</span><strong>ORBITRON V2 · Mapping team</strong></li>
-              <li><span class="dmx-mono">Survival Simulator</span><strong>ORBITRON V2 · Simulation team</strong></li>
-              <li><span class="dmx-mono">Mission Archives</span><strong>ORBITRON V2 · Archives team</strong></li>
-            </ul>
+            <button class="dmx-btn dmx-btn--ghost" type="button" data-dmx-nav="our-team">Meet ORBITRON V2 <svg class="dmx-icon" aria-hidden="true"><use href="#dmx-i-arrow"/></svg></button>
           </article>
         </div>
 
@@ -372,6 +374,65 @@
         </section>
       </section>
 
+      <section class="dmx-view dmx-team" data-dmx-view="our-team" aria-labelledby="dmx-title-team" hidden>
+        <header class="dmx-panel dmx-team__hero">
+          <div>
+            <span class="dmx-eyebrow dmx-mono">About us · NASA Space Apps Challenge 2026</span>
+            <h1 class="dmx-view__title" id="dmx-title-team" tabindex="-1" data-dmx-heading>ORBITRON V2</h1>
+            <p class="dmx-view__lead">The team behind DEIMOS PROJECT. A collaborative exploration of Mars, built through interface design, cartography, simulation and storytelling.</p>
+          </div>
+          <div class="dmx-team__identity">
+            <img src="./assets/logo.png" alt="DEIMOS Logo" width="104" height="104" />
+          </div>
+        </header>
+
+        <section class="dmx-team__section" aria-labelledby="dmx-team-people">
+          <div class="dmx-section-head"><h2 id="dmx-team-people">Meet the team</h2></div>
+          <p class="dmx-team__pending" id="dmx-team-roster-pending">Individual names and contributions will be added once confirmed by the team.</p>
+          <div id="dmx-team-roster" class="dmx-team__roster"></div>
+          <h3 class="dmx-team__subheading">Areas of contribution</h3>
+          <div class="dmx-team__areas">
+            <article class="dmx-panel dmx-team__area"><svg class="dmx-icon" aria-hidden="true"><use href="#dmx-i-control"/></svg>
+              <h3>Mission Control</h3><p>Experience design, navigation, the visual identity and integration of the three modules.</p>
+            </article>
+            <article class="dmx-panel dmx-team__area"><svg class="dmx-icon" aria-hidden="true"><use href="#dmx-i-globe"/></svg>
+              <h3>Mars Explorer</h3><p>Planetary mapping, scientific layers and expedition planning.</p>
+            </article>
+            <article class="dmx-panel dmx-team__area"><svg class="dmx-icon" aria-hidden="true"><use href="#dmx-i-pulse"/></svg>
+              <h3>Survival Simulator</h3><p>Interactive EVA mechanics, resources, rovers, bases and survival systems.</p>
+            </article>
+            <article class="dmx-panel dmx-team__area"><svg class="dmx-icon" aria-hidden="true"><use href="#dmx-i-archive"/></svg>
+              <h3>Mission Archives</h3><p>Historical research, robotic missions and interactive visual narratives.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="dmx-team__section" aria-labelledby="dmx-team-process">
+          <div class="dmx-section-head"><div><h2 id="dmx-team-process">Behind the project</h2><p>Photographs, screenshots and moments from the development process.</p></div></div>
+          <div class="dmx-panel dmx-team__gallery-empty" id="dmx-team-gallery-pending">
+            <span class="dmx-team__gallery-mark" aria-hidden="true"><svg class="dmx-icon"><use href="#dmx-i-archive"/></svg></span>
+            <p>The original development photographs are being collected and reviewed by the team.</p>
+          </div>
+          <div id="dmx-team-gallery" class="dmx-team__gallery"></div>
+          <dialog class="dmx-team__lightbox" id="dmx-team-lightbox" aria-labelledby="dmx-team-lightbox-title">
+            <div class="dmx-team__lightbox-top"><h2 id="dmx-team-lightbox-title">Project gallery</h2><button class="dmx-btn dmx-btn--ghost" id="dmx-gallery-close" type="button">Close</button></div>
+            <figure><img id="dmx-gallery-image" alt="" /><figcaption id="dmx-gallery-caption"></figcaption></figure>
+            <div class="dmx-team__lightbox-controls">
+              <button class="dmx-btn dmx-btn--ghost" id="dmx-gallery-prev" type="button">Previous photo</button>
+              <span id="dmx-gallery-count" aria-live="polite"></span>
+              <button class="dmx-btn dmx-btn--ghost" id="dmx-gallery-next" type="button">Next photo</button>
+            </div>
+          </dialog>
+        </section>
+
+        <section class="dmx-panel dmx-team__thanks" aria-labelledby="dmx-team-thanks">
+          <h2 id="dmx-team-thanks">Acknowledgements</h2>
+          <p>Thank you to everyone who contributed ideas, time, feedback and support to the creation of this educational project.</p>
+          <ul id="dmx-team-thanks-list"></ul>
+          <p>DEIMOS is the collective work of ORBITRON V2. Quorumhex provides hosting for the demonstration and does not replace the authorship of the original team.</p>
+        </section>
+      </section>
+
       <footer class="dmx-footer dmx-mono">
         <span>DEIMOS PROJECT · ORBITRON V2</span>
         <span>NASA Space Apps Challenge <span id="dmx-year">2026</span></span>
@@ -380,7 +441,9 @@
   </div>
 
   <script src="./js/theme.js"></script>
-  <script src="./js/navigation.js"></script>
+  <script src="./js/navigation.js?v=team1"></script>
   <script src="./js/integration.js"></script>
+  <script src="./js/team-data.js"></script>
+  <script src="./js/team.js"></script>
 </body>
 </html>
