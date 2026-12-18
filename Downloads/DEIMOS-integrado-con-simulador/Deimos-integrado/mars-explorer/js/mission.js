@@ -169,35 +169,57 @@ function enableMissionPlanner(viewer, tileset) {
 
         if (!coordinates) return;
 
+        appendWaypoint(position, coordinates, "surface", status);
+    }
+
+    function appendWaypoint(position, coordinates, source, feedback) {
         if (waypoints.length >= 20) {
 
-            status.textContent =
+            feedback.textContent =
                 "Maximum of 20 waypoints reached.";
 
             return;
         }
 
-        if (
-            waypoints.length &&
-            surfaceDistance(
-                waypoints[waypoints.length - 1].coordinates,
-                coordinates
-            ) < 1
-        ) return;
+        if (waypoints.length) {
+            let distance;
+            try { distance=surfaceDistance(waypoints[waypoints.length-1].coordinates, coordinates); }
+            catch (_) { distance=NaN; }
+            if (!Number.isFinite(distance)) { feedback.textContent="The two coordinates cannot form a supported route segment."; return false; }
+            if (distance < 1) { feedback.textContent="Waypoint is too close to the preceding point."; return false; }
+        }
 
         waypoints.push({
             position: position.clone(),
-            coordinates: coordinates.clone()
+            coordinates: coordinates.clone(),
+            source
         });
 
         createMarker(position, waypoints.length);
 
         routeChanged();
 
-        status.textContent =
+        feedback.textContent =
             `Waypoint ${waypoints.length} registered.`;
+        return true;
     }
 
+
+    const manualButton = el("manual-add-waypoint");
+    manualButton?.addEventListener("click", () => {
+        const latInput = el("manual-latitude"), lonInput = el("manual-longitude");
+        const feedback = el("manual-waypoint-status");
+        const lat = latInput.valueAsNumber, lon = lonInput.valueAsNumber;
+        if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+            feedback.textContent = "Enter valid latitude and longitude.";
+            (!Number.isFinite(lat) || lat < -90 || lat > 90 ? latInput : lonInput).focus();
+            return;
+        }
+        const position = Cesium.Cartesian3.fromDegrees(lon, lat, 0, ellipsoid);
+        const coordinates = ellipsoid.cartesianToCartographic(position);
+        if (!coordinates) { feedback.textContent = "Coordinates could not be converted."; return; }
+        appendWaypoint(position, coordinates, "reference", feedback);
+    });
 
     // CREATE WAYPOINT MARKER
 
@@ -324,7 +346,8 @@ window.DEIMOS_MISSION = {
                     point.coordinates.longitude
                 ),
 
-                height: point.coordinates.height,
+                height: point.source === "reference" ? null : point.coordinates.height,
+                source: point.source,
 
                 position: point.position.clone()
 
@@ -441,6 +464,7 @@ window.DEIMOS_MISSION = {
                 return `
                     <p>
                         ${index === 0 ? "HABITAT" : "WP-" + index}
+                        ${point.source === "reference" ? '<small>Reference coordinate (no measured elevation)</small>' : ""}
                         <br>
                         LAT: ${lat.toFixed(5)}°
                         <br>

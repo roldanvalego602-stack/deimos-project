@@ -2,13 +2,15 @@
 (function (root) {
   'use strict';
   const KEY = 'deimos-accessibility-v1';
-  const defaults = Object.freeze({ size: 100, contrast: false, readable: false, spacing: false, links: false, focus: false, motion: 'system' });
+  const defaults = Object.freeze({ size: 100, contrast: false, readable: false, spacing: false, links: false, focus: false, motion: 'system', comfort: 'off', decor: false, symbols: false, simplified: false, tapMove: false, pace: 'normal' });
   const normalize = value => {
     const v = value && typeof value === 'object' ? value : {};
     return {
       size: [100, 115, 130, 150].includes(v.size) ? v.size : 100,
       contrast: v.contrast === true, readable: v.readable === true, spacing: v.spacing === true,
-      links: v.links === true, focus: v.focus === true, motion: v.motion === 'reduce' ? 'reduce' : 'system'
+      links: v.links === true, focus: v.focus === true, motion: v.motion === 'reduce' ? 'reduce' : 'system',
+      comfort: ['off','soft','warm'].includes(v.comfort) ? v.comfort : 'off', decor: v.decor === true,
+      symbols: v.symbols === true, simplified: v.simplified === true, tapMove: v.tapMove === true, pace: ['slow','normal','fast'].includes(v.pace) ? v.pace : 'normal'
     };
   };
   const parse = value => { try { return normalize(JSON.parse(value)); } catch (_) { return normalize(null); } };
@@ -27,7 +29,8 @@
     prefs = normalize(value);
     html.dataset.a11ySize = String(prefs.size);
     html.style.setProperty('--deimos-text-scale', String(prefs.size / 100));
-    for (const key of ['contrast','readable','spacing','links','focus']) html.toggleAttribute('data-a11y-' + key, prefs[key]);
+    for (const key of ['contrast','readable','spacing','links','focus','decor','symbols','simplified','tapMove']) html.toggleAttribute('data-a11y-' + key, prefs[key]);
+    html.dataset.a11yComfort = prefs.comfort;
     html.toggleAttribute('data-a11y-motion', prefs.motion === 'reduce' || media.matches);
     if (persist) try { root.localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (_) {}
     doc.querySelectorAll('[data-a11y-setting]').forEach(el => {

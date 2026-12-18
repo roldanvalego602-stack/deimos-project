@@ -20,6 +20,28 @@
   $('map-fullscreen').onclick=()=>{ if(document.fullscreenElement) document.exitFullscreen(); else mapMount.requestFullscreen?.().catch(()=>{}); };
   function mapWindow(){return mapFrame?.contentWindow;}
   function loaded(){return !!mapWindow()?.DEIMOS_MAP_STATUS?.ready;}
+  const regionSelect=$('region-directory-select'), regionInfo=$('region-directory-info'), regionStatus=$('region-directory-status');
+  if(regionSelect && typeof marsLocations !== 'undefined'){
+    for(const region of marsLocations){const option=document.createElement('option');option.value=region.id;option.textContent=region.name;regionSelect.append(option);}
+    function describeRegion(){
+      const r=marsLocations.find(item=>item.id===regionSelect.value);if(!r)return;
+      regionInfo.replaceChildren();
+      for(const text of [r.name,r.category,r.description,'Latitude: '+r.lat+'°','Longitude: '+r.lon+'°']){
+        const item=document.createElement('p');item.textContent=text;regionInfo.appendChild(item);
+      }
+      regionStatus.textContent='';
+    }
+    regionSelect.addEventListener('change',describeRegion);
+    $('region-directory-open').addEventListener('click',()=>{
+      if(!loaded()){regionStatus.textContent='Map unavailable. Region details remain available above.';return;}
+      const w=mapWindow(), region=w.viewer?.entities.getById(regionSelect.value);
+      if(!region){regionStatus.textContent='Map unavailable. Region details remain available above.';return;}
+      w.viewer.selectedEntity=undefined;
+      w.viewer.selectedEntity=region;
+      regionStatus.textContent='Region selected on map.';
+    });
+    describeRegion();
+  }
   function openOperations(page){api.navigateTo('mars-explorer'); if(!loaded()){ $('map-connection').textContent='Connect the map first.'; return; } const w=mapWindow(); const doc=w.document; if(doc.getElementById('mission-panel')?.hidden)doc.getElementById('open-mission')?.click(); w.DEIMOS_DASHBOARD?.openTab('operations'); w.DEIMOS_OPERATIONS?.openPage(page);}
   // Archive: one persistent frame, isolated original styles.
   function loadArchive(){if(archiveFrame)return; archiveFrame=document.createElement('iframe'); archiveFrame.className='integration-frame archive-frame'; archiveFrame.title='Interactive Mars mission archives'; archiveFrame.src='./mission-archives/index.html'; archiveMount.append(archiveFrame);}
@@ -38,6 +60,7 @@
     if(simFrame) simFrame.contentWindow?.postMessage({type:'deimos:eva-visible',visible:visible&&view==='survival-simulator'},location.origin);
   }
   function viewChanged(view){
+    if(view!=='mission-archives')archiveFrame?.contentWindow?.DEIMOSReading?.stop();
     if(view==='mars-explorer'&&!mapFrame)launchMap();
     if(view==='mission-archives')loadArchive();
     if(view==='survival-simulator')loadSim();

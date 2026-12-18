@@ -40,6 +40,6 @@ for (const f of ['map.js','mission.js','comparison.js']) {
     assert.match(contents,/billboard:\s*window\.DEIMOS_MAP_LABELS\.createBillboard/);
     assert.doesNotMatch(contents,/label:\s*window\.DEIMOS_MAP_LABELS\.create/);
 }
-assert.match(fs.readFileSync(path.join(root,'index.html'),'utf8'),/js\/map-labels\.js\?v=a11y2/);
+assert.match(fs.readFileSync(path.join(root,'index.html'),'utf8'),/js\/map-labels\.js\?v=a11y3/);
 console.log('PASS · texturas 3x, caché, coordenadas, oclusión y conexión de las tres etiquetas');
 

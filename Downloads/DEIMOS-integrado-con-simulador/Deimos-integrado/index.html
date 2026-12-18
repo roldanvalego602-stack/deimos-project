@@ -21,10 +21,10 @@
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="stylesheet" href="./css/styles.css?v=a11y2" />
   <link rel="stylesheet" href="./css/team.css?v=a11y2" />
-  <script src="./js/i18n-dictionary.js?v=a11y2"></script>
+  <script src="./js/i18n-dictionary.js?v=a11y3"></script>
   <script src="./js/i18n.js?v=a11y1"></script>
-  <link rel="stylesheet" href="./css/accessibility.css?v=a11y2">
-  <script src="./js/accessibility.js?v=a11y2"></script>
+  <link rel="stylesheet" href="./css/accessibility.css?v=a11y3">
+  <script src="./js/accessibility.js?v=a11y3"></script>
 </head>
 <body class="dmx-body" data-dmx-nav-open="false">
 
@@ -242,6 +242,16 @@
           <p class="dmx-view__lead">Interactive map of the Martian surface. Explore NASA datasets, plan expeditions and operate PROJECT voice navigation.</p>
         </header>
 
+        <details class="dmx-panel a11y-region-directory" id="deimos-region-directory">
+          <summary>Explore regions without the map</summary>
+          <p>Browse scientific locations and their coordinates, even if the 3D map is unavailable.</p>
+          <label for="region-directory-select">Region</label>
+          <select id="region-directory-select"></select>
+          <div id="region-directory-info" aria-live="polite"></div>
+          <p data-a11y-symbol-legend>S: Scientific exploration · V: Volcanic geology · T: Topography · R: Potential resources</p>
+          <button class="dmx-btn dmx-btn--ghost" id="region-directory-open" type="button">Locate on map</button>
+          <p id="region-directory-status" role="status"></p>
+        </details>
         <div class="dmx-panel dmx-panel--hud">
           <div class="dmx-panel__bar dmx-mono">
             <span class="dmx-panel__bar-title"><svg class="dmx-icon" aria-hidden="true"><use href="#dmx-i-globe"/></svg> Surface map</span>
@@ -322,6 +332,7 @@
           <h1 class="dmx-view__title" id="dmx-title-about" tabindex="-1" data-dmx-heading>About DEIMOS PROJECT</h1>
           <p class="dmx-view__lead">DEIMOS PROJECT is a Mars exploration and mission planning platform created by ORBITRON V2 for the NASA Space Apps Challenge 2026.</p>
         </header>
+        <div class="a11y-reading-tools" data-read-view><button type="button" class="dmx-btn dmx-btn--ghost" data-read-start>Read aloud</button><button type="button" class="dmx-btn dmx-btn--ghost" data-read-stop>Stop reading</button><span role="status" data-read-status></span><small>Uses your browser’s speech service; availability and processing depend on the browser.</small></div>
 
         <div class="dmx-about">
           <article class="dmx-panel dmx-about__block">
@@ -389,6 +400,7 @@
             <img src="./assets/logo.png" alt="DEIMOS Logo" width="104" height="104" />
           </div>
         </header>
+        <div class="a11y-reading-tools" data-read-view><button type="button" class="dmx-btn dmx-btn--ghost" data-read-start>Read aloud</button><button type="button" class="dmx-btn dmx-btn--ghost" data-read-stop>Stop reading</button><span role="status" data-read-status></span><small>Uses your browser’s speech service; availability and processing depend on the browser.</small></div>
 
         <section class="dmx-panel dmx-team__award" aria-labelledby="dmx-team-award-title">
           <div class="dmx-team__award-body">
@@ -511,10 +523,21 @@
         <label class="a11y-option"><span>Increased text spacing</span><input type="checkbox" data-a11y-setting="spacing"></label>
         <label class="a11y-option"><span>Underline links</span><input type="checkbox" data-a11y-setting="links"></label>
       </fieldset>
-      <fieldset><legend>Visual comfort</legend>
+      <fieldset><legend>Visibility and movement</legend>
         <label class="a11y-option"><span>High contrast</span><input type="checkbox" data-a11y-setting="contrast"></label>
         <label class="a11y-option"><span>Enhanced keyboard focus</span><input type="checkbox" data-a11y-setting="focus"></label>
         <label class="a11y-option"><span>Motion</span><select data-a11y-setting="motion"><option value="system">Use system setting</option><option value="reduce">Reduce motion</option></select></label>
+      </fieldset>
+      <fieldset><legend>Visual comfort</legend>
+        <label class="a11y-option"><span>Interface tone</span><select data-a11y-setting="comfort"><option value="off">Theme default</option><option value="soft">Soft neutral</option><option value="warm">Warm amber</option></select></label>
+        <label class="a11y-option"><span>Reduce decorative effects</span><input type="checkbox" data-a11y-setting="decor"></label>
+        <p>Comfort tones affect interface surfaces only. High contrast takes precedence.</p>
+      </fieldset>
+      <fieldset><legend>Reading aloud and assistance</legend>
+        <label class="a11y-option"><span>Reading speed</span><select data-a11y-setting="pace"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option></select></label>
+        <label class="a11y-option"><span>Symbols and patterns for color distinction</span><input type="checkbox" data-a11y-setting="symbols"></label>
+        <label class="a11y-option"><span>Always show simplified EVA controls</span><input type="checkbox" data-a11y-setting="simplified"></label>
+        <label class="a11y-option"><span>EVA movement with short taps (no holding)</span><input type="checkbox" data-a11y-setting="tapMove"></label>
       </fieldset>
       <div class="a11y-sample"><strong>Reading preview</strong><p>Explore Mars, plan a scientific expedition and discover the history of space missions.</p></div>
     </div>
@@ -522,7 +545,9 @@
   </dialog>
   <script src="./js/theme.js?v=ares1"></script>
   <script src="./js/navigation.js?v=team1"></script>
-  <script src="./js/integration.js?v=perf1"></script>
+  <script src="./mars-explorer/js/locations.js"></script>
+  <script src="./js/integration.js?v=a11y3"></script>
+  <script src="./js/reading.js?v=a11y3"></script>
   <script src="./js/team-data.js?v=credits5"></script>
   <script src="./js/team.js?v=team2"></script>
   <script src="./js/news.js?v=privacy1"></script>

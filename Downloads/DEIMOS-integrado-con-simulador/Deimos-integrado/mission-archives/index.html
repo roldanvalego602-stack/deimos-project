@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#12060a" />
   <title>Archive</title>
   <link rel="stylesheet" href="styles.css?v=a11y2" />
-  <script src="../js/i18n-dictionary.js?v=a11y2"></script>
+  <script src="../js/i18n-dictionary.js?v=a11y3"></script>
   <script src="../js/i18n.js?v=a11y1"></script>
   <script src="../js/theme.js?v=ares1"></script>
-  <link rel="stylesheet" href="../css/accessibility.css?v=a11y2">
-  <script src="../js/accessibility.js?v=a11y2"></script>
+  <link rel="stylesheet" href="../css/accessibility.css?v=a11y3">
+  <script src="../js/accessibility.js?v=a11y3"></script>
 </head>
 <body>
   <div class="scene" id="scene">
@@ -37,10 +37,12 @@
         </div>
         <button class="close" id="storyClose" aria-label="Cerrar">&times;</button>
       </header>
+      <div class="a11y-reading-tools" data-read-view><button type="button" data-read-start>Leer en voz alta</button><button type="button" data-read-stop>Detener lectura</button><span role="status" data-read-status></span><small>Usa el servicio de voz del navegador; la disponibilidad y el procesamiento dependen del navegador.</small></div>
       <div class="story-body" id="storyBody" role="tabpanel" aria-labelledby="tabH" tabindex="0"></div>
     </section>
   </div>
-  <script src="app.js?v=a11y2"></script>
+  <script src="app.js?v=a11y3"></script>
+  <script src="../js/reading.js?v=a11y3"></script>
 </body>
 </html>
 

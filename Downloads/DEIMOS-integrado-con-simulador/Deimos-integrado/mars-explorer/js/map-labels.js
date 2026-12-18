@@ -46,6 +46,10 @@
         return image;
     }
 
+    function regionText(location) {
+        const symbol = {jezero:'S',gale:'S',olympus:'V',tharsis:'V',valles:'T',arcadia:'R'}[location.id];
+        return root.DEIMOSAccessibility?.get().symbols && symbol ? '[' + symbol + '] ' + location.name : location.name;
+    }
     function labelScale() { return (root.DEIMOSAccessibility?.get().size || 100) / 100; }
 
     function createBillboard(C, text, kind = 'region', doc = root.document) {
@@ -69,12 +73,19 @@
 
     if (typeof module === 'object' && module.exports) module.exports = { createBillboard, FONT, DENSITY };
     else {
-        root.DEIMOS_MAP_LABELS = Object.freeze({ createBillboard });
+        root.DEIMOS_MAP_LABELS = Object.freeze({ createBillboard, regionText });
         root.addEventListener('deimos:accessibility', () => {
             const viewer = root.viewer;
             if (!viewer || viewer.isDestroyed?.()) return;
             for (const entity of viewer.entities.values) {
-                if (entity.billboard) entity.billboard.scale = labelScale();
+                if (entity.billboard) {
+                    entity.billboard.scale = labelScale();
+                    const region = typeof marsLocations !== 'undefined' && marsLocations.find(item=>item.id===entity.id);
+                    if (region) {
+                        const image = rasterize(root.document,regionText(region));
+                        entity.billboard.image=image.canvas;entity.billboard.width=image.width;entity.billboard.height=image.height;
+                    }
+                }
             }
             viewer.scene.requestRender();
         });

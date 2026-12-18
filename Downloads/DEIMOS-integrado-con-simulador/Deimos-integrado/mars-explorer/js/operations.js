@@ -1212,7 +1212,8 @@ function enableMissionOperations() {
 
                         latitude: point.latitude,
                         longitude: point.longitude,
-                        modelHeight: point.height
+                        modelHeight: point.height,
+                        coordinateSource: point.source || "surface"
 
                     })
                 )

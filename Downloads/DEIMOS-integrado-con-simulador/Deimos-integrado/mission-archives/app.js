@@ -690,6 +690,7 @@
   var storyId = -1, curTab = 'h';
 
   function renderStory() {
+    window.DEIMOSReading?.stop(false);
     var it = ITEMS[storyId], h;
     storyTitle.textContent = it.name;
     tabH.classList.toggle('on', curTab === 'h');
@@ -758,6 +759,7 @@
     });
   }
   function closeAll() {
+    window.DEIMOSReading?.stop(false);
     LANES.forEach(function (l) {
       cancelTalk(l);
       if (l.cur >= 0) { l.cur = -1; l.offset += 2; }

@@ -15,11 +15,11 @@
 
     <link rel="stylesheet" href="css/map.css?v=a11y2">
     <link rel="stylesheet" href="css/mission.css?v=a11y2">
-  <script src="../js/i18n-dictionary.js?v=a11y2"></script>
+  <script src="../js/i18n-dictionary.js?v=a11y3"></script>
   <script src="../js/i18n.js?v=a11y1"></script>
   <script src="../js/theme.js?v=ares1"></script>
-  <link rel="stylesheet" href="../css/accessibility.css?v=a11y2">
-  <script src="../js/accessibility.js?v=a11y2"></script>
+  <link rel="stylesheet" href="../css/accessibility.css?v=a11y3">
+  <script src="../js/accessibility.js?v=a11y3"></script>
 </head>
 <body>
 
@@ -165,6 +165,7 @@
     </p>
 
     <div id="science-information"></div>
+    <p data-a11y-symbol-legend>S: Scientific exploration · V: Volcanic geology · T: Topography · R: Potential resources</p>
 
 </section>
 
@@ -214,6 +215,16 @@
         Use historical Gale Crater conditions
     </label>
 
+    <section id="manual-waypoint" data-mission-section="overview">
+        <h3>Manual waypoint coordinates</h3>
+        <p>Reference ellipsoid coordinates; surface elevation is not measured by this input.</p>
+        <label for="manual-latitude">Latitude (−90 to 90)</label>
+        <input id="manual-latitude" type="number" min="-90" max="90" step="any" inputmode="decimal">
+        <label for="manual-longitude">Longitude (−180 to 180)</label>
+        <input id="manual-longitude" type="number" min="-180" max="180" step="any" inputmode="decimal">
+        <button type="button" id="manual-add-waypoint">Add waypoint by coordinates</button>
+        <p id="manual-waypoint-status" role="status"></p>
+    </section>
     <h3>MISSION ANALYSIS</h3>
 
     <div class="mission-metrics">
@@ -282,22 +293,22 @@
 </section>
 
 
-<script src="js/map-labels.js?v=a11y2"></script>
+<script src="js/map-labels.js?v=a11y3"></script>
 <script src="js/locations.js"></script>
 <script src="js/voice.js?v=a11y2"></script>
 <script src="js/layers.js?v=mapmobile3"></script>
 <script src="js/nasa-data.js"></script>
 <script src="js/terrain.js?v=mola1"></script>
-<script src="js/mission.js?v=mola1"></script>
+<script src="js/mission.js?v=a11y3"></script>
 <script src="js/risk.js?v=a11y1"></script>
 <script src="js/comparison.js?v=a11y1"></script>
 <script src="js/radiation.js?v=a11y1"></script>
 <script src="js/landing.js?v=a11y1"></script>
-<script src="js/operations.js?v=a11y1"></script>
+<script src="js/operations.js?v=a11y3"></script>
 <script src="js/dashboard.js?v=a11y1"></script>
 <script src="js/ion-config.js"></script>
 <script src="js/mobile-ui.js?v=mapmobile3"></script>
-<script src="js/map.js?v=a11y2"></script>
+<script src="js/map.js?v=a11y3"></script>
 </body>
 </html>
 

@@ -41,7 +41,7 @@ handlers.reset();assert.equal(dataset.a11ySize,'100');assert.equal(attrs.has('da
 window.parent={};events.message({origin:window.location.origin,source:{},data:{type:'deimos:accessibility',preferences:{size:115}}});assert.equal(dataset.a11ySize,'100');
 events.message({origin:window.location.origin,source:window.parent,data:{type:'deimos:accessibility',preferences:{size:115,spacing:true}}});assert.equal(dataset.a11ySize,'115');assert.ok(attrs.has('data-a11y-spacing'));
 for(const file of ['index.html','mars-explorer/index.html','mission-archives/index.html','simulator/web/eva.html']){
- const html=read(file);assert.match(html,/css\/accessibility\.css\?v=a11y2/);assert.match(html,/js\/accessibility\.js\?v=a11y2/);
+ const html=read(file);assert.match(html,/css\/accessibility\.css\?v=a11y3/);assert.match(html,/js\/accessibility\.js\?v=a11y3/);
 }
 assert.match(read('index.html'),/<dialog id="deimos-accessibility" aria-labelledby="a11y-title">/);
 for(const key of Object.keys(defaults))assert.match(read('index.html'),new RegExp('data-a11y-setting="'+key+'"'));

@@ -8,12 +8,20 @@ function setBar(id, fraction, text, compactText = text) {
   root.querySelector('.val').textContent = text;
   root.classList.toggle('warn', f < 0.5 && f >= 0.25);
   root.classList.toggle('low', f < 0.25);
+  function condition(container) {
+    const text = f < .25 ? '!! Crítico' : f < .5 ? '! Precaución' : '✓ Normal';
+    let badge = container.querySelector('.eva-condition');
+    if (!badge) { badge = document.createElement('span'); badge.className='eva-condition'; container.appendChild(badge); }
+    if (badge.dataset.condition !== text) { badge.dataset.condition=text; badge.textContent=text; }
+  }
+  condition(root);
   const mini = $('mini-' + id);
   if (mini) {
     mini.querySelector('.fill').style.width = `${(f * 100).toFixed(1)}%`;
     mini.querySelector('.val').textContent = compactText;
     mini.classList.toggle('warn', f < .5 && f >= .25);
     mini.classList.toggle('low', f < .25);
+    condition(mini);
   }
 }
 
