@@ -515,7 +515,19 @@ window.DEIMOS_TRANSLATIONS = {
     "Next photo": "Siguiente foto",
     "Acknowledgements": "Agradecimientos",
     "Thank you to everyone who contributed ideas, time, feedback and support to the creation of this educational project.": "Gracias a quienes aportaron ideas, tiempo, comentarios y apoyo en la creación de este proyecto educativo.",
-    "DEIMOS is the collective work of ORBITRON V2. Quorumhex provides hosting for the demonstration and does not replace the authorship of the original team.": "DEIMOS es el trabajo colectivo de ORBITRON V2. Quorumhex proporciona alojamiento para la demostración y no sustituye la autoría del equipo original."
+    "DEIMOS is the collective work of ORBITRON V2. Quorumhex provides hosting for the demonstration and does not replace the authorship of the original team.": "DEIMOS es el trabajo colectivo de ORBITRON V2. Quorumhex proporciona alojamiento para la demostración y no sustituye la autoría del equipo original.",
+    "Rover concept design and team support": "Diseño conceptual de rovers y apoyo al equipo",
+    "Worked on graphical proposals and conceptual rover designs during the development process, contributing encouragement and support to the team.": "Trabajó en propuestas gráficas y diseños conceptuales de rovers durante el desarrollo, además de brindar ánimo y apoyo al equipo.",
+    "Visual identity and project documentation": "Identidad visual y documentación del proyecto",
+    "Designed the project's logos and visual identity, prepared the preliminary project proposal and presentation, and contributed supporting documentation.": "Diseñó los logotipos y la identidad visual del proyecto, elaboró el anteproyecto y la presentación, y contribuyó con documentación complementaria.",
+    "EVA simulator development and technical support": "Desarrollo del simulador EVA y apoyo técnico",
+    "Developed the planetary mission simulator, including resource gathering and survival mechanics. Helped resolve teammates' questions and provided a laptop for the final voice assistant integration.": "Desarrolló el simulador de misiones planetarias, con mecánicas de búsqueda de recursos y supervivencia. Ayudó a resolver dudas del equipo y facilitó una computadora para la integración final del asistente de voz.",
+    "Interface development and module integration": "Desarrollo de interfaz e integración de módulos",
+    "Created the central application interface that connected Mars Explorer, the Survival Simulator and the scientific outreach module.": "Creó la interfaz central de la aplicación en la que se integraron el Explorador de Marte, el Simulador de supervivencia y el módulo de divulgación científica.",
+    "Scientific research and interactive outreach": "Investigación científica y divulgación interactiva",
+    "Researched, selected, synthesized and documented scientific information. Developed the scientific outreach module under the guidance of the project lead, and actively supported the team throughout development.": "Investigó, seleccionó, sintetizó y documentó información científica. Desarrolló el módulo de divulgación científica bajo la dirección del líder del proyecto y colaboró activamente con el equipo durante el desarrollo.",
+    "Project leadership and Mars Explorer development": "Dirección del proyecto y desarrollo del Explorador de Marte",
+    "Led project planning, role assignment, technical problem-solving and supervision of the team's work. Developed the interactive Mars map and implemented its voice assistant during the final integration.": "Dirigió la planificación, la asignación de roles, la resolución de problemas técnicos y la supervisión del trabajo del equipo. Desarrolló el mapa interactivo de Marte e implementó su asistente de voz durante la integración final."
   },
   "es-en": {
     "Archive": "Archive",
