@@ -22,3 +22,8 @@
 - No se autorizó ni ejecutó un despliegue de producción en esta fase. Continuar con las demás fases de la auditoría antes de publicar.
 
 Véase README.md para instrucciones locales y AUDITORIA-PRELANZAMIENTO.md para el diagnóstico inicial.
+
+## Aceptación local comunicada por Diego
+- Git LFS instalado. El SHA-256 del raster recuperado coincide exactamente con el objeto esperado.
+- Diego confirmó que todo funciona tras las instrucciones de compilación y revisión.
+- Se registra aceptación funcional comunicada, no una medición independiente de cada valor de elevación ni de la configuración de producción.

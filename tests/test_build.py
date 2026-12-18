@@ -37,6 +37,11 @@ class BuildTests(unittest.TestCase):
         self.assertEqual((self.output / "mars-explorer/js/ion-config.js").read_text(), 'window.DEIMOS_ION_TOKEN = "";\n')
         self.assertFalse((self.output / "mars-explorer/js/.env").exists())
         self.assertFalse((self.output / "OneDrive").exists())
+        headers = (self.output / "_headers").read_text()
+        self.assertIn("object-src 'none'; form-action 'none'", headers)
+        self.assertIn("base-uri 'self'", headers)
+        self.assertIn("X-Robots-Tag: noindex, nofollow", headers)
+        self.assertIn("/mars-explorer/js/ion-config.js\n  ! Cache-Control\n  Cache-Control: no-store", headers)
         self.assertFalse((self.output / "simulator/web/tests").exists())
         self.assertTrue((self.output / "mars-explorer/vendor/cesium/LICENSE.md").exists())
 

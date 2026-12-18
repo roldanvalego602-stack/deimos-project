@@ -30,7 +30,7 @@ Revisar navegación entre Mission Control, Mars Explorer, EVA, Mission Archives 
 Antes de conectar la rama a producción:
 
 1. Confirmar atribución individual con ORBITRON V2 y derechos de recursos de terceros.
-2. Revocar o rotar el token anterior, que aparece en el historial público. Crear un token de Cesium dedicado de solo lectura (`assets:read`), con acceso al recurso Mars 3D (ID 3644333) y a cualquier otro recurso realmente necesario; limitar URL a https://deimos.quorumhex.com (y localhost durante pruebas, si hace falta). Revisar límites de uso de la cuenta. No proporcionar tokens administrativos.
+2. Revocar los tokens históricos personalizados publicados que ya no se usen; si el anterior es el predeterminado, no usarlo en producción (Cesium indica que no se puede eliminar ni modificar). Crear un token de Cesium dedicado de solo lectura (`assets:read`), con acceso al recurso Mars 3D (ID 3644333) y a cualquier otro recurso realmente necesario; limitar URL a https://deimos.quorumhex.com (y localhost durante pruebas, si hace falta). Revisar límites de uso de la cuenta. No proporcionar tokens administrativos.
 3. En Cloudflare, agregar las variables **de compilación** `DEIMOS_ION_TOKEN` (nuevo valor) y `DEIMOS_RELEASE_APPROVED=1` solamente tras la revisión. No imprimir ni publicar el valor en el repositorio.
 4. Tras una implementación exitosa, abrir Dominios y rutas del Worker independiente y agregar el dominio personalizado `deimos.quorumhex.com`. No modificar el Worker comercial de quorumhex.com.
 5. Verificar HTTPS, navegación, datos y licencias desplegadas.
@@ -83,7 +83,7 @@ El selector de tema conserva **Mission Control**, **Claro** y **Ares** (expedici
 
 EVA detecta pantallas compactas o punteros táctiles y habilita cruceta, acciones principales, menú avanzado, zoom y paneles de estado/ajustes. El teclado original sigue funcionando. El botón Controles táctiles permite probar la entrada virtual en escritorio. La captura de punteros se libera al soltar, cancelar, cambiar de pestaña o salir del módulo.
 
-La sección **Noticias y cobertura** enlaza cuatro publicaciones de Facebook compartidas por el equipo. Los enlaces abren la publicación original; no se descargan fotografías ni se carga un widget externo que requiera acceder a Facebook antes de pulsar.
+La sección **Noticias y cobertura** enlaza cuatro publicaciones de Facebook compartidas por el equipo. Los enlaces abren la publicación original; las cuatro vistas previas oficiales se cargan al entrar a Sobre nosotros y se retiran al salir. Meta puede procesar la visita. Véase el aviso de privacidad y FASE2-PRELANZAMIENTO.md.
 
 Pruebas: `node tests/responsive.cjs`. Revisar también con un dispositivo táctil real en orientación vertical y horizontal: seleccionar regiones, capas, trazar/terminar expedición, conducir un rover, recolectar y crear bases; comprobar navegación, idioma y los tres temas.
 

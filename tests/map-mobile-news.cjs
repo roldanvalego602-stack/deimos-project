@@ -42,7 +42,12 @@ assert(Object.values(newsPanels).every(p=>p.frame?.loading==='eager'&&!p.hidden)
 const first=newsPanels[0].frame;
 docEvents['deimos:viewchange']({detail:{view:'our-team'}});assert.equal(first,newsPanels[0].frame);
 newsButtons[0].click();assert.notEqual(first,newsPanels[0].frame);
+docEvents['deimos:viewchange']({detail:{view:'mission-control'}});
+assert(Object.values(newsPanels).every(p=>!p.frame&&p.hidden));
+docEvents['deimos:viewchange']({detail:{view:'our-team'}});
+assert(Object.values(newsPanels).every(p=>p.frame?.loading==='eager'&&!p.hidden));
 const data={window:{}};vm.runInNewContext(read('js/team-data.js'),data);
 assert.match(data.window.DEIMOS_TEAM_DATA.members[0].contribution,/helped Gael program.*Israel/);
 assert.match(read('index.html'),/Pink Floyd — Time/);assert.match(read('js/i18n-dictionary.js'),/La banda sonora de nuestra misión/);
 console.log('PASS · menús móviles exclusivos, carga automática de cuatro noticias, créditos y traducciones');
+

@@ -36,7 +36,8 @@ function enableVoiceControls(viewer, tileset) {
     }
     function disable() {
         stopMotion();
-        enabled = false; active = false; confirmation = null; pending = null;
+        enabled = false; active = false; confirmation = null; pending = null; captured = '';
+        transcript.textContent = '';
         clearSessionTimers(); clearTimeout(restart); clearTimeout(speechTimer);
         const old = recognition; recognition = null;
         try { old?.abort(); } catch (_) {}
@@ -49,7 +50,6 @@ function enableVoiceControls(viewer, tileset) {
     }
     function answer(text, follow = false) {
         active = follow; ui(text, follow ? 'active' : 'standby');
-        console.log('DEIMOS RESPONSE:', text);
         if (!window.speechSynthesis || !enabled) { schedule(); return; }
         speaking = true; button.classList.remove('listening');
         const utterance = new SpeechSynthesisUtterance(text);
@@ -62,6 +62,7 @@ function enableVoiceControls(viewer, tileset) {
     }
     function start() {
         if (!enabled || recognition || speaking) return;
+        if (document.hidden) { disable(); return; }
         const r = new Recognition(); recognition = r; captured = ''; pending = null;
         r.lang = locale(); r.continuous = false; r.interimResults = true; r.maxAlternatives = 1;
         const valid = () => recognition === r && enabled;
@@ -71,7 +72,6 @@ function enableVoiceControls(viewer, tileset) {
             const results = Array.from(event.results);
             captured = results.map(x => x[0].transcript).join(' ').trim();
             transcript.textContent = captured;
-            console.log('DEIMOS HEARD:', captured);
             clearTimeout(silence);
             if (results.every(x => x.isFinal)) { pending = captured; stopSession(); }
             else silence = setTimeout(stopSession, 900);
@@ -108,6 +108,7 @@ function enableVoiceControls(viewer, tileset) {
     button.addEventListener('click', () => { if (enabled) disable(); else { enabled = true; active = true; start(); } });
     language?.addEventListener('change', () => { if (enabled) { disable(); enabled = true; start(); } });
     window.addEventListener('pagehide',disable);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) disable(); });
     window.DEIMOS_VOICE_STOP = disable;
 
     // Existing application controls; no synthetic science data.
@@ -462,3 +463,4 @@ function enableVoiceControls(viewer, tileset) {
     ui(say('Activa el micrófono','Enable microphone'),'off');
     console.log('DEIMOS: Voice Command System V4 initialized.');
 }
+

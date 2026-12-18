@@ -151,12 +151,14 @@ def build(source, output, token, approved, preview=False):
             "  Referrer-Policy: strict-origin-when-cross-origin\n"
             "  Permissions-Policy: microphone=(self), camera=(), geolocation=()\n"
             "  X-Frame-Options: SAMEORIGIN\n"
-            "  Content-Security-Policy: frame-ancestors 'self'\n",
+            "  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'none'\n",
             encoding="utf-8",
         )
         if preview:
             with (staged / "_headers").open("a", encoding="utf-8") as stream:
                 stream.write("  X-Robots-Tag: noindex, nofollow\n")
+        with (staged / "_headers").open("a", encoding="utf-8") as stream:
+            stream.write("\n/mars-explorer/js/ion-config.js\n  ! Cache-Control\n  Cache-Control: no-store\n")
         if output.exists():
             shutil.rmtree(output)
         staged.rename(output)

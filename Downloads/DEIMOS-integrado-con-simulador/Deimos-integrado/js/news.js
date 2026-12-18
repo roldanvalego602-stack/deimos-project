@@ -20,15 +20,21 @@
     frame.title='Facebook';
     frame.referrerPolicy='strict-origin-when-cross-origin';
     frame.loading='eager';
-    frame.setAttribute('allow','encrypted-media; picture-in-picture');
+    frame.setAttribute('allow',"encrypted-media; picture-in-picture; microphone 'none'; camera 'none'; geolocation 'none'");
     frame.src=url.href;
     panel.append(frame);
   }
   buttons.forEach(button=>button.addEventListener('click',()=>load(button,true)));
   function enter(view){
     if(view==='our-team')buttons.forEach(button=>load(button));
+    else buttons.forEach(button=>{
+      const panel=document.getElementById(button.getAttribute('aria-controls'));
+      panel?.querySelector('iframe')?.remove();
+      if(panel)panel.hidden=true;
+    });
   }
   document.addEventListener('deimos:viewchange',event=>enter(event.detail.view));
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>enter(window.DEIMOS?.getCurrentView()),{once:true});
   else enter(window.DEIMOS?.getCurrentView());
 })();
+
