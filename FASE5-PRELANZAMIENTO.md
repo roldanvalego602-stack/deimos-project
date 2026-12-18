@@ -19,3 +19,12 @@
 5. Validar con lector de pantalla y comprobar contrastes reales. Aún no se certifica WCAG, navegación no visual integral del mapa/canvas, equivalentes de todas las acciones táctiles/espaciales, ni traducción exhaustiva de todos los mensajes de EVA, gráficas y contenido externo.
 
 Dictamen: mejoras implementadas, pendientes de aceptación manual. No se modifican main, Cloudflare ni DNS.
+
+## Ampliación — preferencias de accesibilidad
+- Panel bilingüe en la barra de estado y menú lateral: tamaño de texto 100/115/130/150%, fuente convencional, espaciado, subrayado de enlaces, alto contraste, foco reforzado y reducción de movimiento (respeta el sistema).
+- Diálogo nativo con cierre por Escape y retorno del foco, vista previa, restablecimiento y guardado local. Sin cookies nuevas ni envío a terceros.
+- Preferencias compartidas con los módulos de mismo origen y pestañas del sitio; no se transmiten a Facebook. En vistas abiertas por separado, se aplican las preferencias almacenadas.
+- Texto CSS escalable, paneles acotados y escalado de etiquetas cartográficas. El contraste modifica la interfaz, no las texturas, capas científicas ni las gráficas.
+- Reducción de movimiento suspende desplazamientos automáticos y animaciones decorativas del archivo, permite abrir directamente una ficha y evita vuelos automáticos de cámara del mapa. La simulación activa conserva sus movimientos esenciales.
+- Ejecutar `node tests/accessibility-preferences.cjs`. Pruebas simuladas: normalización, persistencia, sincronización de mismo origen, rechazo de origen ajeno, restablecimiento, foco y preferencia del sistema. El entorno no dispone de Chromium ejecutable para prueba visual automatizada; revisar en dispositivos reales, con tamaños máximos y en los tres temas.
+- Pendiente: contraste medido, reflujo completo al 200%, lector de pantalla, alternativas no visuales para tareas espaciales, textos rasterizados del juego y gráficas, contenido de terceros. No es una certificación WCAG.

@@ -333,7 +333,7 @@ function enableVoiceControls(viewer, tileset) {
         if (zooming) {
             const out = /aleja|lejos|zoom out|reduce.*zoom/.test(c);
             const big = /mucho|bastante|considerable|maximo|completo|total|much|far/.test(c);
-            if (out && /maximo|completo|total/.test(c)) { viewer.flyTo(tileset,{duration:2}); return say('Vista planetaria.','Global view.'); }
+            if (out && /maximo|completo|total/.test(c)) { viewer.flyTo(tileset,{duration:window.DEIMOSAccessibility?.isReducedMotion()?0:2}); return say('Vista planetaria.','Global view.'); }
             const h = Math.max(100,cam.positionCartographic.height);
             const factor = c.match(/(\d+(?:[.,]\d+)?)\s*(?:veces|times|x)\b/);
             const percentage = c.match(/(\d+(?:[.,]\d+)?)\s*(?:%|por ciento|percent)/);
@@ -443,7 +443,7 @@ function enableVoiceControls(viewer, tileset) {
         const layer=m(/superficie natural|mapa original|quita.*capas|natural surface/)?'base':m(/ctx|alta resolucion|high resolution/)?'ctx':m(/optica|opticos|viking|optical/)?'optical':m(/topografia|topografico|mola|relieve|topography/)?'topography':null;
         if(layer) { const b=document.querySelector(`[data-layer="${layer}"]`); if(!b||b.disabled)return unavailable(); b.click(); return say('Capa solicitada.','Layer requested.'); }
         if(m(/cierra.*panel|cerrar.*panel|oculta.*panel|close panel/)) { window.DEIMOS_MOBILE_MAP?.closeAll();if(!el('mission-panel')?.hidden)press('close-mission');el('region-panel')?.classList.add('hidden');viewer.selectedEntity=undefined;return say('Panel cerrado.','Panel closed.'); }
-        if(m(/vista global|vista general|planeta completo|muestra marte|global view|show mars/)) {window.DEIMOS_MOBILE_MAP?.closeAll();stopMotion();viewer.selectedEntity=undefined;el('region-panel')?.classList.add('hidden');viewer.flyTo(tileset,{duration:2});return say('Vista global.','Global view.');}
+        if(m(/vista global|vista general|planeta completo|muestra marte|global view|show mars/)) {window.DEIMOS_MOBILE_MAP?.closeAll();stopMotion();viewer.selectedEntity=undefined;el('region-panel')?.classList.add('hidden');viewer.flyTo(tileset,{duration:window.DEIMOSAccessibility?.isReducedMotion()?0:2});return say('Vista global.','Global view.');}
         for(const [id,re] of Object.entries(regionWords)) if(m(re)){const entity=viewer.entities.getById(id);if(!entity)return unavailable();stopMotion();viewer.selectedEntity=undefined;viewer.selectedEntity=entity;return say(`Navegando hacia ${entity.name}.`,`Navigating to ${entity.name}.`);}
         const camera=viewer.camera, zoom=Math.max(10,(camera?.positionCartographic?.height || 0)*.25);
         const move=m(/acerca|mas cerca|aumenta.*zoom|zoom in/)?()=>camera.zoomIn(zoom):m(/aleja|mas lejos|reduce.*zoom|zoom out/)?()=>camera.zoomOut(zoom):m(/izquierda|left/)?()=>camera.rotateLeft(.15):m(/derecha|right/)?()=>camera.rotateRight(.15):m(/arriba|rotate up/)?()=>camera.rotateUp(.15):m(/abajo|rotate down/)?()=>camera.rotateDown(.15):null;

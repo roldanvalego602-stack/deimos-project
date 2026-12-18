@@ -95,3 +95,5 @@ El mapa conserva la escena al navegar, pero suspende su bucle de renderizado cua
 ## Accesibilidad — Fase 5
 
 Ejecutar `node tests/accessibility.cjs`. Consultar [FASE5-PRELANZAMIENTO.md](FASE5-PRELANZAMIENTO.md) para la evidencia y las pruebas manuales pendientes. La adaptación no constituye certificación WCAG.
+
+El panel **Accesibilidad** está en la barra de estado y en el menú lateral. Los ajustes son independientes del tema y se guardan en el navegador con la clave `deimos-accessibility-v1`. Se aplican a los módulos propios sin modificar datos científicos. Prueba: `node tests/accessibility-preferences.cjs`. Las vistas de terceros y el texto rasterizado del simulador no son modificables por CSS.

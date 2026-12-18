@@ -13,7 +13,7 @@
     border-radius: 6px;
 
     padding: 13px 18px;
-    font-size: 11px;
+    font-size: 0.6875rem;
     letter-spacing: 2px;
     cursor: pointer;
 }
@@ -50,17 +50,17 @@
 }
 
 .mission-panel-header span {
-    font-size: 9px;
+    font-size: 0.5625rem;
     letter-spacing: 2px;
     color: #22D3EE;
 }
 
 .mission-planner h2 {
-    font-size: 24px;
+    font-size: 1.5rem;
 }
 
 .mission-planner h3 {
-    font-size: 11px;
+    font-size: 0.6875rem;
     letter-spacing: 2px;
     color: #94A3B8;
     margin-top: 24px;
@@ -86,7 +86,7 @@
 .mission-planner label {
     display: block;
     margin: 12px 0 6px;
-    font-size: 12px;
+    font-size: 0.75rem;
     color: #94A3B8;
 }
 
@@ -131,14 +131,14 @@
 
 .mission-metric small {
     display: block;
-    font-size: 9px;
+    font-size: 0.5625rem;
     color: #94A3B8;
 }
 
 .mission-metric strong {
     display: block;
     font-family: monospace;
-    font-size: 23px;
+    font-size: 1.4375rem;
     margin-top: 8px;
     color: #22D3EE;
 }
@@ -154,7 +154,7 @@
 #mission-status,
 #terrain-report,
 #mission-waypoints {
-    font-size: 12px;
+    font-size: 0.75rem;
     color: #94A3B8;
     line-height: 1.7;
 }
@@ -167,13 +167,13 @@
     border-left: 3px solid #E97845;
 
     color: #E4B99E;
-    font-size: 11px;
+    font-size: 0.6875rem;
     line-height: 1.6;
 }
 
 .mission-planner a {
     color: #22D3EE;
-    font-size: 11px;
+    font-size: 0.6875rem;
 }
 
 
@@ -197,7 +197,7 @@
 
 .risk-card small {
     display: block;
-    font-size: 10px;
+    font-size: 0.625rem;
     letter-spacing: 1px;
     color: #94A3B8;
 }
@@ -207,17 +207,17 @@
     margin: 8px 0;
 
     font-family: monospace;
-    font-size: 21px;
+    font-size: 1.3125rem;
 }
 
 .risk-card p {
-    font-size: 11px;
+    font-size: 0.6875rem;
     line-height: 1.6;
     color: #CBD5E1;
 }
 
 .risk-card span {
-    font-size: 9px;
+    font-size: 0.5625rem;
     color: #94A3B8;
 }
 
@@ -242,7 +242,7 @@
 }
 
 .risk-note {
-    font-size: 10px;
+    font-size: 0.625rem;
     line-height: 1.6;
     color: #94A3B8;
 }
@@ -257,7 +257,7 @@
 }
 
 #risk-summary p {
-    font-size: 12px;
+    font-size: 0.75rem;
     color: #CBD5E1;
 }
 
@@ -266,7 +266,7 @@
 }
 
 #risk-summary small {
-    font-size: 10px;
+    font-size: 0.625rem;
     color: #E9AB54;
 }
 
@@ -316,7 +316,7 @@
 .comparison-grid small {
     display: block;
     color: #94A3B8;
-    font-size: 9px;
+    font-size: 0.5625rem;
 }
 
 .comparison-grid strong {
@@ -325,18 +325,18 @@
 
     color: #F5F7FA;
     font-family: monospace;
-    font-size: 16px;
+    font-size: 1rem;
 }
 
 .comparison-note,
 #comparison-status {
-    font-size: 11px;
+    font-size: 0.6875rem;
     line-height: 1.6;
     color: #94A3B8;
 }
 
 .comparison-preferred {
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: #34D399;
 }
 
@@ -348,19 +348,19 @@
     margin-top: 18px;
     padding: 15px;
 
-    font-size: 12px;
+    font-size: 0.75rem;
     color: #CBD5E1;
 }
 
 #comparison-recommendation strong {
-    font-size: 10px;
+    font-size: 0.625rem;
     letter-spacing: 1px;
     color: #22D3EE;
 }
 
 #comparison-recommendation h2 {
     color: #22D3EE;
-    font-size: 23px;
+    font-size: 1.4375rem;
 }
 
 /* NASA RADIATION ENGINE */
@@ -386,7 +386,7 @@
 
 .rad-source {
     color: #F28C45;
-    font-size: 10px;
+    font-size: 0.625rem;
     letter-spacing: 2px;
 }
 
@@ -400,7 +400,7 @@
 #rad-engine-status,
 #rad-observations {
     color: #94A3B8;
-    font-size: 11px;
+    font-size: 0.6875rem;
     line-height: 1.6;
 }
 
@@ -416,7 +416,7 @@
 .rad-dose-result small {
     display: block;
     color: #94A3B8;
-    font-size: 10px;
+    font-size: 0.625rem;
     letter-spacing: 1px;
 }
 
@@ -426,12 +426,12 @@
 
     color: #F28C45;
     font-family: monospace;
-    font-size: 32px;
+    font-size: 2rem;
 }
 
 .rad-dose-result span {
     color: #94A3B8;
-    font-size: 12px;
+    font-size: 0.75rem;
 }
 
 /* DEIMOS MISSION INTELLIGENCE DASHBOARD */
@@ -475,11 +475,11 @@
 }
 
 #mission-tabs button span {
-    font-size: 21px;
+    font-size: 1.3125rem;
 }
 
 #mission-tabs button small {
-    font-size: 9px;
+    font-size: 0.5625rem;
 }
 
 #mission-tabs button.active {
@@ -527,7 +527,7 @@
 }
 
 .mission-metric strong {
-    font-size: 26px;
+    font-size: 1.625rem;
     overflow-wrap: anywhere;
 }
 
@@ -581,14 +581,14 @@
 
 .chart-tooltip small {
     display: block;
-    font-size: 10px;
+    font-size: 0.625rem;
     color: #94A3B8;
 }
 
 .chart-tooltip strong {
     display: block;
     margin-top: 4px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: #F28C45;
 }
 
@@ -596,7 +596,7 @@
     padding: 10px;
 
     font-family: monospace;
-    font-size: 10px;
+    font-size: 0.625rem;
     line-height: 1.6;
 
     color: #94A3B8;
@@ -614,7 +614,7 @@
     }
 
     #mission-tabs button small {
-        font-size: 8px;
+        font-size: 0.5rem;
     }
 }
 
@@ -629,7 +629,7 @@
 
 .landing-source {
     color: #E97845;
-    font-size: 10px;
+    font-size: 0.625rem;
     letter-spacing: 2px;
 }
 
@@ -644,13 +644,13 @@
 .landing-countdown small {
     color: #94A3B8;
     letter-spacing: 2px;
-    font-size: 10px;
+    font-size: 0.625rem;
 }
 
 .landing-countdown strong {
     display: block;
     font-family: monospace;
-    font-size: 56px;
+    font-size: 3.5rem;
     color: #22D3EE;
     margin: 12px 0;
 }
@@ -674,7 +674,7 @@
     padding: 12px 8px;
     border-bottom: 1px solid #243144;
     color: #64748B;
-    font-size: 11px;
+    font-size: 0.6875rem;
 }
 
 .landing-step.completed {
@@ -684,7 +684,7 @@
 .landing-note,
 #landing-site-report {
     color: #94A3B8;
-    font-size: 12px;
+    font-size: 0.75rem;
     line-height: 1.7;
 }
 
@@ -706,7 +706,7 @@
 
 .operations-tabs button {
     flex: 1 1 auto;
-    font-size: 10px;
+    font-size: 0.625rem;
 }
 
 .operations-tabs button.active {
@@ -738,7 +738,7 @@
 
 .ops-source {
     color: #22D3EE;
-    font-size: 10px;
+    font-size: 0.625rem;
     letter-spacing: 2px;
 }
 
@@ -754,7 +754,7 @@
 .ops-big-metric small {
     display: block;
     color: #94A3B8;
-    font-size: 10px;
+    font-size: 0.625rem;
     letter-spacing: 1px;
 }
 
@@ -764,7 +764,7 @@
 
     color: #22D3EE;
     font-family: monospace;
-    font-size: 34px;
+    font-size: 2.125rem;
 }
 
 .ops-resource-card,
@@ -780,7 +780,7 @@
 .ops-resource-card p,
 .ops-info p,
 #ops-travel-bar p {
-    font-size: 12px;
+    font-size: 0.75rem;
     line-height: 1.6;
     color: #94A3B8;
 }
@@ -804,11 +804,11 @@
     padding: 12px;
     margin-top: 12px;
     line-height: 1.6;
-    font-size: 12px;
+    font-size: 0.75rem;
 }
 
 .ops-note {
-    font-size: 11px;
+    font-size: 0.6875rem;
     line-height: 1.7;
     color: #94A3B8;
 }
@@ -828,29 +828,29 @@
     gap: 12px;
     padding: 12px 0;
 
-    font-size: 11px;
+    font-size: 0.6875rem;
     border-bottom: 1px solid #263348;
 }
 
 .ops-check strong {
-    font-size: 10px;
+    font-size: 0.625rem;
 }
 
 #mission-tabs {
     grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 @media(max-width:760px),(pointer:coarse){
- .mission-open{top:84px;right:10px;min-height:44px;max-width:calc(100% - 80px);font-size:11px;letter-spacing:.7px;padding:10px}
+ .mission-open{top:84px;right:10px;min-height:44px;max-width:calc(100% - 80px);font-size:0.6875rem;letter-spacing:.7px;padding:10px}
  .mission-planner{top:auto;bottom:12px;left:10px;right:10px;width:auto;max-width:none;max-height:76%;padding:14px;overscroll-behavior:contain}
  .mission-planner button,#mission-tabs button{min-height:44px}
  #mission-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
  #mission-tabs button{min-width:0;padding:4px}
- #mission-tabs button small{font-size:10px;overflow-wrap:anywhere}
- .mission-planner :is(input,textarea,select){font-size:16px}
+ #mission-tabs button small{font-size:0.625rem;overflow-wrap:anywhere}
+ .mission-planner :is(input,textarea,select){font-size:1rem}
  .mission-planner canvas{max-width:100%}
  .mission-panel-header button{min-width:44px}
- .mission-metric strong{font-size:19px;overflow-wrap:anywhere}
- .landing-countdown strong{font-size:42px}
+ .mission-metric strong{font-size:1.1875rem;overflow-wrap:anywhere}
+ .landing-countdown strong{font-size:2.625rem}
 }
 [data-dmx-theme="ares"] :is(.mission-open,.mission-planner){background:#2c1d15f5;color:#fff1e0;border-color:#a26c4e}
 [data-dmx-theme="ares"] :is(.mission-planner button,.mission-metric,.risk-card,.comparison-card,.landing-countdown,.ops-big-metric,.ops-resource-card,.ops-info,#risk-summary,.mission-planner input,.mission-planner textarea,.mission-planner select,#mission-tabs button){background:#39271d;border-color:#936b50;color:#f3bd7c}
@@ -863,6 +863,7 @@
  #mission-panel .mission-panel-header{position:sticky;top:-12px;background:#080d18;z-index:8;padding:4px 0}
  #mission-panel #close-mission{min-width:44px;min-height:44px;margin:0}
  #mission-tabs{position:static;grid-template-columns:repeat(3,minmax(0,1fr))}
- #mission-tabs button small{font-size:11px}
+ #mission-tabs button small{font-size:0.6875rem}
  [data-dmx-theme="ares"] #mission-panel .mission-panel-header{background:#2c1d15}
 }
+

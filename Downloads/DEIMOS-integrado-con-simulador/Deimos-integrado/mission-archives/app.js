@@ -610,10 +610,11 @@
     });
   });
 
+  function reducedMotion() { return window.DEIMOSAccessibility?.isReducedMotion() || false; }
   function renderLane(l, t) {
     l.ids.forEach(function (id, k) {
       var it = ITEMS[id], y = 0;
-      if (it.kind === 'orbiter') y = Math.sin(t / 650 + k * 2) * 6;
+      if (it.kind === 'orbiter' && !reducedMotion()) y = Math.sin(t / 650 + k * 2) * 6;
       it.el.style.transform = 'translate3d(' + (pos(l, k) - 120) + 'px,' + y.toFixed(1) + 'px,0)';
     });
   }
@@ -649,8 +650,10 @@
     var t = ++l.token;
     l.bt.textContent = '';
     l.bub.hidden = false;
+    if (reducedMotion()) { l.bt.textContent = text; if (done) l.talkTimer = setTimeout(done, 3200); return; }
     (function nx(i) {
       if (t !== l.token) return;
+      if (reducedMotion()) { l.bt.textContent = text; if (done) l.talkTimer = setTimeout(done, 3200); return; }
       l.bt.textContent = text.slice(0, i);
       if (i < text.length) l.talkTimer = setTimeout(function () { nx(i + 1); }, 28);
       else if (done) l.talkTimer = setTimeout(done, 3200);
@@ -791,7 +794,7 @@
 
     var k = it.k, tg = target(l, k), delta = mod(tg - l.offset, l.total);
     if (delta > l.total - 4) delta = 0;
-    if (delta < 1) {
+    if (delta < 1 || reducedMotion()) {
       l.offset = tg; l.cur = k; l.state = 'story';
       flip(it.el, true); setClasses(l);
       openStory(id);
@@ -819,7 +822,8 @@
     last = t;
     LANES.forEach(function (l) {
       if (!l.frozen) {
-        if (l.state === 'moving') {
+        if (reducedMotion() && l.state === 'moving') { /* pause automatic exploration */ }
+        else if (l.state === 'moving') {
           var d = l.speed * dt, hit = -1, best = Infinity;
           for (var k = 0; k < l.ids.length; k++) {
             var dist = mod(l.cx - pos(l, k), l.total);
@@ -830,7 +834,7 @@
           else l.offset += d;
         } else if (l.state === 'travel') {
           var p = (t - l.travel.t0) / l.travel.dur;
-          if (p >= 1) { l.offset = l.travel.from + l.travel.delta; arrive(l); }
+          if (p >= 1 || reducedMotion()) { l.offset = l.travel.from + l.travel.delta; arrive(l); }
           else l.offset = l.travel.from + l.travel.delta * ease(p);
         }
       }

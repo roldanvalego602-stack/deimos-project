@@ -19,10 +19,12 @@
   </script>
 
   <link rel="icon" type="image/png" href="./assets/logo.png" />
-  <link rel="stylesheet" href="./css/styles.css?v=responsive1" />
-  <link rel="stylesheet" href="./css/team.css?v=mapmobile3" />
-  <script src="./js/i18n-dictionary.js?v=a11y1"></script>
+  <link rel="stylesheet" href="./css/styles.css?v=a11y2" />
+  <link rel="stylesheet" href="./css/team.css?v=a11y2" />
+  <script src="./js/i18n-dictionary.js?v=a11y2"></script>
   <script src="./js/i18n.js?v=a11y1"></script>
+  <link rel="stylesheet" href="./css/accessibility.css?v=a11y2">
+  <script src="./js/accessibility.js?v=a11y2"></script>
 </head>
 <body class="dmx-body" data-dmx-nav-open="false">
 
@@ -118,6 +120,7 @@
         <label for="dmx-theme-desktop" class="dmx-language-label dmx-mono">Theme</label>
         <select id="dmx-theme-desktop" class="dmx-theme-select" data-dmx-theme-select aria-label="Theme"><option value="dark">Mission Control</option><option value="light">Light</option><option value="ares">Ares · Mars expedition</option></select>
 
+        <button type="button" class="deimos-a11y-trigger" data-a11y-open aria-haspopup="dialog" aria-controls="deimos-accessibility" aria-label="Accessibility"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 2 8-2M12 10.5v5m0 0-4 6m4-6 4 6"/></svg><span class="a11y-trigger-label">Accessibility</span></button>
         <span class="dmx-mono">Built by</span>
         <strong>ORBITRON V2</strong>
         <span class="dmx-mono">NASA Space Apps 2026</span>
@@ -131,6 +134,7 @@
           <strong id="dmx-breadcrumb-current" aria-live="polite">Mission Control</strong>
         </div>
         <div class="dmx-statusbar__meta">
+          <button type="button" class="deimos-a11y-trigger" data-a11y-open aria-haspopup="dialog" aria-controls="deimos-accessibility" aria-label="Accessibility"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 2 8-2M12 10.5v5m0 0-4 6m4-6 4 6"/></svg><span class="a11y-trigger-label">Accessibility</span></button>
           <span class="dmx-live dmx-hide-sm">Interface online</span>
           <time class="dmx-clock" id="dmx-clock">--:--:-- UTC</time>
         </div>
@@ -497,6 +501,25 @@
     </main>
   </div>
 
+  <dialog id="deimos-accessibility" aria-labelledby="a11y-title">
+    <header class="a11y-head"><h2 id="a11y-title">Accessibility preferences</h2><button type="button" class="deimos-a11y-trigger" data-a11y-close aria-label="Close accessibility panel">×</button></header>
+    <div class="a11y-content">
+      <p>Changes apply immediately and are saved in this browser.</p>
+      <fieldset><legend>Reading</legend>
+        <label class="a11y-option"><span>Text size</span><select data-a11y-setting="size"><option value="100">100%</option><option value="115">115%</option><option value="130">130%</option><option value="150">150%</option></select></label>
+        <label class="a11y-option"><span>Readable typeface</span><input type="checkbox" data-a11y-setting="readable"></label>
+        <label class="a11y-option"><span>Increased text spacing</span><input type="checkbox" data-a11y-setting="spacing"></label>
+        <label class="a11y-option"><span>Underline links</span><input type="checkbox" data-a11y-setting="links"></label>
+      </fieldset>
+      <fieldset><legend>Visual comfort</legend>
+        <label class="a11y-option"><span>High contrast</span><input type="checkbox" data-a11y-setting="contrast"></label>
+        <label class="a11y-option"><span>Enhanced keyboard focus</span><input type="checkbox" data-a11y-setting="focus"></label>
+        <label class="a11y-option"><span>Motion</span><select data-a11y-setting="motion"><option value="system">Use system setting</option><option value="reduce">Reduce motion</option></select></label>
+      </fieldset>
+      <div class="a11y-sample"><strong>Reading preview</strong><p>Explore Mars, plan a scientific expedition and discover the history of space missions.</p></div>
+    </div>
+    <footer class="a11y-footer"><button class="dmx-btn dmx-btn--ghost" type="button" data-a11y-reset>Restore defaults</button></footer>
+  </dialog>
   <script src="./js/theme.js?v=ares1"></script>
   <script src="./js/navigation.js?v=team1"></script>
   <script src="./js/integration.js?v=perf1"></script>

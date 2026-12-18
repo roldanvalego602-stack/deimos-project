@@ -7,7 +7,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 html { scroll-padding-top: 72px; }
-.dmx-body { background-color: var(--dmx-space); color: var(--dmx-white); font-family: var(--dmx-font-sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+.dmx-body { background-color: var(--dmx-space); color: var(--dmx-white); font-family: var(--dmx-font-sans); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 .dmx-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(1px 1px at 12% 18%, rgba(245, 247, 250, 0.7), transparent 60%), radial-gradient(1px 1px at 78% 12%, rgba(245, 247, 250, 0.5), transparent 60%), radial-gradient(1.5px 1.5px at 64% 72%, rgba(245, 247, 250, 0.6), transparent 60%), radial-gradient(1px 1px at 32% 84%, rgba(245, 247, 250, 0.4), transparent 60%), radial-gradient(1px 1px at 90% 54%, rgba(0, 217, 255, 0.6), transparent 60%), linear-gradient(var(--dmx-line) 1px, transparent 1px), linear-gradient(90deg, var(--dmx-line) 1px, transparent 1px); background-size: auto, auto, auto, auto, auto, 64px 64px, 64px 64px; -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, rgba(0, 0, 0, 0.35) 100%); mask-image: radial-gradient(ellipse at center, #000 40%, rgba(0, 0, 0, 0.35) 100%); opacity: 0.9; }
 .dmx-skip-link { position: absolute; top: -48px; left: 16px; z-index: 100; padding: 8px 14px; background: var(--dmx-cyan); color: var(--dmx-space); font-weight: 600; border-radius: 6px; text-decoration: none; }
 .dmx-skip-link:focus { top: 16px; }
@@ -277,3 +277,4 @@ html[data-dmx-theme="light"] .dmx-planet__img { filter: drop-shadow(0 0 40px rgb
  [data-dmx-theme="ares"] .dmx-card__foot{flex-wrap:wrap}
 }
 @media(min-width:961px) and (max-width:1250px){[data-dmx-theme="ares"] .dmx-card{grid-template-columns:60px 1fr 1fr}[data-dmx-theme="ares"] .dmx-card__foot{grid-column:2/-1}}
+

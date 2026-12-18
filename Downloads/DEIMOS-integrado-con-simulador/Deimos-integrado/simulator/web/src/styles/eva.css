@@ -154,13 +154,13 @@ button:hover, select:hover { border-color: var(--accent); }
 #game canvas{touch-action:none}
 .eva-touch{position:fixed;inset:0;pointer-events:none;z-index:16}
 .eva-touch :is(button,.panel){pointer-events:auto}
-.eva-touch button{min-height:44px;border-color:#526078;background:#16202eee;color:#f7f9fc;font-size:12px;touch-action:manipulation}
+.eva-touch button{min-height:44px;border-color:#526078;background:#16202eee;color:#f7f9fc;font-size:0.75rem;touch-action:manipulation}
 .eva-touch button:active,.eva-touch button.held{background:#245768;border-color:#65eaff}
 .eva-touch-top{position:absolute;top:8px;right:8px;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:58%}
 .eva-touch-top button{padding:6px 8px}
 .eva-touch-bottom{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));left:10px;right:10px;display:flex;justify-content:space-between;align-items:end;gap:8px}
 .eva-dpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:4px;touch-action:none}
-.eva-dpad button{font-size:22px;padding:0;touch-action:none;user-select:none}
+.eva-dpad button{font-size:1.375rem;padding:0;touch-action:none;user-select:none}
 .eva-dpad button[data-eva-hold="W"]{grid-column:2;grid-row:1}
 .eva-dpad button[data-eva-hold="A"]{grid-column:1;grid-row:2}
 .eva-dpad button[data-eva-hold="S"]{grid-column:2;grid-row:2}
@@ -184,8 +184,8 @@ button:hover, select:hover { border-color: var(--accent); }
 .eva-touch-mode #game{overflow:hidden}
 .eva-touch-mode #eva-telemetry{position:fixed;inset:0 0 auto;height:var(--eva-top);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px;padding:7px 9px;background:var(--eva-surface);border-bottom:1px solid var(--border);z-index:13}
 .eva-mini{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
-.eva-mini span{font-size:clamp(9px,2.8vw,12px);color:var(--muted);white-space:nowrap}
-.eva-mini strong{font-size:clamp(11px,3.2vw,14px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.eva-mini span{font-size:clamp(0.5625rem,2.8vw,0.75rem);color:var(--muted);white-space:nowrap}
+.eva-mini strong{font-size:clamp(0.6875rem,3.2vw,0.875rem);font-variant-numeric:tabular-nums;white-space:nowrap}
 .eva-mini .track{height:4px;margin:0}
 .eva-mini.warn .fill{background:var(--warn)}.eva-mini.low .fill{background:var(--low)}
 .eva-touch-mode .eva-touch-top{inset:auto 0 98px;max-width:none;height:50px;display:grid;grid-template-columns:1fr 1fr .62fr .62fr;gap:6px;padding:3px 8px;background:var(--eva-surface);border-top:1px solid var(--border)}
@@ -216,8 +216,9 @@ button:hover, select:hover { border-color: var(--accent); }
  .eva-touch-mode .eva-primary-actions{flex:0 0 132px}
  .eva-touch-mode #interaction{max-width:calc(100% - 286px)}
 }
-@media(max-width:340px){.eva-touch-mode .eva-dpad{grid-template-columns:repeat(3,40px)}.eva-touch-mode .eva-primary-actions button{font-size:11px}}
+@media(max-width:340px){.eva-touch-mode .eva-dpad{grid-template-columns:repeat(3,40px)}.eva-touch-mode .eva-primary-actions button{font-size:0.6875rem}}
 
 .eva-touch-mode .eva-primary-actions button{min-width:0;white-space:normal;line-height:1.18}
 .eva-touch-mode #controls button{min-height:44px}
 .eva-touch-mode #error{left:8px;right:8px;bottom:calc(var(--eva-bottom) + 8px);max-width:none}
+

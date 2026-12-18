@@ -17,6 +17,7 @@ PUBLIC_DIRS = (
 REQUIRED = (
     "index.html", "assets/logo.png", "assets/mars.png", "css/styles.css",
     "js/theme.js", "js/navigation.js", "js/integration.js",
+    "js/accessibility.js", "css/accessibility.css",
     "js/i18n.js", "js/i18n-dictionary.js", "mars-explorer/data/rad/radiation.csv",
     "mars-explorer/index.html", "mars-explorer/js/map.js",
     "mars-explorer/data/mola/megt00n090hb.xml",

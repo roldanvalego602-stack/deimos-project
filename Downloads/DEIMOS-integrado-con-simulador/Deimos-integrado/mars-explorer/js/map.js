@@ -396,7 +396,7 @@ function enableMarkerSelection(viewer) {
                 roll: 0
             },
 
-            duration: 2.5
+            duration: window.DEIMOSAccessibility?.isReducedMotion() ? 0 : 2.5
         });
 
         console.log("Selected region:", location.name);

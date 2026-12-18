@@ -46,12 +46,15 @@
         return image;
     }
 
+    function labelScale() { return (root.DEIMOSAccessibility?.get().size || 100) / 100; }
+
     function createBillboard(C, text, kind = 'region', doc = root.document) {
         const route = kind === 'route';
         const waypoint = kind === 'waypoint';
         const image = rasterize(doc, text);
         const billboard = {
             image: image.canvas,
+            scale: labelScale(),
             width: image.width,
             height: image.height,
             sizeInMeters: false,
@@ -65,5 +68,16 @@
     }
 
     if (typeof module === 'object' && module.exports) module.exports = { createBillboard, FONT, DENSITY };
-    else root.DEIMOS_MAP_LABELS = Object.freeze({ createBillboard });
+    else {
+        root.DEIMOS_MAP_LABELS = Object.freeze({ createBillboard });
+        root.addEventListener('deimos:accessibility', () => {
+            const viewer = root.viewer;
+            if (!viewer || viewer.isDestroyed?.()) return;
+            for (const entity of viewer.entities.values) {
+                if (entity.billboard) entity.billboard.scale = labelScale();
+            }
+            viewer.scene.requestRender();
+        });
+    }
 })(typeof window === 'object' ? window : globalThis);
+

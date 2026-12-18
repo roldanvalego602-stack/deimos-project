@@ -1,0 +1,78 @@
+/* Accessibility preferences are independent of the selected visual theme. */
+html { font-size: calc(100% * var(--deimos-text-scale, 1)); }
+.deimos-a11y-trigger { min-width:44px; min-height:44px; padding:6px 10px; border:1px solid var(--dmx-line-strong,#607585); border-radius:8px; background:var(--dmx-space,#071218); color:var(--dmx-white,#fff); font:inherit; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+.deimos-a11y-trigger svg { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; }
+.deimos-a11y-trigger:hover { border-color:var(--dmx-cyan,#67e8f9); }
+#deimos-accessibility { width:min(540px,calc(100% - 24px)); max-height:calc(100dvh - 24px); overflow:auto; padding:0; margin:auto; background:var(--dmx-space,#0a151c); color:var(--dmx-white,#fff); border:1px solid var(--dmx-line-strong,#607585); border-radius:16px; box-shadow:0 18px 80px #0009; font-family:var(--dmx-font-sans,system-ui,sans-serif); line-height:1.5; }
+#deimos-accessibility::backdrop { background:#000b; }
+.a11y-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 20px; border-bottom:1px solid var(--dmx-line-strong,#607585); }
+.a11y-head h2 { margin:0; font-size:1.25rem; line-height:1.3; }
+.a11y-content { padding:18px 20px; display:grid; gap:14px; }
+.a11y-content p { margin:0; color:var(--dmx-slate,#b9dde1); font-size:.88rem; }
+.a11y-content fieldset { margin:0; padding:0; border:0; min-width:0; display:grid; gap:8px; }
+.a11y-content legend { font-weight:650; margin-bottom:8px; }
+.a11y-option { display:flex; align-items:center; justify-content:space-between; gap:12px; border:1px solid var(--dmx-line,#607585); border-radius:8px; min-height:48px; padding:8px 12px; font-size:.92rem; cursor:pointer; }
+.a11y-option > span { overflow-wrap:anywhere; }
+.a11y-option input { flex:none; width:22px; height:22px; accent-color:var(--dmx-cyan,#22d3ee); cursor:pointer; }
+.a11y-option select { min-width:0; max-width:52%; min-height:44px; font:inherit; background:var(--dmx-space,#071218); color:var(--dmx-white,#fff); border:1px solid var(--dmx-line-strong,#607585); border-radius:6px; padding:5px; }
+.a11y-sample { border:1px solid var(--dmx-line-strong,#607585); padding:12px; border-radius:8px; }
+.a11y-sample strong { display:block; margin-bottom:4px; }
+.a11y-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:14px 20px; border-top:1px solid var(--dmx-line-strong,#607585); }
+.a11y-footer button { font:inherit; min-height:44px; padding:8px 12px; }
+.dmx-sidebar { overflow-y:auto; }
+.dmx-statusbar,.dmx-statusbar__meta { flex-wrap:wrap; }
+@media(max-width:620px) { .dmx-statusbar .a11y-trigger-label { display:none; } .dmx-statusbar__meta { gap:5px; } .a11y-head,.a11y-content,.a11y-footer { padding:12px; } }
+/* Use a conventional typeface without forcing it onto scientific/canvas imagery. */
+:root[data-a11y-readable] { --dmx-font-sans:Arial,Verdana,sans-serif; --dmx-font-mono:Arial,Verdana,sans-serif; }
+html[data-a11y-readable] :is(body,button,input,select,textarea,.dmx-mono,.dmx-tag,.dmx-nav__code) { font-family:Arial,Verdana,sans-serif !important; }
+html[data-a11y-spacing] :is(p,li,dd,dt,figcaption,label,.a11y-option,.dmx-card__text,.dmx-nav__btn,.story-body,.muted,.readout) { line-height:1.7 !important; letter-spacing:.055em !important; word-spacing:.12em !important; overflow-wrap:anywhere; }
+html[data-a11y-links] a:not(.cesium-credit-logoContainer a):not(.cesium-credit-container a) { text-decoration:underline !important; text-underline-offset:.16em; text-decoration-thickness:.12em; }
+html[data-a11y-focus] :focus-visible { outline:3px solid #ffe600 !important; outline-offset:4px !important; box-shadow:0 0 0 2px #000 !important; }
+html[data-a11y-motion] *,html[data-a11y-motion] *::before,html[data-a11y-motion] *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+/* High contrast affects UI chrome and text, not terrain, photos, canvas, data colors or third-party embeds. */
+:root[data-a11y-contrast] { --dmx-space:#000; --dmx-white:#fff; --dmx-slate:#fff; --dmx-cyan:#fff173; --dmx-mars:#fff173; --dmx-line:#fff; --dmx-line-strong:#fff; --dmx-navy:#000; --dmx-navy-2:#181818; --dmx-cyan-soft:#181818; --dmx-mars-soft:#181818; --text:#fff; --muted:#fff; --accent:#fff173; --border:#fff; --eva-surface:#000; --eva-control:#000; }
+html[data-a11y-contrast] :is(.dmx-sidebar,.dmx-topbar,.dmx-statusbar,.dmx-panel,.dmx-card,.dmx-team__member,.dmx-team__area,.dmx-team__photo,.dmx-team__news-card,.dmx-team__award,.dmx-team__thanks,#deimos-accessibility,.science-layers,.region-panel,.mission-planner,.voice-control,.map-failure-card,.map-touch-tools,.story,.bubble,.dock,.topbar,.panel,#eva-telemetry,.eva-touch-top,.eva-touch-bottom,#toast,#interaction,#event-banner,#end .card) { background:#000 !important; color:#fff !important; border-color:#fff !important; box-shadow:none !important; }
+html[data-a11y-contrast] .dmx-body::before,html[data-a11y-contrast] .dmx-card::after { display:none; }
+html[data-a11y-contrast] :is(.dmx-body,.science-layers,.region-panel,.mission-planner,.voice-control,.story,.bubble,.dock,.panel,#eva-telemetry) :is(p,span,small,label,h1,h2,h3,h4,dt,dd,strong,li,output) { color:#fff !important; -webkit-text-stroke:0; text-shadow:none; }
+html[data-a11y-contrast] :is(.mission-header) { background:#000; padding:6px; border:1px solid white; }
+html[data-a11y-contrast] .mission-header :is(h1,span,p) { color:#fff; }
+html[data-a11y-contrast] :is(.dmx-body, .mission-planner,.science-layers,.region-panel,.voice-control,.map-touch-tools,.map-failure-card,.story,.dock,.panel,.eva-touch,#deimos-accessibility) :is(button,select,input:not([type=range]):not([type=checkbox]),textarea) { color:#fff !important; background:#000 !important; border-color:#fff !important; }
+html[data-a11y-contrast] :is(button[aria-current="page"],button[aria-selected="true"],button[aria-expanded="true"],.layer-button.active,.rbtn.active,.dmx-btn--primary) { box-shadow:inset 0 0 0 2px #fff173 !important; border-color:#fff173 !important; }
+html[data-a11y-contrast] :is(.dmx-body,.mission-planner,.science-layers,.region-panel,.voice-control,.story,.panel) a { color:#fff173 !important; text-decoration:underline; }
+html[data-a11y-contrast] :focus-visible { outline:3px solid #fff173 !important; outline-offset:3px; }
+html[data-a11y-contrast] .dmx-hero__title span { color:#fff !important; }
+html[data-a11y-contrast] .dmx-btn--primary { color:#fff !important; background:#000 !important; }
+/* Reflow enlarged text within bounded panels; leave map and simulator coordinate systems untouched. */
+html:not([data-a11y-size="100"]) :is(.mission-planner,.science-layers,.region-panel,.voice-control,.story-body,.panel) { overflow-wrap:anywhere; }
+html:not([data-a11y-size="100"]) :is(.mission-planner,.science-layers,.region-panel) :is(button,input,select,textarea) { font-size:max(.85rem, 12px); }
+html:not([data-a11y-size="100"]) .story-head { padding:8px; }
+html:not([data-a11y-size="100"]) .scene { --dock:calc(76px * var(--deimos-text-scale)); --head:calc(46px * var(--deimos-text-scale)); }
+html:not([data-a11y-size="100"]) .rbtn { width:calc(68px * var(--deimos-text-scale)); }
+html:not([data-a11y-size="100"]) .rbtn .nm { white-space:normal; overflow-wrap:anywhere; }
+html:not([data-a11y-size="100"]) .story { max-height:calc(100% - 20px); top:10px; bottom:auto; }
+html.eva-touch-mode:not([data-a11y-size="100"]) .eva-mini span { white-space:normal; line-height:1.1; overflow-wrap:anywhere; }
+html.eva-touch-mode:not([data-a11y-size="100"]) { --eva-top:calc(58px * var(--deimos-text-scale)); }
+@media(max-height:390px) and (min-width:450px) { html.eva-touch-mode:not([data-a11y-size="100"]) { --eva-top:calc(48px * var(--deimos-text-scale)); } }
+html.eva-touch-mode[data-a11y-contrast] { --eva-surface:#000; --eva-control:#000; }
+html[data-a11y-contrast] :is(.mission-metric,.mission-tab-page,.region-coordinates,.layer-button,.dmx-team__news,.a11y-option) { background:#000 !important; color:#fff !important; border-color:#fff !important; }
+html[data-a11y-contrast] :is(.dmx-body,.mission-planner,.science-layers,.region-panel,.voice-control,.story,.panel) :is(button,select,input,textarea) { border-style:solid; }
+html:not([data-a11y-size="100"]) :is(.dmx-sidebar__footer,.dmx-nav__btn) { overflow-wrap:anywhere; }
+html:not([data-a11y-size="100"]) .map-touch-tools button { min-width:0; overflow-wrap:anywhere; }
+html[data-a11y-motion] .dmx-body::before { animation:none; }
+
+html[data-a11y-contrast][data-dmx-theme] .dmx-body { background:#000 !important; color:#fff !important; }
+html[data-a11y-contrast] :is(.dmx-body,.story,.panel) a:focus-visible { outline-color:#fff173 !important; }
+html[data-a11y-contrast] .dmx-skip-link { background:#fff173 !important; color:#000 !important; }
+html[data-a11y-contrast] :is(.dmx-body,.mission-planner,.science-layers,.region-panel,.voice-control,.story,.panel) button:disabled { color:#bdbdbd !important; border-color:#888 !important; }
+html[data-a11y-contrast] .a11y-option input { accent-color:#fff173; }
+html[data-a11y-contrast] .dmx-btn--ghost { color:#fff !important; }
+html[data-a11y-contrast] .story .tab.on { background:#fff173 !important; color:#000 !important; }
+html:not([data-a11y-size="100"]) .map-touch-finish { font-size:.875rem; }
+html:not([data-a11y-size="100"]) .map-touch-tools button { font-size:.6875rem; height:auto; min-height:44px; }
+@media(max-width:960px) { html:not([data-a11y-size="100"]) .dmx-topbar .dmx-brand__name { font-size:.75rem; overflow-wrap:anywhere; } }
+/* More vertical room for wrapped action labels at the larger text settings. */
+@media (min-height:391px) {
+ html.eva-touch-mode:not([data-a11y-size="100"]) { --eva-bottom:calc(148px + 38px * (var(--deimos-text-scale) - 1)); }
+ html.eva-touch-mode:not([data-a11y-size="100"]) .eva-touch-top { height:calc(50px + 38px * (var(--deimos-text-scale) - 1)); }
+ html.eva-touch-mode:not([data-a11y-size="100"]) .eva-touch-top button { line-height:1.15; overflow-wrap:anywhere; }
+}

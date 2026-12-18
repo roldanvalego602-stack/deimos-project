@@ -25,19 +25,19 @@ body {
 
 .mission-header span {
     color: #E97845;
-    font-size: 12px;
+    font-size: 0.75rem;
     letter-spacing: 4px;
 }
 
 .mission-header h1 {
-    font-size: 28px;
+    font-size: 1.75rem;
     letter-spacing: 3px;
     margin: 8px 0;
 }
 
 .mission-header p {
     color: #94A3B8;
-    font-size: 12px;
+    font-size: 0.75rem;
 }
 
 /* SCIENTIFIC REGION PANEL */
@@ -73,7 +73,7 @@ body {
 
 .panel-header span {
     color: #22D3EE;
-    font-size: 11px;
+    font-size: 0.6875rem;
     letter-spacing: 2px;
 }
 
@@ -81,24 +81,24 @@ body {
     background: transparent;
     border: none;
     color: white;
-    font-size: 25px;
+    font-size: 1.5625rem;
     cursor: pointer;
 }
 
 .region-panel h2 {
-    font-size: 26px;
+    font-size: 1.625rem;
     color: #F5F7FA;
 }
 
 .region-panel h3 {
     color: #94A3B8;
-    font-size: 11px;
+    font-size: 0.6875rem;
     letter-spacing: 2px;
 }
 
 .region-panel p {
     color: #CBD5E1;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.6;
 }
 
@@ -115,7 +115,7 @@ body {
 
 .region-coordinates span {
     display: block;
-    font-size: 10px;
+    font-size: 0.625rem;
     color: #94A3B8;
     margin-bottom: 8px;
 }
@@ -123,11 +123,11 @@ body {
 .region-coordinates strong {
     font-family: monospace;
     color: #22D3EE;
-    font-size: 18px;
+    font-size: 1.125rem;
 }
 
 #region-datasets {
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: #94A3B8;
     line-height: 1.6;
 }
@@ -181,7 +181,7 @@ body {
     background: #112B38;
     color: #22D3EE;
 
-    font-size: 24px;
+    font-size: 1.5rem;
     cursor: pointer;
     transition: 0.3s;
 }
@@ -199,20 +199,20 @@ body {
 
 .voice-info span {
     color: #22D3EE;
-    font-size: 10px;
+    font-size: 0.625rem;
     letter-spacing: 2px;
 }
 
 .voice-info p {
     color: #F5F7FA;
-    font-size: 13px;
+    font-size: 0.8125rem;
     margin: 6px 0;
 }
 
 .voice-info small {
     display: block;
     color: #94A3B8;
-    font-size: 11px;
+    font-size: 0.6875rem;
 }
 
 #voice-language {
@@ -255,14 +255,14 @@ body {
 }
 
 .science-layers h3 {
-    font-size: 14px;
+    font-size: 0.875rem;
     letter-spacing: 2px;
     margin: 0 0 8px;
 }
 
 .science-subtitle {
     color: #22D3EE;
-    font-size: 10px;
+    font-size: 0.625rem;
     letter-spacing: 2px;
     display: block;
     margin-bottom: 20px;
@@ -295,7 +295,7 @@ body {
 .science-layers label {
     display: block;
     color: #94A3B8;
-    font-size: 11px;
+    font-size: 0.6875rem;
     margin-top: 16px;
 }
 
@@ -307,7 +307,7 @@ body {
 #layer-status,
 #science-information {
     color: #94A3B8;
-    font-size: 12px;
+    font-size: 0.75rem;
     line-height: 1.6;
 }
 
@@ -343,7 +343,7 @@ body {
     border: 1px solid #334155;
     border-radius: 6px;
 
-    font-size: 22px;
+    font-size: 1.375rem;
     cursor: pointer;
     transition: background 0.2s;
 }
@@ -379,13 +379,13 @@ body {
 
 .rad-tag {
     color: #E97845;
-    font-size: 10px;
+    font-size: 0.625rem;
     letter-spacing: 2px;
 }
 
 .radiation-monitor h2 {
     color: #F5F7FA;
-    font-size: 21px;
+    font-size: 1.3125rem;
 }
 
 .rad-metric {
@@ -400,7 +400,7 @@ body {
 .rad-metric small {
     display: block;
     color: #94A3B8;
-    font-size: 9px;
+    font-size: 0.5625rem;
     letter-spacing: 1px;
 }
 
@@ -408,13 +408,13 @@ body {
     display: block;
     margin: 6px 0;
     font-family: monospace;
-    font-size: 32px;
+    font-size: 2rem;
     color: #E97845 !important;
 }
 
 .rad-metric span {
     color: #94A3B8;
-    font-size: 12px;
+    font-size: 0.75rem;
 }
 
 .rad-result strong {
@@ -436,7 +436,7 @@ body {
 
 .rad-event strong {
     color: #F87171 !important;
-    font-size: 23px;
+    font-size: 1.4375rem;
 }
 
 .rad-warning {
@@ -444,7 +444,7 @@ body {
     padding: 12px;
     border-left: 3px solid #E97845;
     background: rgba(233, 120, 69, 0.08);
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: #C9B6A6;
 }
 
@@ -515,25 +515,25 @@ body {
 .map-failure[hidden], .map-failure a[hidden] { display: none !important; }
 .map-failure { position: absolute; inset: 0; z-index: 300; box-sizing: border-box; display: grid; place-items: center; overflow: auto; padding: 24px; background: radial-gradient(ellipse at 50% 35%, #17353c 0%, #08181e 55%, #030c12 100%); color: #d8eef0; }
 .map-failure-card { width: min(100%, 520px); box-sizing: border-box; padding: clamp(20px, 5vw, 36px); border: 1px solid #28555c; border-radius: 12px; background: rgba(4, 19, 25, .92); box-shadow: 0 16px 60px #0006; }
-.map-failure-card h2 { font-size: clamp(20px, 4vw, 26px); line-height: 1.25; color: #ecfcff; margin: 12px 0; }
-.map-failure-card p { margin: 0 0 20px; line-height: 1.65; color: #a8c7cb; font-size: 14px; }
-.map-failure-kicker { font: 12px monospace; color: #70c8d2; letter-spacing: .1em; }
+.map-failure-card h2 { font-size: clamp(1.25rem, 4vw, 1.625rem); line-height: 1.25; color: #ecfcff; margin: 12px 0; }
+.map-failure-card p { margin: 0 0 20px; line-height: 1.65; color: #a8c7cb; font-size: 0.875rem; }
+.map-failure-kicker { font: .75rem monospace; color: #70c8d2; letter-spacing: .1em; }
 .map-failure-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.map-failure-actions button, .map-failure-actions a { display: inline-flex; padding: 11px 15px; align-items: center; text-decoration: none; border: 1px solid #36727e; border-radius: 6px; font: inherit; font-size: 14px; cursor: pointer; color: #ddfaff; background: #113039; }
+.map-failure-actions button, .map-failure-actions a { display: inline-flex; padding: 11px 15px; align-items: center; text-decoration: none; border: 1px solid #36727e; border-radius: 6px; font: inherit; font-size: 0.875rem; cursor: pointer; color: #ddfaff; background: #113039; }
 .map-failure-actions :focus-visible { outline: 2px solid #86edff; outline-offset: 3px; }
-.map-failure-card .map-failure-note { margin: 22px 0 0; font-size: 12px; }
+.map-failure-card .map-failure-note { margin: 22px 0 0; font-size: 0.75rem; }
 .map-unavailable :is(#science-layers, #voice-control, #voice-crosshair, #region-panel, #open-mission, #mission-panel, .mission-header) { display: none !important; }
 
 .map-touch-tools,#voice-details{display:none}
-.map-touch-finish{position:absolute;top:86px;left:50%;transform:translateX(-50%);z-index:80;padding:12px 18px;min-height:44px;border:1px solid #22d3ee;border-radius:8px;background:#0b1726;color:#fff;font:600 14px Arial,sans-serif}
+.map-touch-finish{position:absolute;top:86px;left:50%;transform:translateX(-50%);z-index:80;padding:12px 18px;min-height:44px;border:1px solid #22d3ee;border-radius:8px;background:#0b1726;color:#fff;font:600 .875rem Arial,sans-serif}
 .map-touch-finish[hidden]{display:none}
 .map-unavailable :is(.map-touch-tools,.map-touch-finish){display:none!important}
 #cesiumContainer canvas{touch-action:none}
 @media(max-width:760px),(pointer:coarse){
  .mission-header{top:12px;left:12px;max-width:calc(100% - 90px)}
- .mission-header span{font-size:10px;letter-spacing:1.5px}
- .mission-header h1{font-size:clamp(17px,4.2vw,24px);letter-spacing:.8px;margin:4px 0}
- .mission-header p{font-size:11px;margin:0}
+ .mission-header span{font-size:0.625rem;letter-spacing:1.5px}
+ .mission-header h1{font-size:clamp(1.0625rem,4.2vw,1.5rem);letter-spacing:.8px;margin:4px 0}
+ .mission-header p{font-size:0.6875rem;margin:0}
  .science-layers{top:84px;left:10px;width:min(300px,calc(100% - 20px));max-height:55%;padding:12px;overscroll-behavior:contain}
  .science-layers.collapsed{width:54px;padding:5px}
  #toggle-layers,#close-panel{width:44px;height:44px;min-width:44px}
@@ -541,12 +541,12 @@ body {
  .region-panel{top:auto;bottom:65px;left:10px;right:10px;width:auto;max-width:none;max-height:65%;padding:16px;overscroll-behavior:contain;z-index:45}
  .region-coordinates{flex-wrap:wrap;gap:14px}
  .voice-control{bottom:14px;left:10px;padding:6px;gap:6px;width:auto;max-width:calc(100% - 112px);flex-wrap:wrap}
- #voice-button{width:44px;height:44px;font-size:20px}
- #voice-details{display:block;min-height:44px;border:1px solid #334155;border-radius:7px;background:#111b2e;color:#e2e8f0;font:inherit;font-size:12px;padding:6px 8px}
+ #voice-button{width:44px;height:44px;font-size:1.25rem}
+ #voice-details{display:block;min-height:44px;border:1px solid #334155;border-radius:7px;background:#111b2e;color:#e2e8f0;font:inherit;font-size:0.75rem;padding:6px 8px}
  .voice-control:not(.voice-expanded) .voice-info{display:none}
  .voice-expanded .voice-info{flex-basis:100%;padding:4px 7px}
  .map-touch-tools{position:absolute;z-index:29;bottom:14px;right:10px;display:flex;gap:5px}
- .map-touch-tools button{width:44px;height:44px;border:1px solid #334155;border-radius:8px;background:#0b1726;color:white;font-size:23px}
+ .map-touch-tools button{width:44px;height:44px;border:1px solid #334155;border-radius:8px;background:#0b1726;color:white;font-size:1.4375rem}
  .map-touch-mapping .science-layers,.map-touch-mapping .voice-control{display:none}
  .cesium-viewer-toolbar{top:6px!important;right:5px!important}
 }
@@ -562,15 +562,15 @@ body {
  .mission-header{top:9px;left:10px;max-width:calc(100% - 88px);text-shadow:0 1px 4px #000}
  .mission-header p{display:none}
  .map-touch-tools{bottom:32px;left:8px;right:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px 44px;gap:4px;padding:5px;background:#08101cf5;border:1px solid #334155;border-radius:10px;z-index:80}
- .map-touch-tools button{width:100%;height:44px;min-width:0;padding:4px;font:600 11px Arial,sans-serif;white-space:normal;overflow-wrap:anywhere}
- .map-touch-tools button:is(#map-zoom-in,#map-zoom-out){font-size:23px}
+ .map-touch-tools button{width:100%;height:44px;min-width:0;padding:4px;font:600 .6875rem Arial,sans-serif;white-space:normal;overflow-wrap:anywhere}
+ .map-touch-tools button:is(#map-zoom-in,#map-zoom-out){font-size:1.4375rem}
  .map-touch-tools button[aria-expanded="true"]{border-color:#22d3ee;background:#12313e;color:#7eeaff}
  #science-layers,#voice-control{display:none}
  body[data-map-mobile-panel="layers"] #science-layers,body[data-map-mobile-panel="voice"] #voice-control{display:block}
  #science-layers,#voice-control,.region-panel{top:auto;bottom:94px;left:8px;right:8px;width:auto;max-width:none;max-height:calc(100% - 156px);padding:12px;overflow:auto;overscroll-behavior:contain;z-index:60;background:#080d18fa}
  #science-layers .layers-header,.region-panel .panel-header{position:sticky;top:-12px;padding:5px 0;background:#080d18;z-index:2}
  #science-layers #toggle-layers{display:none}
- #science-layers #map-layers-close,#voice-details{display:block;min-width:44px;min-height:44px;font-size:22px;border:1px solid #334155;border-radius:7px;color:#fff;background:#111b2e}
+ #science-layers #map-layers-close,#voice-details{display:block;min-width:44px;min-height:44px;font-size:1.375rem;border:1px solid #334155;border-radius:7px;color:#fff;background:#111b2e}
  #science-layers.collapsed{width:auto;padding:12px}
  #science-layers.collapsed .layers-header h3{display:block}
  #science-layers.collapsed>.layer-button,#science-layers.collapsed>#layer-status,#science-layers.collapsed>#science-information,#science-layers.collapsed>label,#science-layers.collapsed>input,#science-layers.collapsed>.science-subtitle{display:block}
@@ -578,15 +578,15 @@ body {
  #voice-control #voice-details{position:absolute;top:8px;right:8px}
  #voice-control #voice-button{margin-bottom:8px}
  #voice-control .voice-info{display:block}
- #voice-control #voice-language{min-height:44px;width:100%;font-size:16px}
- .region-panel h2{font-size:20px}
+ #voice-control #voice-language{min-height:44px;width:100%;font-size:1rem}
+ .region-panel h2{font-size:1.25rem}
  .map-touch-mapping #science-layers,.map-touch-mapping #voice-control,.map-touch-mapping .region-panel{display:none!important}
  .map-touch-mapping .map-touch-tools{left:auto;grid-template-columns:44px 44px}
  .map-touch-mapping .map-touch-tools button:not(#map-zoom-in):not(#map-zoom-out){display:none}
  .map-touch-finish{top:62px;max-width:90%}
  [data-dmx-theme="ares"] :is(.map-touch-tools,#science-layers .layers-header,.region-panel .panel-header){background:#2c1d15f5;border-color:#936b50}
 }
-@media(max-width:340px){.map-touch-tools button{font-size:10px}.map-touch-tools{gap:3px;grid-template-columns:repeat(3,minmax(0,1fr)) 40px 40px}}
+@media(max-width:340px){.map-touch-tools button{font-size:0.625rem}.map-touch-tools{gap:3px;grid-template-columns:repeat(3,minmax(0,1fr)) 40px 40px}}
 
 
 /* Visible keyboard focus across map themes. */
