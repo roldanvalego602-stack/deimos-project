@@ -25,7 +25,7 @@
 .dmx-team__gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
 .dmx-team__photo { display:flex; flex-direction:column; padding:0; overflow:hidden; text-align:left; color:var(--dmx-white); background:var(--dmx-space); border:1px solid var(--dmx-line); border-radius:var(--dmx-radius); font:inherit; cursor:zoom-in; }
 .dmx-team__photo:focus-visible,.dmx-team__photo:hover { outline:2px solid var(--dmx-cyan); outline-offset:3px; }
-.dmx-team__photo img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+.dmx-team__photo img { width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; display:block; background:#08151a; }
 .dmx-team__photo-caption { padding:14px; font-size:.87rem; line-height:1.5; }
 .dmx-team__lightbox { box-sizing:border-box; width:min(920px,94vw); max-height:92vh; overflow:auto; border:1px solid var(--dmx-line-strong); border-radius:var(--dmx-radius); background:var(--dmx-space); color:var(--dmx-white); padding:clamp(14px,3vw,24px); }
 .dmx-team__lightbox::backdrop { background:rgba(0,0,0,.83); backdrop-filter:blur(5px); }
@@ -55,9 +55,42 @@
 .dmx-team__moments{margin-top:36px}
 .dmx-team__moments h3{font-size:clamp(1.1rem,2vw,1.4rem);margin:0}
 .dmx-team__gallery--moments{grid-template-columns:repeat(2,minmax(0,1fr))}
-.dmx-team__gallery--moments .dmx-team__photo img{aspect-ratio:16/10;object-fit:contain;background:#08151a}
-.dmx-team__photo img{transition:transform .25s ease}
-.dmx-team__photo:hover img{transform:scale(1.025)}
-@media(prefers-reduced-motion:reduce){.dmx-team__photo img{transition:none}.dmx-team__photo:hover img{transform:none}}
+.dmx-team__gallery--moments .dmx-team__photo img{aspect-ratio:auto;height:clamp(260px,44vw,440px);object-fit:contain;background:#08151a}
+.dmx-team__photo-caption{width:100%;box-sizing:border-box;margin-top:auto}
 @media(max-width:620px){.dmx-team__award{grid-template-columns:1fr}.dmx-team__award-photo{min-height:0}.dmx-team__award-photo img{max-height:280px}}
 @media(max-width:500px){.dmx-team__gallery--moments{grid-template-columns:1fr}}
+
+/* The documentary gallery keeps every original photograph visible.
+   Two landscape images flank the tall photograph of the trophy. */
+#dmx-team-gallery .dmx-team__photo:has(img[src$="/06-premio.webp"]) img {
+  aspect-ratio:719/1600;
+  max-height:540px;
+  object-fit:contain;
+}
+@media(min-width:980px) {
+  #dmx-team-gallery:has(> .dmx-team__photo:nth-child(3):last-child) {
+    grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+    align-items:stretch;
+  }
+  #dmx-team-gallery:has(> .dmx-team__photo:nth-child(3):last-child) > .dmx-team__photo:has(img[src$="/06-premio.webp"]) {
+    grid-column:2;
+    grid-row:1 / span 2;
+  }
+  #dmx-team-gallery:has(> .dmx-team__photo:nth-child(3):last-child) > .dmx-team__photo:has(img[src$="/06-premio.webp"]) img {
+    flex:1 1 0;
+    min-height:0;
+    height:0;
+    max-height:none;
+    aspect-ratio:auto;
+  }
+}
+@media(max-width:979px) {
+  #dmx-team-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+  #dmx-team-gallery .dmx-team__photo:has(img[src$="/06-premio.webp"]) img { max-height:400px; }
+}
+@media(max-width:580px) {
+  #dmx-team-gallery { grid-template-columns:1fr; }
+  .dmx-team__gallery--moments { grid-template-columns:1fr; }
+  .dmx-team__gallery--moments .dmx-team__photo img { height:auto; max-height:460px; }
+  #dmx-team-gallery .dmx-team__photo:has(img[src$="/06-premio.webp"]) img { max-height:460px; }
+}
