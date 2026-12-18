@@ -1,4 +1,4 @@
-/* Confirmed team roster. Only add approved original photos in assets/team/. */
+/* Confirmed ORBITRON V2 roster and authorized photographic record. */
 window.DEIMOS_TEAM_DATA = {
   "members": [
     {
@@ -32,6 +32,36 @@ window.DEIMOS_TEAM_DATA = {
       "contribution": "Led project planning, role assignment, technical problem-solving and supervision of the team's work. Developed the interactive Mars map and implemented its voice assistant during the final integration."
     }
   ],
-  "photos": [],
-  "acknowledgements": []
+  "photos": [
+    {
+      "src": "assets/team/01-planificacion.webp",
+      "alt": "Initial concepts and project phases on a whiteboard",
+      "caption": "Preparation the day before the event"
+    },
+    {
+      "src": "assets/team/06-premio.webp",
+      "alt": "NASA Space Apps Challenge 2026 trophy",
+      "caption": "Best Use of Science and Technology — local winner, Durango"
+    },
+    {
+      "src": "assets/team/08-regreso.webp",
+      "alt": "ORBITRON V2 group holding the trophy and team name",
+      "caption": "Back at our university with the recognition"
+    },
+    {
+      "src": "assets/team/09-camino.webp",
+      "alt": "A quiet moment during the trip",
+      "caption": "On the way to the venue",
+      "group": "moments"
+    },
+    {
+      "src": "assets/team/10-descanso.webp",
+      "alt": "A participant using a laptop in the gym",
+      "caption": "A break between development sessions",
+      "group": "moments"
+    }
+  ],
+  "acknowledgements": [
+    "To our university, the event organizers and the advisors who offered guidance and feedback throughout the challenge."
+  ]
 };

@@ -13,7 +13,7 @@
         return {
             members: members.map(m => ({name:clean(m?.name),role:clean(m?.role),contribution:clean(m?.contribution),photo:imagePath(m?.photo)}))
                 .filter(m => m.name && m.role && m.contribution),
-            photos: photos.map(p => ({src:imagePath(p?.src),alt:clean(p?.alt),caption:clean(p?.caption)}))
+            photos: photos.map(p => ({src:imagePath(p?.src),alt:clean(p?.alt),caption:clean(p?.caption),...(p?.group==="moments"?{group:"moments"}:{})}))
                 .filter(p => p.src && p.alt && p.caption),
             acknowledgements: thanks.map(clean).filter(Boolean)
         };
@@ -53,6 +53,8 @@
         $('dmx-gallery-prev').disabled=data.photos.length<2;
         $('dmx-gallery-next').disabled=data.photos.length<2;
     }
+    const moments = $('dmx-team-moments-gallery');
+    let mainCount=0, momentCount=0;
     data.photos.forEach((photo,i)=>{
         const button=el('button','dmx-team__photo');
         button.type='button';
@@ -62,9 +64,11 @@
         button.addEventListener('click',()=>{
             opener=button; show(i); dialog.showModal(); $('dmx-gallery-close').focus();
         });
-        gallery.append(button);
+        if (photo.group==='moments' && moments) { moments.append(button); momentCount++; }
+        else { gallery.append(button); mainCount++; }
     });
-    $('dmx-team-gallery-pending').hidden = data.photos.length > 0;
+    $('dmx-team-gallery-pending').hidden = mainCount > 0;
+    if ($('dmx-team-moments')) $('dmx-team-moments').hidden = momentCount===0;
     $('dmx-gallery-close').addEventListener('click',()=>dialog.close());
     $('dmx-gallery-prev').addEventListener('click',()=>show(index-1));
     $('dmx-gallery-next').addEventListener('click',()=>show(index+1));

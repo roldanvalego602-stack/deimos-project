@@ -43,3 +43,21 @@
 .dmx-team [hidden]:not(dialog) { display:none !important; }
 @media(max-width:720px) { .dmx-team__hero { grid-template-columns:1fr; gap:22px; } .dmx-team__identity { justify-self:start; width:94px; } .dmx-team__gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:500px) { .dmx-team__areas,.dmx-team__roster,.dmx-team__gallery { grid-template-columns:1fr; } .dmx-team__gallery-empty { align-items:flex-start; } }
+
+/* Recognition and the two distinct chapters of the photographic record. */
+.dmx-team__award{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(150px,1fr);margin-top:20px;overflow:hidden;align-items:stretch;border-color:var(--dmx-line-strong)}
+.dmx-team__award-body{padding:clamp(22px,5vw,46px);align-self:center}
+.dmx-team__award h2{font-size:clamp(1.65rem,4vw,3.1rem);line-height:1.08;letter-spacing:-.035em;margin:14px 0 15px;max-width:19ch}
+.dmx-team__award-status{color:var(--dmx-cyan);font-weight:600;margin:0 0 14px}
+.dmx-team__award-body p:last-child{color:var(--dmx-slate);line-height:1.65;margin:0;max-width:48ch}
+.dmx-team__award-photo{margin:0;min-height:290px;display:grid;place-items:center;background:#08151a;overflow:hidden;padding:16px}
+.dmx-team__award-photo img{display:block;width:100%;height:100%;max-height:350px;object-fit:contain}
+.dmx-team__moments{margin-top:36px}
+.dmx-team__moments h3{font-size:clamp(1.1rem,2vw,1.4rem);margin:0}
+.dmx-team__gallery--moments{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dmx-team__gallery--moments .dmx-team__photo img{aspect-ratio:16/10;object-fit:contain;background:#08151a}
+.dmx-team__photo img{transition:transform .25s ease}
+.dmx-team__photo:hover img{transform:scale(1.025)}
+@media(prefers-reduced-motion:reduce){.dmx-team__photo img{transition:none}.dmx-team__photo:hover img{transform:none}}
+@media(max-width:620px){.dmx-team__award{grid-template-columns:1fr}.dmx-team__award-photo{min-height:0}.dmx-team__award-photo img{max-height:280px}}
+@media(max-width:500px){.dmx-team__gallery--moments{grid-template-columns:1fr}}

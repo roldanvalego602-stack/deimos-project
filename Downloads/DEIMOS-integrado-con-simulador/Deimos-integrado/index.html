@@ -20,8 +20,8 @@
 
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="stylesheet" href="./css/styles.css" />
-  <link rel="stylesheet" href="./css/team.css" />
-  <script src="./js/i18n-dictionary.js?v=team1"></script>
+  <link rel="stylesheet" href="./css/team.css?v=team2" />
+  <script src="./js/i18n-dictionary.js?v=team2"></script>
   <script src="./js/i18n.js"></script>
 </head>
 <body class="dmx-body" data-dmx-nav-open="false">
@@ -386,6 +386,18 @@
           </div>
         </header>
 
+        <section class="dmx-panel dmx-team__award" aria-labelledby="dmx-team-award-title">
+          <div class="dmx-team__award-body">
+            <span class="dmx-eyebrow dmx-mono">Local recognition · Durango</span>
+            <h2 id="dmx-team-award-title">Best Use of Science and Technology</h2>
+            <p class="dmx-team__award-status">Local winner · NASA Space Apps Challenge 2026</p>
+            <p>DEIMOS PROJECT received this category award at the Durango event. A recognition of the collective work of ORBITRON V2.</p>
+          </div>
+          <figure class="dmx-team__award-photo">
+            <img src="./assets/team/06-premio.webp" alt="Original trophy awarded to ORBITRON V2 in Durango" loading="lazy" decoding="async" width="719" height="1600" />
+          </figure>
+        </section>
+
         <section class="dmx-team__section" aria-labelledby="dmx-team-people">
           <div class="dmx-section-head"><h2 id="dmx-team-people">Meet the team</h2></div>
           <p class="dmx-team__pending" id="dmx-team-roster-pending">Individual names and contributions will be added once confirmed by the team.</p>
@@ -408,12 +420,16 @@
         </section>
 
         <section class="dmx-team__section" aria-labelledby="dmx-team-process">
-          <div class="dmx-section-head"><div><h2 id="dmx-team-process">Behind the project</h2><p>Photographs, screenshots and moments from the development process.</p></div></div>
+          <div class="dmx-section-head"><div><h2 id="dmx-team-process">From concept to recognition</h2><p>The first sketches, the project and the return to our university.</p></div></div>
           <div class="dmx-panel dmx-team__gallery-empty" id="dmx-team-gallery-pending">
             <span class="dmx-team__gallery-mark" aria-hidden="true"><svg class="dmx-icon"><use href="#dmx-i-archive"/></svg></span>
             <p>The original development photographs are being collected and reviewed by the team.</p>
           </div>
           <div id="dmx-team-gallery" class="dmx-team__gallery"></div>
+          <section class="dmx-team__moments" id="dmx-team-moments" aria-labelledby="dmx-team-moments-title" hidden>
+            <div class="dmx-section-head"><div><h3 id="dmx-team-moments-title">Between missions</h3><p>Small moments beyond the development work.</p></div></div>
+            <div id="dmx-team-moments-gallery" class="dmx-team__gallery dmx-team__gallery--moments"></div>
+          </section>
           <dialog class="dmx-team__lightbox" id="dmx-team-lightbox" aria-labelledby="dmx-team-lightbox-title">
             <div class="dmx-team__lightbox-top"><h2 id="dmx-team-lightbox-title">Project gallery</h2><button class="dmx-btn dmx-btn--ghost" id="dmx-gallery-close" type="button">Close</button></div>
             <figure><img id="dmx-gallery-image" alt="" /><figcaption id="dmx-gallery-caption"></figcaption></figure>
@@ -443,7 +459,7 @@
   <script src="./js/theme.js"></script>
   <script src="./js/navigation.js?v=team1"></script>
   <script src="./js/integration.js"></script>
-  <script src="./js/team-data.js"></script>
-  <script src="./js/team.js"></script>
+  <script src="./js/team-data.js?v=team2"></script>
+  <script src="./js/team.js?v=team2"></script>
 </body>
 </html>
