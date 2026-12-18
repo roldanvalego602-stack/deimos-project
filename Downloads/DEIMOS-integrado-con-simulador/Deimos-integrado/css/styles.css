@@ -210,3 +210,13 @@ html[data-dmx-theme="light"] .dmx-planet__img { filter: drop-shadow(0 0 40px rgb
 @media(max-width:650px){.integration-survival,.integration-gate{padding:14px;}.map-frame,.archive-frame{height:760px;}}
 
 .sim-frame{height:max(780px,calc(100vh - 110px));} #survival-simulator-container:fullscreen .sim-frame{height:100vh;}
+
+
+/* DEIMOS: language preference, shared by the embedded modules. */
+.dmx-language-label { font-size: .72rem; color: var(--dmx-slate); }
+.dmx-language-select { width: 100%; font: inherit; font-size: .82rem; color: var(--dmx-white); background: var(--dmx-cyan-soft); border: 1px solid var(--dmx-line-strong); border-radius: 8px; padding: 9px 7px; margin-bottom: 8px; cursor: pointer; }
+.dmx-language-select option { color: #12262c; background: #f3f7f7; }
+.dmx-language-select:focus-visible { outline: 2px solid var(--dmx-cyan); outline-offset: 2px; }
+.dmx-language-select--mobile { width: auto; height: 42px; margin: 0; padding: 0 5px; }
+@media (max-width: 370px) { .dmx-topbar__actions { gap: 4px; } .dmx-topbar .dmx-brand__mark { width: 28px; height: 28px; } .dmx-topbar .dmx-brand__name { font-size: .75rem; } }
+@media (max-width: 960px) { .dmx-topbar__actions { display: flex; align-items: center; gap: 6px; } }
