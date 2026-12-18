@@ -23,7 +23,7 @@ REQUIRED = (
     "mars-explorer/data/mola/megt00n090hb.xml",
     "mars-explorer/vendor/cesium/Cesium.js",
     "mars-explorer/vendor/cesium/Widgets/widgets.css",
-    "mars-explorer/vendor/cesium/LICENSE.md",
+    "mars-explorer/vendor/cesium/LICENSE.md", "mars-explorer/vendor/cesium/ThirdParty.json", "mars-explorer/vendor/cesium/ThirdParty.extra.json",
     "mission-archives/index.html", "mission-archives/styles.css", "mission-archives/app.js",
     "simulator/web/eva.html", "simulator/web/vendor/phaser.min.js",
     "simulator/web/vendor/LICENSE-phaser.txt", "simulator/web/vendor/LICENSE-leaflet.txt",
@@ -120,9 +120,11 @@ def prepare_mola(source, staged, preview):
     (dest / "manifest.json").write_text(json.dumps({**spec, "available": available}) + "\n", encoding="utf-8")
 
 
-def build(source, output, token, approved, preview=False):
+def build(source, output, token, approved, preview=False, rights_approved=False):
     if not preview and (not approved or not token):
         raise ValueError("Release blocked: confirm team authorization and configure a new restricted Cesium browser token.")
+    if not preview and not rights_approved:
+        raise ValueError("Release blocked: confirm third-party data and service rights (DEIMOS_RIGHTS_APPROVED).")
     if not source.is_dir():
         raise ValueError("Integrated DEIMOS folder not found.")
     missing = [name for name in REQUIRED if not (source / name).is_file()]
@@ -175,7 +177,8 @@ def main():
     try:
         build(SOURCE, ROOT / ("preview-dist" if args.preview else "dist"),
               os.environ.get("DEIMOS_ION_TOKEN", "").strip(),
-              os.environ.get("DEIMOS_RELEASE_APPROVED") == "1", args.preview)
+              os.environ.get("DEIMOS_RELEASE_APPROVED") == "1", args.preview,
+              rights_approved=os.environ.get("DEIMOS_RIGHTS_APPROVED") == "1")
     except (ValueError, OSError) as exc:
         parser.exit(1, f"Build failed: {exc}\n")
 

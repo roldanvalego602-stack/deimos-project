@@ -47,14 +47,17 @@ class BuildTests(unittest.TestCase):
         self.assertIn("X-Robots-Tag: noindex, nofollow", headers)
         self.assertIn("/mars-explorer/js/ion-config.js\n  ! Cache-Control\n  Cache-Control: no-store", headers)
         self.assertFalse((self.output / "simulator/web/tests").exists())
-        self.assertTrue((self.output / "mars-explorer/vendor/cesium/LICENSE.md").exists())
+        for path in ("mars-explorer/vendor/cesium/LICENSE.md", "mars-explorer/vendor/cesium/ThirdParty.json", "mars-explorer/vendor/cesium/ThirdParty.extra.json", "simulator/web/vendor/LICENSE-phaser.txt", "simulator/web/vendor/LICENSE-leaflet.txt", "simulator/web/vendor/LICENSE-chartjs.txt"):
+            self.assertTrue((self.output / path).is_file(), path)
 
     def test_production_requires_confirmation_and_token(self):
         for token, approved in [("", True), ("new-token", False), ("", False)]:
             with self.assertRaises(ValueError):
                 builder.build(self.source, self.output, token, approved)
-        with self.assertRaisesRegex(ValueError, "original MOLA"):
+        with self.assertRaisesRegex(ValueError, "third-party data and service rights"):
             builder.build(self.source, self.output, "new-token", True)
+        with self.assertRaisesRegex(ValueError, "original MOLA"):
+            builder.build(self.source, self.output, "new-token", True, rights_approved=True)
         self.assertFalse(self.output.exists())
 
     def test_mola_lossless_and_release_gate(self):
@@ -64,7 +67,7 @@ class BuildTests(unittest.TestCase):
         src = self.source / "mars-explorer/data/mola/megt00n090hb.img"
         src.write_bytes(raw)
         with patch.object(builder, "MOLA_SPEC", spec):
-            builder.build(self.source, self.output, "new-token", True)
+            builder.build(self.source, self.output, "new-token", True, rights_approved=True)
             dest = self.output / "mars-explorer/data/mola"
             self.assertTrue(json.loads((dest / "manifest.json").read_text())["available"])
             self.assertEqual(len(list((dest / "tiles").glob("*.bin"))), 6)
@@ -83,7 +86,7 @@ class BuildTests(unittest.TestCase):
         self.assertFalse(json.loads((dest / "manifest.json").read_text())["available"])
         self.assertFalse((dest / "tiles").exists())
         with self.assertRaisesRegex(ValueError, "original MOLA"):
-            builder.build(self.source, self.output, "new-token", True)
+            builder.build(self.source, self.output, "new-token", True, rights_approved=True)
 
     def test_missing_asset_and_lfs_pointer(self):
         path = self.source / "assets/logo.png"

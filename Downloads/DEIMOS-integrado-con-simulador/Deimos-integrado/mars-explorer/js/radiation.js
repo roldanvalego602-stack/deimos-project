@@ -196,6 +196,7 @@ function enableRadiationEngine() {
         <p class="rad-source">
             MSL / RAD / DETECTOR E
         </p>
+        <p class="rad-source">RAD principal investigator: Dr. Don Hassler (SwRI, Boulder) and the RAD science team.</p>
 
         <button id="rad-load-data">
             Load NASA Dataset

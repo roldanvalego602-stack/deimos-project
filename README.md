@@ -31,7 +31,7 @@ Antes de conectar la rama a producción:
 
 1. Confirmar atribución individual con ORBITRON V2 y derechos de recursos de terceros.
 2. Revocar los tokens históricos personalizados publicados que ya no se usen; si el anterior es el predeterminado, no usarlo en producción (Cesium indica que no se puede eliminar ni modificar). Crear un token de Cesium dedicado de solo lectura (`assets:read`), con acceso al recurso Mars 3D (ID 3644333) y a cualquier otro recurso realmente necesario; limitar URL a https://deimos.quorumhex.com (y localhost durante pruebas, si hace falta). Revisar límites de uso de la cuenta. No proporcionar tokens administrativos.
-3. En Cloudflare, agregar las variables **de compilación** `DEIMOS_ION_TOKEN` (nuevo valor) y `DEIMOS_RELEASE_APPROVED=1` solamente tras la revisión. No imprimir ni publicar el valor en el repositorio.
+3. En Cloudflare, agregar las variables **de compilación** `DEIMOS_ION_TOKEN` (nuevo valor) y `DEIMOS_RELEASE_APPROVED=1` y `DEIMOS_RIGHTS_APPROVED=1` solamente tras la revisión y confirmación de derechos externos de la fase 6. No imprimir ni publicar el valor en el repositorio.
 4. Tras una implementación exitosa, abrir Dominios y rutas del Worker independiente y agregar el dominio personalizado `deimos.quorumhex.com`. No modificar el Worker comercial de quorumhex.com.
 5. Verificar HTTPS, navegación, datos y licencias desplegadas.
 
@@ -101,3 +101,7 @@ El panel **Accesibilidad** está en la barra de estado y en el menú lateral. Lo
 ### Ampliación de accesibilidad — confort visual y alternativas
 
 En Accesibilidad: tonos neutro y ámbar, menos efectos decorativos, patrones/símbolos, velocidad de lectura, controles EVA simplificados y movimiento por pulsaciones cortas. La lectura utiliza el servicio de voz del navegador y requiere acción explícita. El explorador incluye un índice textual de regiones que funciona sin WebGL y el planificador admite coordenadas manuales sobre el elipsoide de referencia sin asignar elevaciones medidas. Ver `tests/accessibility-extended.cjs` y FASE5-PRELANZAMIENTO.md.
+
+## Autoría, licencias y procedencia — Fase 6
+
+Consultar [CREDITOS.md](CREDITOS.md) y [FASE6-PRELANZAMIENTO.md](FASE6-PRELANZAMIENTO.md). Producción exige además `DEIMOS_RIGHTS_APPROVED=1`, solo cuando se haya verificado el alcance del servicio Cesium ion para la demo pública, los derechos de las capas exactas y los demás requisitos del inventario. La compilación de vista previa no requiere este indicador. Los créditos y las licencias están disponibles en Acerca de la misión.

@@ -26,6 +26,7 @@ function enableScientificLayers(viewer, tileset) {
             instrument: "Mars Orbiter Laser Altimeter",
             description: "Color representation of Martian relief.",
             resolution: "463 m/pixel",
+            credit: "NASA Mars Trek / MGS MOLA Science Team",
             maximumLevel: 6
         },
 
@@ -36,6 +37,7 @@ function enableScientificLayers(viewer, tileset) {
             instrument: "Visual Imaging System",
             description: "Global optical imagery of the Martian surface.",
             resolution: "232 m/pixel",
+            credit: "NASA Mars Trek / Viking Orbiters",
             maximumLevel: 7
         },
         ctx: {
@@ -45,6 +47,7 @@ function enableScientificLayers(viewer, tileset) {
     instrument: "Context Camera",
     description: "High-resolution optical imagery.",
     resolution: "5 m/pixel",
+    credit: "NASA Mars Trek / Murray Lab, Caltech / NASA/JPL-Caltech/MSSS",
     maximumLevel: 11
 }
     };
@@ -114,7 +117,7 @@ function enableScientificLayers(viewer, tileset) {
 
             maximumLevel: dataset.maximumLevel,
 
-            credit: `NASA / JPL / ${dataset.mission}`
+            credit: dataset.credit
 
         });
 
@@ -141,6 +144,7 @@ function enableScientificLayers(viewer, tileset) {
             <p>Mission: ${dataset.mission}</p>
             <p>Instrument: ${dataset.instrument}</p>
             <p>Resolution: ${dataset.resolution}</p>
+            <p>${dataset.credit}</p>
             <p>${dataset.description}</p>
 
             <a href="https://trek.nasa.gov/tiles/apidoc/trekAPI.html?body=mars"

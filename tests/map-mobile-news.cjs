@@ -25,7 +25,7 @@ compact.matches=false;compact.change();nodes['map-mobile-layers'].click();assert
 const mapHtml=read('mars-explorer/index.html'),mapCss=read('mars-explorer/css/map.css');
 assert.match(mapHtml,/js\/mobile-ui\.js\?v=mapmobile3/);
 assert.match(mapCss,/#science-layers,#voice-control\{display:none\}/);
-assert.match(read('js/integration.js'),/mars-explorer\/index\.html\?v=mapmobile3/);
+assert.match(read('js/integration.js'),/mars-explorer\/index\.html\?v=rights1/);
 // Four eager official embeds are created only when the About us view becomes active.
 const newsButtons=[],newsPanels={},docEvents={};
 for(let i=0;i<4;i++){

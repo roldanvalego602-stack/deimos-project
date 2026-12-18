@@ -21,7 +21,7 @@
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="stylesheet" href="./css/styles.css?v=a11y2" />
   <link rel="stylesheet" href="./css/team.css?v=a11y2" />
-  <script src="./js/i18n-dictionary.js?v=a11y3"></script>
+  <script src="./js/i18n-dictionary.js?v=rights1"></script>
   <script src="./js/i18n.js?v=a11y1"></script>
   <link rel="stylesheet" href="./css/accessibility.css?v=a11y3">
   <script src="./js/accessibility.js?v=a11y3"></script>
@@ -367,18 +367,28 @@
           <p>DEIMOS PROJECT is a modular web platform using CesiumJS for planetary visualization. Its architecture separates a stable navigation shell from three independently developed modules that mount into fixed containers.</p>
         </section>
 
-        <section class="dmx-creditos-fuentes">
-          <h2>Credits &amp; scientific sources</h2>
+        <section class="dmx-creditos-fuentes" aria-labelledby="dmx-sources-title">
+          <h2 id="dmx-sources-title">Credits &amp; scientific sources</h2>
+          <h3>Scientific data and imagery</h3>
           <ul>
-            <li>NASA Mars Exploration Program — mars.nasa.gov</li>
-            <li>USGS Astrogeology Science Center — astrogeology.usgs.gov</li>
+            <li>Mars 3D surface: Cesium ion, asset 3644333. Provider attribution remains visible on the map.</li>
+            <li>MOLA elevation: MGS MOLA Science Team and NASA PDS Geosciences Node; product megt00n090hb, version 1.1 (Smith and Hughes, 2026). DEIMOS serves losslessly divided cells for part of Mars. <a href="https://pds-geosciences.wustl.edu/missions/mgs/megdr.html">Original PDS archive</a> · <a href="./mars-explorer/data/mola/megt00n090hb.xml">PDS XML</a></li>
+            <li>Scientific layers: NASA Mars Trek, Mars Global Surveyor/MOLA, Viking orbiters and MRO/CTX (Murray Lab, Caltech; NASA/JPL-Caltech/MSSS). <a href="https://trek.nasa.gov/tiles/apidoc/trekAPI.html?body=mars">Mars Trek catalog</a> · <a href="https://murray-lab.caltech.edu/CTX/index.html">CTX mosaic reference</a></li>
+            <li>Radiation: MSL/Curiosity RAD Level 2 observations (MSL_RAD_OBS-L2), NASA CDAWeb. Acknowledgement to RAD principal investigator Dr. Don Hassler, Southwest Research Institute, Boulder, and the RAD science team. <a href="https://cdaweb.gsfc.nasa.gov/">NASA CDAWeb</a> · <a href="https://doi.org/10.1007/s11214-012-9913-1">RAD instrument reference</a></li>
           </ul>
+          <p>Historical RAD observations are not global or live radiation forecasts. The EVA simulator uses generated demonstration terrain and illustrative resources, not verified local deposits.</p>
+          <h3>Software licenses</h3>
           <ul>
-            <li><a href="./mars-explorer/vendor/cesium/LICENSE.md">CesiumJS license</a> · Cesium ion and NASA Mars Trek data</li>
-            <li><a href="./simulator/web/vendor/LICENSE-phaser.txt">Phaser license</a> · <a href="./simulator/web/vendor/LICENSE-leaflet.txt">Leaflet license</a> · <a href="./simulator/web/vendor/LICENSE-chartjs.txt">Chart.js license</a></li>
-            <li>The Mars illustration on Mission Control is generated, not an official NASA photograph.</li>
+            <li><a href="./mars-explorer/vendor/cesium/LICENSE.md">CesiumJS license</a> — Apache-2.0 · <a href="./mars-explorer/vendor/cesium/ThirdParty.json">CesiumJS third-party notices</a> · <a href="https://cesium.com/legal/terms-of-service/">Cesium ion service terms</a></li>
+            <li><a href="./simulator/web/vendor/LICENSE-phaser.txt">Phaser license</a> — MIT · <a href="./simulator/web/vendor/LICENSE-leaflet.txt">Leaflet license</a> — BSD-2-Clause · <a href="./simulator/web/vendor/LICENSE-chartjs.txt">Chart.js license</a> — MIT</li>
           </ul>
-          <p>Independent educational demonstration, not an official NASA website or a certified safety assessment. Simulated resources and conditions are not confirmed scientific deposits.</p>
+          <h3>Project authorship and media</h3>
+          <p>DEIMOS is a collective work by ORBITRON V2. This educational demonstration is independent, free and non-commercial; it is not an official NASA site, NASA-endorsed product or certified safety assessment.</p>
+          <p>The team gallery is published with authorization as confirmed by the project lead. The celebration photograph has an AI-edited background; the separate trophy photograph documents the local award.</p>
+          <p>The Mars illustration on Mission Control is generated, not an official NASA photograph. The DEIMOS identity was designed by Adriana Polette Gómez Flores.</p>
+          <p>External news remains attributed to its original publishers; links and embedded posts do not transfer ownership of their content. The music acknowledgement is text only.</p>
+          <p>Third-party materials retain their respective rights and terms. No blanket license is granted over all assets by this website.</p>
+          <p><a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA media guidelines</a> · <a href="https://www.spaceappschallenge.org/legal/">Space Apps terms</a></p>
         </section>
         <section class="dmx-info-general" aria-labelledby="dmx-privacy-title">
           <h2 id="dmx-privacy-title">Privacy and external services</h2>
@@ -546,7 +556,7 @@
   <script src="./js/theme.js?v=ares1"></script>
   <script src="./js/navigation.js?v=team1"></script>
   <script src="./mars-explorer/js/locations.js"></script>
-  <script src="./js/integration.js?v=a11y3"></script>
+  <script src="./js/integration.js?v=rights1"></script>
   <script src="./js/reading.js?v=a11y3"></script>
   <script src="./js/team-data.js?v=credits5"></script>
   <script src="./js/team.js?v=team2"></script>

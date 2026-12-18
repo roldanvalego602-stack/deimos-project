@@ -13,7 +13,7 @@ DEIMOS PROJECT se desarrolló colectivamente. Quorumhex únicamente proporciona 
 
 ## Integrantes y contribuciones
 
-Créditos individuales facilitados por la dirección del proyecto para la revisión del equipo antes de publicar la demostración. Se reconocen tanto los entregables integrados como las aportaciones conceptuales y el apoyo al desarrollo.
+Créditos individuales facilitados por la dirección del proyecto y aprobados por los seis integrantes para la publicación de la demostración, según confirmación de Diego el 18 de diciembre de 2026. Se reconocen tanto los entregables integrados como las aportaciones conceptuales y el apoyo al desarrollo.
 
 ### Steven Ramces Morones Bayona
 **Diseño conceptual de rovers y apoyo en programación.** Trabajó en propuestas gráficas y diseños conceptuales de rovers; ayudó a Gael a programar el módulo de divulgación científica y brindó apoyo adicional a Israel durante el desarrollo e integración de la interfaz.
@@ -33,7 +33,7 @@ Créditos individuales facilitados por la dirección del proyecto para la revisi
 ### Diego Armando Roldan Galindo
 **Dirección del proyecto y desarrollo del Explorador de Marte.** Dirigió la planificación, la asignación de roles, la resolución de problemas técnicos y la supervisión del trabajo del equipo. Desarrolló el mapa interactivo de Marte e implementó su asistente de voz durante la integración final.
 
-Las fotografías y los agradecimientos a colaboradores externos se agregarán una vez confirmados. No se atribuye el proyecto entero a una sola persona.
+La dirección confirmó autorización de los autores de las seis fotografías publicadas, incluida la edición. La imagen de celebración contiene una edición del fondo mediante IA; la foto del trofeo se conserva como documento del premio local. No se atribuye el proyecto entero a una sola persona.
 
 ## Banda sonora de nuestra misión
 
@@ -45,4 +45,5 @@ Un agradecimiento especial a Pink Floyd por «Time», que acompañó las horas d
 - Imagen ilustrativa de Marte: `assets/mars.png` es generada, no una imagen oficial de NASA.
 - CesiumJS, Phaser, Leaflet y Chart.js: conservar sus licencias distribuidas con el código.
 
-Se trata de una demostración educativa independiente, no un sitio oficial de NASA ni una evaluación certificada de seguridad. Revisar términos de recursos externos y atribuciones específicas antes de distribución pública.
+Se trata de una demostración educativa independiente, no un sitio oficial de NASA ni una evaluación certificada de seguridad. La demostración será gratuita, independiente y no comercial, según confirmación de la dirección. Los materiales de terceros conservan sus condiciones; no se concede una licencia global sobre el proyecto. Consultar [FASE6-PRELANZAMIENTO.md](FASE6-PRELANZAMIENTO.md) para el inventario y las comprobaciones pendientes de derechos externos.
+
