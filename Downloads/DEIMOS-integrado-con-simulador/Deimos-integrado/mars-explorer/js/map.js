@@ -1,14 +1,62 @@
 
 console.log("DEIMOS: JavaScript iniciado");
 
-Cesium.Ion.defaultAccessToken = window.DEIMOS_ION_TOKEN || "";
+// Do not create a Cesium widget until rendering and configuration are available.
+const MAP_FAILURES = {
+    webgl: ["3D graphics unavailable", "This browser could not create a WebGL 2 context. Enable graphics acceleration in browser settings, restart it, and verify WebGL 2 support."],
+    renderer: ["3D renderer could not start", "WebGL 2 responded, but Cesium could not initialize or render. Check browser graphics settings and try reloading the map."],
+    token: ["Map access not configured", "The map needs a dedicated Cesium ion browser token. The other DEIMOS modules remain available."],
+    connection: ["Mars data could not load", "Check internet access, Cesium ion token permissions and the availability of the Mars dataset."],
+    library: ["Map library unavailable", "CesiumJS could not load. Reload the application or check the deployed files."]
+};
 
-Cesium.Ellipsoid.default = Cesium.Ellipsoid.MARS;
+function hasWebGL2() {
+    try {
+        const canvas = document.createElement("canvas");
+        const gl = canvas.getContext("webgl2");
+        if (!gl) return false;
+        // Release the temporary context so it does not compete with the real viewer.
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+        return true;
+    } catch (_) {
+        return false;
+    }
+}
+
+function showMapFailure(code, error) {
+    if (window.DEIMOS_MAP_STATUS?.errorCode) return;
+    window.DEIMOS_MAP_STATUS = { ready: false, error: code, errorCode: code };
+    const [title, message] = MAP_FAILURES[code] || MAP_FAILURES.connection;
+    document.body.classList.add("map-unavailable");
+    document.getElementById("map-failure-title").textContent = title;
+    document.getElementById("map-failure-message").textContent = message;
+    const panel = document.getElementById("map-failure");
+    panel.hidden = false;
+    document.getElementById("map-webgl-help").hidden = !["webgl", "renderer"].includes(code);
+    if (error) console.error("DEIMOS MAP:", code, error);
+    try { window.DEIMOS_VOICE_STOP?.(); } catch (_) {}
+    const viewer = window.viewer;
+    window.viewer = undefined;
+    if (viewer) {
+        // A renderError event may be emitted during a frame; dispose after it ends.
+        setTimeout(() => {
+            try { if (!viewer.isDestroyed()) viewer.destroy(); } catch (_) {}
+        }, 0);
+    }
+}
+
+document.getElementById("map-retry").addEventListener("click", () => window.location.reload());
 
 
 async function initMars() {
+    if (typeof Cesium === "undefined") { showMapFailure("library"); return; }
+    if (!hasWebGL2()) { showMapFailure("webgl"); return; }
+    if (!String(window.DEIMOS_ION_TOKEN || "").trim()) { showMapFailure("token"); return; }
 
+    let phase = "renderer";
     try {
+        Cesium.Ion.defaultAccessToken = window.DEIMOS_ION_TOKEN;
+        Cesium.Ellipsoid.default = Cesium.Ellipsoid.MARS;
 
         console.log("Inicializando Cesium...");
 
@@ -21,11 +69,15 @@ async function initMars() {
             selectionIndicator: false,
             geocoder: false,
             animation: false,
-            timeline: false
+            timeline: false,
+            showRenderLoopErrors: false
 
         });
 
         window.viewer = viewer;
+        viewer.scene.renderError.addEventListener((_scene, error) => showMapFailure("renderer", error));
+        viewer.canvas.addEventListener("webglcontextlost", () => showMapFailure("renderer"), { once: true });
+        phase = "connection";
 
         console.log("Cesium inicializado correctamente");
 
@@ -35,10 +87,15 @@ async function initMars() {
         const tileset = await Cesium.Cesium3DTileset
             .fromIonAssetId(3644333);
 
+        if (window.DEIMOS_MAP_STATUS?.errorCode) {
+            tileset.destroy();
+            return;
+        }
         viewer.scene.primitives.add(tileset);
         window.deimosTileset = tileset;
 
         await viewer.zoomTo(tileset);
+        if (window.DEIMOS_MAP_STATUS?.errorCode) return;
 
 
         // CORE SYSTEMS
@@ -155,8 +212,7 @@ const modules = [
 
     } catch (error) {
 
-        window.DEIMOS_MAP_STATUS = {ready:false,error:String(error.message || error)};
-        console.error("DEIMOS ERROR:", error);
+        showMapFailure(phase, error);
 
     }
 }
