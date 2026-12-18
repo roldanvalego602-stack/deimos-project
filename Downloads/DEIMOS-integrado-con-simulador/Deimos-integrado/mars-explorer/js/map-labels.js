@@ -1,29 +1,69 @@
-/* Shared high-contrast label styles for Mars Explorer. */
+/* Rasterized, high-resolution cartographic typography (not Cesium SDF labels). */
 (function (root) {
     'use strict';
 
-    function create(C, text, kind = 'region') {
-        const route = kind === 'route';
-        const waypoint = kind === 'waypoint';
-        const label = {
-            text: String(text),
-            font: '600 17px Arial, sans-serif',
-            fillColor: C.Color.WHITE,
-            style: C.LabelStyle.FILL,
-            showBackground: true,
-            backgroundColor: new C.Color(0.025, 0.055, 0.085, 0.96),
-            backgroundPadding: new C.Cartesian2(8, 5),
-            horizontalOrigin: C.HorizontalOrigin.CENTER,
-            verticalOrigin: C.VerticalOrigin.BOTTOM,
-            pixelOffset: new C.Cartesian2(0, route ? -44 : -15)
-        };
+    const FONT = '600 18px Arial, "DejaVu Sans", sans-serif';
+    const DENSITY = 3;
+    const HEIGHT = 32;
+    const PAD_X = 9;
+    const cache = new Map();
 
-        // Keep original depth behavior: regions respect the planet's occlusion;
-        // mission markers and comparison labels remain visible over the terrain.
-        if (waypoint || route) label.disableDepthTestDistance = Number.POSITIVE_INFINITY;
-        return label;
+    function rasterize(doc, text) {
+        const key = String(text);
+        if (cache.has(key)) return cache.get(key);
+        const canvas = doc.createElement('canvas');
+        let ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas 2D unavailable for map typography');
+        ctx.font = FONT;
+        const width = Math.ceil(ctx.measureText(key).width) + PAD_X * 2;
+        canvas.width = width * DENSITY;
+        canvas.height = HEIGHT * DENSITY;
+        // Resizing a canvas resets its drawing state.
+        ctx = canvas.getContext('2d');
+        ctx.scale(DENSITY, DENSITY);
+        ctx.font = FONT;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+
+        // Subtle solid backing, no outline, text shadow, glow or stroke.
+        ctx.fillStyle = '#0a1420';
+        if (typeof ctx.roundRect === 'function') {
+            ctx.beginPath();
+            ctx.roundRect(0, 0, width, HEIGHT, 4);
+            ctx.fill();
+        } else {
+            ctx.fillRect(0, 0, width, HEIGHT);
+        }
+        const metrics = ctx.measureText('Hg');
+        const ascent = metrics.actualBoundingBoxAscent || 14;
+        const descent = metrics.actualBoundingBoxDescent || 4;
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillText(key, width / 2, (HEIGHT + ascent - descent) / 2);
+
+        const image = { canvas, width, height: HEIGHT };
+        if (cache.size >= 128) cache.delete(cache.keys().next().value);
+        cache.set(key, image);
+        return image;
     }
 
-    if (typeof module === 'object' && module.exports) module.exports = { create };
-    else root.DEIMOS_MAP_LABELS = Object.freeze({ create });
+    function createBillboard(C, text, kind = 'region', doc = root.document) {
+        const route = kind === 'route';
+        const waypoint = kind === 'waypoint';
+        const image = rasterize(doc, text);
+        const billboard = {
+            image: image.canvas,
+            width: image.width,
+            height: image.height,
+            sizeInMeters: false,
+            horizontalOrigin: C.HorizontalOrigin.CENTER,
+            verticalOrigin: C.VerticalOrigin.BOTTOM,
+            pixelOffset: new C.Cartesian2(0, route ? -52 : -13)
+        };
+        // Preserve the existing visibility/occlusion rules.
+        if (waypoint || route) billboard.disableDepthTestDistance = Number.POSITIVE_INFINITY;
+        return billboard;
+    }
+
+    if (typeof module === 'object' && module.exports) module.exports = { createBillboard, FONT, DENSITY };
+    else root.DEIMOS_MAP_LABELS = Object.freeze({ createBillboard });
 })(typeof window === 'object' ? window : globalThis);
