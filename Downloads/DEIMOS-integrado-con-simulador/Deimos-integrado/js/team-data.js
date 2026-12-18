@@ -1,11 +1,37 @@
-/* Only publish approved real names, roles and original photos.
- * Add files in assets/team/ and records here; translate new text in i18n-dictionary.js.
- * Members: { name, role, contribution, photo? }
- * Photos: { src, alt, caption }
- * Acknowledgements: string[]
- */
+/* Confirmed team roster. Only add approved original photos in assets/team/. */
 window.DEIMOS_TEAM_DATA = {
-    members: [],
-    photos: [],
-    acknowledgements: []
+  "members": [
+    {
+      "name": "Steven Ramces Morones Bayona",
+      "role": "Rover concept design and team support",
+      "contribution": "Worked on graphical proposals and conceptual rover designs during the development process, contributing encouragement and support to the team."
+    },
+    {
+      "name": "Adriana Polette Gómez Flores",
+      "role": "Visual identity and project documentation",
+      "contribution": "Designed the project's logos and visual identity, prepared the preliminary project proposal and presentation, and contributed supporting documentation."
+    },
+    {
+      "name": "Abimael Montes Arteaga",
+      "role": "EVA simulator development and technical support",
+      "contribution": "Developed the planetary mission simulator, including resource gathering and survival mechanics. Helped resolve teammates' questions and provided a laptop for the final voice assistant integration."
+    },
+    {
+      "name": "Israel Hinojosa Sánchez",
+      "role": "Interface development and module integration",
+      "contribution": "Created the central application interface that connected Mars Explorer, the Survival Simulator and the scientific outreach module."
+    },
+    {
+      "name": "Gael Alejandro Arroyo Muñoz",
+      "role": "Scientific research and interactive outreach",
+      "contribution": "Researched, selected, synthesized and documented scientific information. Developed the scientific outreach module under the guidance of the project lead, and actively supported the team throughout development."
+    },
+    {
+      "name": "Diego Armando Roldan Galindo",
+      "role": "Project leadership and Mars Explorer development",
+      "contribution": "Led project planning, role assignment, technical problem-solving and supervision of the team's work. Developed the interactive Mars map and implemented its voice assistant during the final integration."
+    }
+  ],
+  "photos": [],
+  "acknowledgements": []
 };
