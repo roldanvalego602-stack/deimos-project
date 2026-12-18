@@ -211,7 +211,7 @@ function enableMissionPlanner(viewer, tileset) {
                     Number.POSITIVE_INFINITY
             },
 
-            label: window.DEIMOS_MAP_LABELS.create(
+            billboard: window.DEIMOS_MAP_LABELS.createBillboard(
                 Cesium,
                 number === 1 ? "HABITAT" : `WP-${number - 1}`,
                 "waypoint"
