@@ -50,3 +50,7 @@ El selector **Automático / Español / English** de Mission Control usa los idio
 `node tests/i18n.cjs` comprueba la resolución de idioma, traducciones y carga de los scripts. Para el navegador real, revisar las dos opciones y el modo automático, en escritorio y móvil.
 
 El archivo RAD CSV se incluye ahora en el paquete. El dataset MOLA `.img` de 129,761,280 bytes no forma parte del paquete estático; requiere una estrategia de alojamiento aparte antes de verificar el análisis MOLA.
+
+## Sobre nosotros — ORBITRON V2
+
+La vista `#our-team` reúne los créditos, contribuciones del equipo, fotografías del proceso y agradecimientos. Los datos individuales y las fotografías siguen pendientes de confirmación. Añadir únicamente material original autorizado en `assets/team/` del sitio integrado, registrar perfiles, fotos y reconocimientos en `js/team-data.js`, traducir los textos nuevos en `js/i18n-dictionary.js` y actualizar `CREDITOS.md`. No subir imágenes de personas sin su permiso ni credenciales visibles en capturas. Ejecutar `node tests/team.cjs` y comprobar la galería en ambos idiomas.
