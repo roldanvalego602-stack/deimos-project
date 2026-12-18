@@ -317,7 +317,7 @@ function addMarsMarkers(viewer) {
                 outlineWidth: 2
             },
 
-            label: window.DEIMOS_MAP_LABELS.create(Cesium, location.name, "region"),
+            billboard: window.DEIMOS_MAP_LABELS.createBillboard(Cesium, location.name, "region"),
 
             description: `
                 <h2>${location.name}</h2>
