@@ -1,6 +1,7 @@
 """Package the integrated DEIMOS site, not the entire Git repository."""
 import argparse
 import json
+import hashlib
 import os
 from pathlib import Path
 import shutil
@@ -18,6 +19,7 @@ REQUIRED = (
     "js/theme.js", "js/navigation.js", "js/integration.js",
     "js/i18n.js", "js/i18n-dictionary.js", "mars-explorer/data/rad/radiation.csv",
     "mars-explorer/index.html", "mars-explorer/js/map.js",
+    "mars-explorer/data/mola/megt00n090hb.xml",
     "mars-explorer/vendor/cesium/Cesium.js",
     "mars-explorer/vendor/cesium/Widgets/widgets.css",
     "mars-explorer/vendor/cesium/LICENSE.md",
@@ -58,6 +60,62 @@ def copy_asset(src, dst):
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(src, dst)
 
+MOLA_SPEC = {
+    "version": 1, "product": "megt00n090hb",
+    "source_sha256": "764946162d4c650abfb22aa284595a15374a7185f302a639c19e6602c67a1d6e",
+    "rows": 5632, "columns": 11520, "pixels_per_degree": 128,
+    "north": 0, "south": -44, "west": 90, "east": 180,
+    "tile_size": 512, "encoding": "int16be",
+}
+
+def split_mola(src, dest, rows, columns, tile_size):
+    """Copy original big-endian cells into bounded row-major tiles."""
+    dest.mkdir(parents=True, exist_ok=True)
+    with src.open("rb") as stream:
+        for row in range(0, rows, tile_size):
+            height = min(tile_size, rows - row)
+            for col in range(0, columns, tile_size):
+                width = min(tile_size, columns - col)
+                target = dest / f"r{row // tile_size}_c{col // tile_size}.bin"
+                with target.open("wb") as out:
+                    for y in range(row, row + height):
+                        stream.seek((y * columns + col) * 2)
+                        data = stream.read(width * 2)
+                        if len(data) != width * 2:
+                            raise ValueError("Truncated MOLA raster.")
+                        out.write(data)
+
+def prepare_mola(source, staged, preview):
+    spec = MOLA_SPEC
+    folder = Path("mars-explorer/data/mola")
+    src = source / folder / (spec["product"] + ".img")
+    dest = staged / folder
+    copy_asset(source / folder / "megt00n090hb.xml", dest / "megt00n090hb.xml")
+    available = False
+    if src.is_symlink():
+        raise ValueError("MOLA source must not be a symlink.")
+    if src.is_file():
+        with src.open("rb") as stream:
+            pointer = stream.read(48).startswith(b"version https://git-lfs.github.com/spec/v1")
+            if not pointer:
+                if src.stat().st_size != spec["rows"] * spec["columns"] * 2:
+                    raise ValueError("Invalid MOLA raster size.")
+                stream.seek(0)
+                sha = hashlib.sha256()
+                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                    sha.update(chunk)
+                if sha.hexdigest() != spec["source_sha256"]:
+                    raise ValueError("MOLA raster SHA-256 mismatch.")
+                available = True
+    if not available and not preview:
+        raise ValueError("Release blocked: download the original MOLA Git LFS raster before building.")
+    if available:
+        split_mola(src, dest / "tiles", spec["rows"], spec["columns"], spec["tile_size"])
+    else:
+        print("Preview: MOLA elevation analysis unavailable (original raster missing).")
+    (dest / "manifest.json").write_text(json.dumps({**spec, "available": available}) + "\n", encoding="utf-8")
+
+
 def build(source, output, token, approved, preview=False):
     if not preview and (not approved or not token):
         raise ValueError("Release blocked: confirm team authorization and configure a new restricted Cesium browser token.")
@@ -84,6 +142,7 @@ def build(source, output, token, approved, preview=False):
                     raise ValueError(f"Symlink not allowed: {relative}")
                 if src.is_file() and is_public(relative):
                     copy_asset(src, staged / relative)
+        prepare_mola(source, staged, preview)
         # Browser token is public by design: never commit it or copy the historical token.
         config = staged / "mars-explorer/js/ion-config.js"
         config.write_text("window.DEIMOS_ION_TOKEN = " + json.dumps(token) + ";\n", encoding="utf-8")
@@ -116,3 +175,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

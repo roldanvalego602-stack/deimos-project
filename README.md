@@ -35,7 +35,7 @@ Antes de conectar la rama a producción:
 4. Tras una implementación exitosa, abrir Dominios y rutas del Worker independiente y agregar el dominio personalizado `deimos.quorumhex.com`. No modificar el Worker comercial de quorumhex.com.
 5. Verificar HTTPS, navegación, datos y licencias desplegadas.
 
-La compilación de producción se bloquea si falta aprobación o token. Los dominios de workers.dev y vistas previas están desactivados en la configuración de Wrangler; ninguna ruta está declarada aún. El modo local usa `preview-dist` y no es el directorio de producción.
+La compilación de producción se bloquea si falta aprobación, token o el raster original MOLA íntegro. Los dominios de workers.dev y vistas previas están desactivados en la configuración de Wrangler; ninguna ruta está declarada aún. El modo local usa `preview-dist` y no es el directorio de producción.
 
 ## Alcance de compilación
 
@@ -49,7 +49,29 @@ El selector **Automático / Español / English** de Mission Control usa los idio
 
 `node tests/i18n.cjs` comprueba la resolución de idioma, traducciones y carga de los scripts. Para el navegador real, revisar las dos opciones y el modo automático, en escritorio y móvil.
 
-El archivo RAD CSV se incluye ahora en el paquete. El dataset MOLA `.img` de 129,761,280 bytes no forma parte del paquete estático; requiere una estrategia de alojamiento aparte antes de verificar el análisis MOLA.
+El archivo RAD CSV se incluye en el paquete.
+
+## Elevación MOLA — Fase 1
+
+El raster original MOLA MEGDR `megt00n090hb.img` (129,761,280 bytes, Git LFS) cubre únicamente latitudes planetocéntricas de 0 a 44° S y longitudes de 90 a 180° E; no equivale a la capa visual global de topografía.
+
+```sh
+git lfs pull --include="Downloads/DEIMOS-integrado-con-simulador/Deimos-integrado/mars-explorer/data/mola/megt00n090hb.img"
+sha256sum Downloads/DEIMOS-integrado-con-simulador/Deimos-integrado/mars-explorer/data/mola/megt00n090hb.img
+read -rsp "Token Cesium de navegador: " DEIMOS_ION_TOKEN; echo
+export DEIMOS_ION_TOKEN
+python3 scripts/build.py --preview
+unset DEIMOS_ION_TOKEN
+python3 -m http.server 8080 --bind 127.0.0.1 --directory preview-dist
+```
+
+SHA-256 esperado: `764946162d4c650abfb22aa284595a15374a7185f302a639c19e6602c67a1d6e`.
+
+La compilación verifica tamaño y SHA-256 y genera 253 bloques sin pérdida (máximo 512 KiB por bloque, mismos enteros con signo de 16 bits big-endian). El navegador solicita solo los bloques necesarios y mantiene hasta 12 en caché. Se publica el manifiesto y el XML original PDS. Si falta el raster, la vista previa funciona sin análisis de elevación; producción falla de forma explícita. Un raster corrupto bloquea ambos modos. No se inventan valores fuera de cobertura.
+
+La resolución es 128 píxeles por grado, aproximadamente 463 m por celda en latitud; existen áreas interpoladas. El análisis es regional y educativo, no determina seguridad de aterrizaje. Para producción, comprobar que el entorno de compilación cuenta con el objeto Git LFS materializado; un puntero de Git no es el raster.
+
+Pruebas: `node tests/mola.cjs`, `node tests/map-startup.cjs`, `python3 -m unittest discover -s tests -v`. Validar posteriormente en navegador real: una ruta cerca de 10° S, 120° E y otra fuera de cobertura; verificar perfil, elevaciones y mensajes.
 
 ## Sobre nosotros — ORBITRON V2
 
@@ -64,3 +86,4 @@ EVA detecta pantallas compactas o punteros táctiles y habilita cruceta, accione
 La sección **Noticias y cobertura** enlaza cuatro publicaciones de Facebook compartidas por el equipo. Los enlaces abren la publicación original; no se descargan fotografías ni se carga un widget externo que requiera acceder a Facebook antes de pulsar.
 
 Pruebas: `node tests/responsive.cjs`. Revisar también con un dispositivo táctil real en orientación vertical y horizontal: seleccionar regiones, capas, trazar/terminar expedición, conducir un rover, recolectar y crear bases; comprobar navegación, idioma y los tres temas.
+

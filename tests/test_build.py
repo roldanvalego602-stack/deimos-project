@@ -1,4 +1,8 @@
 import importlib.util
+import hashlib
+import json
+import struct
+from unittest.mock import patch
 import tempfile
 import unittest
 from pathlib import Path
@@ -40,8 +44,37 @@ class BuildTests(unittest.TestCase):
         for token, approved in [("", True), ("new-token", False), ("", False)]:
             with self.assertRaises(ValueError):
                 builder.build(self.source, self.output, token, approved)
-        builder.build(self.source, self.output, "new-token", True)
-        self.assertIn("new-token", (self.output / "mars-explorer/js/ion-config.js").read_text())
+        with self.assertRaisesRegex(ValueError, "original MOLA"):
+            builder.build(self.source, self.output, "new-token", True)
+        self.assertFalse(self.output.exists())
+
+    def test_mola_lossless_and_release_gate(self):
+        raw = struct.pack(">15h", *range(-7, 8))
+        spec = {**builder.MOLA_SPEC, "rows": 3, "columns": 5, "tile_size": 2,
+                "source_sha256": hashlib.sha256(raw).hexdigest()}
+        src = self.source / "mars-explorer/data/mola/megt00n090hb.img"
+        src.write_bytes(raw)
+        with patch.object(builder, "MOLA_SPEC", spec):
+            builder.build(self.source, self.output, "new-token", True)
+            dest = self.output / "mars-explorer/data/mola"
+            self.assertTrue(json.loads((dest / "manifest.json").read_text())["available"])
+            self.assertEqual(len(list((dest / "tiles").glob("*.bin"))), 6)
+            self.assertEqual(struct.unpack(">4h", (dest / "tiles/r0_c0.bin").read_bytes()), (-7,-6,-2,-1))
+            self.assertEqual(struct.unpack(">h", (dest / "tiles/r1_c2.bin").read_bytes()), (7,))
+            self.assertFalse((dest / src.name).exists())
+            self.assertIn("new-token", (self.output / "mars-explorer/js/ion-config.js").read_text())
+            src.write_bytes(b"x" * len(raw))
+            with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+                builder.build(self.source, self.output, "", False, True)
+
+    def test_mola_pointer_preview(self):
+        self.write("mars-explorer/data/mola/megt00n090hb.img", "version https://git-lfs.github.com/spec/v1\n")
+        builder.build(self.source, self.output, "", False, True)
+        dest = self.output / "mars-explorer/data/mola"
+        self.assertFalse(json.loads((dest / "manifest.json").read_text())["available"])
+        self.assertFalse((dest / "tiles").exists())
+        with self.assertRaisesRegex(ValueError, "original MOLA"):
+            builder.build(self.source, self.output, "new-token", True)
 
     def test_missing_asset_and_lfs_pointer(self):
         path = self.source / "assets/logo.png"
@@ -54,3 +87,4 @@ class BuildTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

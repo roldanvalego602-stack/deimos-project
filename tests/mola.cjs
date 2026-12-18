@@ -1,0 +1,44 @@
+const assert = require('node:assert/strict');
+const {createMolaEngine, MOLA_SPEC} = require('../Downloads/DEIMOS-integrado-con-simulador/Deimos-integrado/mars-explorer/js/terrain.js');
+const spec = {...MOLA_SPEC, rows:3, columns:5, tile_size:2, pixels_per_degree:1, north:0,south:-3,west:90,east:95};
+const tiles = {'r0_c0':[-7,-6,-2,-1], 'r0_c1':[-5,-4,0,1], 'r0_c2':[-3,2], 'r1_c0':[3,4], 'r1_c1':[5,6], 'r1_c2':[7]};
+const calls = [];
+let available = true, bad = false, invalid = false;
+const fetcher = async url => {
+  calls.push(url);
+  if (url.endsWith('manifest.json')) return {ok:true,json:async()=>({...spec,available,rows:invalid?4:3})};
+  const key = url.split('/').pop().replace('.bin','');
+  const data = tiles[key];
+  const buffer = new ArrayBuffer(bad ? 0 : data.length*2);
+  if(!bad) data.forEach((v,i)=>new DataView(buffer).setInt16(i*2,v,false));
+  return {ok:true,arrayBuffer:async()=>buffer};
+};
+const engine = () => createMolaEngine({spec,fetcher,convert:p=>p,cacheLimit:2});
+(async()=>{
+  const e = engine();
+  assert.equal(await e.getElevation(0,90),-7);
+  assert.equal(await e.getElevation(-2.9,454.9),7);
+  assert.equal(await e.getElevation(-3,90),null);
+  assert.equal(await e.getElevation(0,95),null);
+  assert.equal(await e.getElevation(NaN,90),null);
+  const points = [{latitude:-1.5,longitude:92.1},{latitude:0,longitude:90},{latitude:-2.5,longitude:94.1},{latitude:0,longitude:91}];
+  assert.deepEqual((await e.sampleRoute(points)).map(v=>v.height),[0,-7,7,-6]);
+  const before = calls.length;
+  await assert.rejects(e.sampleRoute([...points,{latitude:1,longitude:90}]),/Outside MOLA/);
+  assert.equal(calls.length,before);
+  await e.getElevation(0,92); // evicted group is fetched again
+  assert.equal(calls.length,before+1);
+  const count = calls.length;
+  await Promise.all([e.getElevation(0,90),e.getElevation(0,90)]);
+  assert.equal(calls.length,count+1);
+  available=false;
+  const missing=engine();
+  await assert.rejects(missing.getElevation(0,90),/unavailable/);
+  available=true; invalid=true;
+  await assert.rejects(missing.getElevation(0,90),/manifest/);
+  invalid=false; bad=true;
+  await assert.rejects(missing.getElevation(0,90),/tile/);
+  bad=false;
+  assert.equal(await missing.getElevation(0,90),-7);
+  console.log('PASS · MOLA: signed values, edge tiles, bounds, wrapping, ordering, cache, retry and validation');
+})().catch(err=>{console.error(err);process.exit(1)});

@@ -603,11 +603,12 @@ window.DEIMOS_MISSION = {
 
         const analyzeButton = el("analyze-terrain");
 
+        resetTerrain();
         analyzeButton.disabled = true;
 analyzeButton.textContent = "Analyzing...";
 
 status.textContent =
-    "Sampling elevations from Mars 3D Tiles...";
+    "Sampling elevations from NASA MOLA...";
 
 el("terrain-report").textContent =
     `Retrieving ${samples.length} terrain samples...`;
@@ -618,7 +619,7 @@ console.log("DEIMOS: Samples:", samples.length);
 
             const results = await MOLA.sampleRoute(samples);
 
-console.log("NASA MOLA results:", results);
+
 
             if (version !== routeVersion) return;
 
@@ -633,7 +634,7 @@ console.log("NASA MOLA results:", results);
                 resetTerrain();
 
                 el("terrain-report").textContent =
-                    "Incomplete elevation coverage. Try a shorter route.";
+                    "Incomplete elevation coverage.";
 
                 status.textContent =
                     "Some elevations could not be retrieved.";
@@ -719,7 +720,8 @@ Elevation reference: Martian areoid.<br>
                 "DEIMOS TERRAIN ERROR:",
                 error
             );
-el("terrain-report").textContent = error.message;
+            resetTerrain();
+            el("terrain-report").textContent = error.message;
             status.textContent =
                 "Elevation sampling failed.";
 
@@ -826,3 +828,4 @@ el("terrain-report").textContent = error.message;
         "DEIMOS: Expedition Planner initialized."
     );
 }
+

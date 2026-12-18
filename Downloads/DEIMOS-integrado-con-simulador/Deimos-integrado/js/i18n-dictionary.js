@@ -441,6 +441,14 @@ window.DEIMOS_TRANSLATIONS = {
     "Loading NASA observations...": "Cargando observaciones de la NASA...",
     "MISSION DURATION": "DURACIÓN DE MISIÓN",
     "MOLA cannot resolve small surface hazards.": "MOLA no identifica peligros pequeños de superficie.",
+    "MOLA elevation coverage: 0–44°S, 90–180°E (planetocentric).": "Cobertura de elevación MOLA: 0–44° S, 90–180° E (planetocéntrica).",
+    "Outside MOLA coverage: 0–44°S, 90–180°E (planetocentric).": "Fuera de la cobertura MOLA: 0–44° S, 90–180° E (planetocéntrica).",
+    "MOLA elevation data could not be downloaded.": "No se pudieron descargar los datos de elevación MOLA.",
+    "MOLA elevation data is unavailable in this build.": "Los datos de elevación MOLA no están disponibles en esta compilación.",
+    "Invalid MOLA elevation manifest.": "El manifiesto de elevación MOLA no es válido.",
+    "Invalid MOLA elevation tile.": "El bloque de elevación MOLA no es válido.",
+    "Incomplete elevation coverage.": "Cobertura de elevación incompleta.",
+    "Sampling elevations from NASA MOLA...": "Muestreando elevaciones MOLA de la NASA...",
     "MOLA dataset not loaded.": "Datos MOLA sin cargar.",
     "MOLA resolution cannot identify individual rocks or small obstacles.": "La resolución de MOLA no identifica rocas individuales ni obstáculos pequeños.",
     "Mapping paused. Review your expedition.": "Trazado en pausa. Revisa tu expedición.",
@@ -669,3 +677,4 @@ window.DEIMOS_TRANSLATIONS = {
     "Nueva campaña": "New campaign"
   }
 };
+
