@@ -1,0 +1,6 @@
+/dist/
+/preview-dist/
+/.wrangler/
+.env
+.env.*
+__pycache__/
