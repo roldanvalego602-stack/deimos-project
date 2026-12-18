@@ -44,6 +44,11 @@ window.DEIMOS_TEAM_DATA = {
       "caption": "Best Use of Science and Technology — local winner, Durango"
     },
     {
+      "src": "assets/team/07-celebracion.webp",
+      "alt": "Four ORBITRON V2 teammates posing with the trophy; background attendees removed digitally",
+      "caption": "Celebrating the recognition together · Background edited with AI"
+    },
+    {
       "src": "assets/team/08-regreso.webp",
       "alt": "ORBITRON V2 group holding the trophy and team name",
       "caption": "Back at our university with the recognition"

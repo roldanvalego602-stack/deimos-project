@@ -547,7 +547,9 @@ window.DEIMOS_TRANSLATIONS = {
     "On the way to the venue": "Camino al evento",
     "A quiet moment during the trip": "Un momento tranquilo durante el viaje",
     "A break between development sessions": "Una pausa entre sesiones de desarrollo",
-    "A participant using a laptop in the gym": "Un participante con una computadora en el gimnasio"
+    "A participant using a laptop in the gym": "Un participante con una computadora en el gimnasio",
+    "Celebrating the recognition together · Background edited with AI": "Celebrando el reconocimiento · Fondo editado con IA",
+    "Four ORBITRON V2 teammates posing with the trophy; background attendees removed digitally": "Cuatro integrantes de ORBITRON V2 posan con el trofeo; asistentes del fondo eliminados digitalmente"
   },
   "es-en": {
     "Archive": "Archive",

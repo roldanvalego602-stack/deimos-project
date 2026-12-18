@@ -94,3 +94,17 @@
   .dmx-team__gallery--moments .dmx-team__photo img { height:auto; max-height:460px; }
   #dmx-team-gallery .dmx-team__photo:has(img[src$="/06-premio.webp"]) img { max-height:460px; }
 }
+
+/* Four documentary photographs: balanced two-column composition without cropping. */
+@media(min-width:581px) {
+  #dmx-team-gallery:has(> .dmx-team__photo:nth-child(4):last-child) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:stretch;
+  }
+  #dmx-team-gallery:has(> .dmx-team__photo:nth-child(4):last-child) > .dmx-team__photo img {
+    aspect-ratio:4/3;
+    height:auto;
+    max-height:none;
+    object-fit:contain;
+  }
+}
