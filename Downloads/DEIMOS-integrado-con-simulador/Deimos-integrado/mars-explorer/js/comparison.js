@@ -201,7 +201,7 @@ function enableRouteComparison(viewer) {
 
             position: destination.position,
 
-            label: window.DEIMOS_MAP_LABELS.create(Cesium, route.name, "route")
+            billboard: window.DEIMOS_MAP_LABELS.createBillboard(Cesium, route.name, "route")
         });
 
         route.entities.push(label);
