@@ -3,8 +3,8 @@ window.DEIMOS_TEAM_DATA = {
   "members": [
     {
       "name": "Steven Ramces Morones Bayona",
-      "role": "Rover concept design and team support",
-      "contribution": "Worked on graphical proposals and conceptual rover designs during the development process, contributing encouragement and support to the team."
+      "role": "Rover concept design and programming support",
+      "contribution": "Worked on graphical proposals and conceptual rover designs, helped Gael program the scientific outreach module, and provided additional support to Israel during interface development and integration."
     },
     {
       "name": "Adriana Polette Gómez Flores",
@@ -24,7 +24,7 @@ window.DEIMOS_TEAM_DATA = {
     {
       "name": "Gael Alejandro Arroyo Muñoz",
       "role": "Scientific research and interactive outreach",
-      "contribution": "Researched, selected, synthesized and documented scientific information. Developed the scientific outreach module under the guidance of the project lead, and actively supported the team throughout development."
+      "contribution": "Researched, selected, synthesized and documented scientific information. Led development of the scientific outreach module with programming assistance from Steven and guidance from the project lead, and actively supported the team throughout development."
     },
     {
       "name": "Diego Armando Roldan Galindo",

@@ -30,6 +30,7 @@ function enableMissionPlanner(viewer, tileset) {
     // OPEN AND CLOSE PANEL
 
     function openPlanner() {
+        window.DEIMOS_MOBILE_MAP?.showPanel('planner');
 
         panel.hidden = false;
 
@@ -45,6 +46,7 @@ function enableMissionPlanner(viewer, tileset) {
     el("close-mission").addEventListener("click", () => {
 
         stopMapping();
+        window.DEIMOS_MOBILE_MAP?.dismissPanel('planner');
 
         panel.hidden = true;
 
@@ -68,6 +70,7 @@ function enableMissionPlanner(viewer, tileset) {
     function startMapping() {
 
         mapping = true;
+        window.DEIMOS_MOBILE_MAP?.dismissPanel('planner');
 
         viewer.selectedEntity = undefined;
 

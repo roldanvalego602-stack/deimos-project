@@ -270,8 +270,9 @@ function enableScientificLayers(viewer, tileset) {
 
         if (gale) {
 
-            viewer.selectedEntity = undefined;
-            viewer.selectedEntity = gale;
+            const selectGale=()=>{viewer.selectedEntity=undefined;viewer.selectedEntity=gale;};
+            if(window.DEIMOS_MOBILE_MAP?.isCompact())window.DEIMOS_MOBILE_MAP.withLayerSelection(selectGale);
+            else selectGale();
 
         }
 

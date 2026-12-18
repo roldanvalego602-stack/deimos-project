@@ -1,6 +1,20 @@
 /* Original interface translations; no remote translation services. */
 window.DEIMOS_TRANSLATIONS = {
   "en-es": {
+    "Close region panel": "Cerrar panel de región",
+    "Close planner": "Cerrar planificador",
+    "Layers": "Capas",
+    "Planner": "Planificador",
+    "Close layers panel": "Cerrar panel de capas",
+    "Close voice panel": "Cerrar panel de voz",
+    "Facebook previews load automatically when you enter About us. Facebook may process your visit.": "Las vistas previas de Facebook se cargan automáticamente al entrar en Sobre nosotros. Facebook puede procesar tu visita.",
+    "Read the publication below or open the original post.": "Lee la publicación a continuación o abre la publicación original.",
+    "Reload preview": "Recargar vista previa",
+    "Soundtrack of our mission": "La banda sonora de nuestra misión",
+    "A special thank you to Pink Floyd for “Time”, the song that accompanied our hours of work and became the soundtrack of our shared experience building DEIMOS.": "Un agradecimiento especial a Pink Floyd por «Time», la canción que acompañó nuestras horas de trabajo y se convirtió en la banda sonora de nuestra experiencia compartida construyendo DEIMOS.",
+    "Rover concept design and programming support": "Diseño conceptual de rovers y apoyo en programación",
+    "Worked on graphical proposals and conceptual rover designs, helped Gael program the scientific outreach module, and provided additional support to Israel during interface development and integration.": "Trabajó en propuestas gráficas y diseños conceptuales de rovers, ayudó a Gael a programar el módulo de divulgación científica y brindó apoyo adicional a Israel durante el desarrollo e integración de la interfaz.",
+    "Researched, selected, synthesized and documented scientific information. Led development of the scientific outreach module with programming assistance from Steven and guidance from the project lead, and actively supported the team throughout development.": "Investigó, seleccionó, sintetizó y documentó información científica. Lideró el desarrollo del módulo de divulgación científica con el apoyo de Steven en programación y bajo la dirección del líder del proyecto; además, colaboró activamente con el equipo durante el desarrollo.",
     "Our recognition and coverage of the event in external publications.": "Nuestro reconocimiento y la cobertura del evento en publicaciones externas.",
     "ORBITRON V2 award trophy": "Trofeo de ORBITRON V2",
     "ORBITRON V2 photographic archive": "Archivo fotográfico de ORBITRON V2",

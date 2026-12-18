@@ -201,15 +201,7 @@ const modules = [
         });
 
 
-        if(compact.matches){
-            const layers=document.getElementById('science-layers');
-            if(!layers.classList.contains('collapsed'))document.getElementById('toggle-layers').click();
-        }
-        const voiceDetails=document.getElementById('voice-details');
-        voiceDetails?.addEventListener('click',()=>{
-            const open=document.getElementById('voice-control').classList.toggle('voice-expanded');
-            voiceDetails.setAttribute('aria-expanded',String(open));
-        });
+
         window.DEIMOS_MAP_STATUS = { ready: true, failedModules };
         // INITIALIZATION REPORT
 
@@ -361,7 +353,7 @@ function enableMarkerSelection(viewer) {
         );
 
         if (!location) return;
-showRegionPanel(location);
+        if(!window.DEIMOS_MOBILE_MAP?.suppressRegion)showRegionPanel(location);
         viewer.camera.flyTo({
 
             destination: Cesium.Cartesian3.fromDegrees(
@@ -385,6 +377,7 @@ showRegionPanel(location);
 }
 
 function showRegionPanel(location) {
+    window.DEIMOS_MOBILE_MAP?.showPanel("region");
 
     document.getElementById("region-panel")
         .classList.remove("hidden");

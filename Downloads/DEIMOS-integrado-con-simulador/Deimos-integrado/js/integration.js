@@ -9,11 +9,11 @@
   status('mars-explorer','Ready'); status('survival-simulator','Integrated'); status('mission-archives','Integrated');
   let mapFrame, archiveFrame;
   const bar=document.createElement('div'); bar.className='integration-toolbar';
-  bar.innerHTML='<button class="dmx-btn dmx-btn--ghost" id="connect-map">Reload map</button><button class="dmx-btn dmx-btn--ghost" id="map-fullscreen">Full screen</button><a class="dmx-btn dmx-btn--ghost" href="./mars-explorer/index.html" target="_blank" rel="noopener">Open separately</a><span id="map-connection" role="status">Map ready to launch</span>';
+  bar.innerHTML='<button class="dmx-btn dmx-btn--ghost" id="connect-map">Reload map</button><button class="dmx-btn dmx-btn--ghost" id="map-fullscreen">Full screen</button><a class="dmx-btn dmx-btn--ghost" href="./mars-explorer/index.html?v=mapmobile3" target="_blank" rel="noopener">Open separately</a><span id="map-connection" role="status">Map ready to launch</span>';
   mapMount.before(bar);
   function launchMap() {
     if(mapFrame) mapFrame.remove();
-    mapFrame=document.createElement('iframe'); mapFrame.className='integration-frame map-frame'; mapFrame.title='Mars Explorer and Project voice assistant'; mapFrame.allow='microphone; fullscreen'; mapFrame.allowFullscreen=true; mapFrame.src='./mars-explorer/index.html'; mapMount.append(mapFrame); $('map-connection').textContent='Connecting to Mars…'; status('mars-explorer','Connecting');
+    mapFrame=document.createElement('iframe'); mapFrame.className='integration-frame map-frame'; mapFrame.title='Mars Explorer and Project voice assistant'; mapFrame.allow='microphone; fullscreen'; mapFrame.allowFullscreen=true; mapFrame.src='./mars-explorer/index.html?v=mapmobile3'; mapMount.append(mapFrame); $('map-connection').textContent='Connecting to Mars…'; status('mars-explorer','Connecting');
   }
   $('connect-map').onclick=launchMap;
   $('map-fullscreen').onclick=()=>{ if(document.fullscreenElement) document.exitFullscreen(); else mapMount.requestFullscreen?.().catch(()=>{}); };

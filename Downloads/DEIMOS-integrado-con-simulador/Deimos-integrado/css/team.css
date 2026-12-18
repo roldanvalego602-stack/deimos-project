@@ -138,3 +138,10 @@
 .dmx-news-embed{padding-top:10px;border-top:1px solid var(--dmx-line);min-width:0}
 .dmx-news-embed iframe{display:block;width:100%;height:480px;border:0;border-radius:6px;background:#fff;margin-top:10px}
 @media(max-width:580px){.dmx-news-feature{grid-template-columns:1fr}.dmx-news-feature img{height:240px}.dmx-team__news-card{padding:15px}}
+
+.dmx-team__music{display:flex;gap:16px;align-items:flex-start;padding:18px;margin:20px 0;border:1px solid var(--dmx-line-strong);border-radius:10px;background:var(--dmx-space)}
+.dmx-team__music-icon{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;background:var(--dmx-cyan-soft);border:1px solid var(--dmx-line-strong);border-radius:50%;color:var(--dmx-cyan);font-size:25px}
+.dmx-team__music h3{font-size:1rem;margin:0 0 8px;color:var(--dmx-slate)}
+.dmx-team__music .dmx-team__music-track{color:var(--dmx-white);font-size:1.16rem;font-weight:700;margin:0 0 8px}
+.dmx-team__music p{margin:0;line-height:1.6}
+@media(max-width:400px){.dmx-team__music{gap:10px;padding:12px}.dmx-team__music-icon{width:35px;height:35px;flex-basis:35px;font-size:20px}}
