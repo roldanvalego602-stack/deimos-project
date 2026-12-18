@@ -11,7 +11,29 @@ DEIMOS PROJECT se desarrolló colectivamente. Quorumhex únicamente proporciona 
 | Survival Simulator | Equipo del simulador |
 | Mission Archives | Equipo de archivos |
 
-Los nombres y las contribuciones individuales están pendientes de confirmación con los participantes. No se atribuye el proyecto entero a una sola persona.
+## Integrantes y contribuciones
+
+Créditos individuales facilitados por la dirección del proyecto para la revisión del equipo antes de publicar la demostración. Se reconocen tanto los entregables integrados como las aportaciones conceptuales y el apoyo al desarrollo.
+
+### Steven Ramces Morones Bayona
+**Diseño conceptual de rovers y apoyo al equipo.** Trabajó en propuestas gráficas y diseños conceptuales de rovers durante el desarrollo, además de brindar ánimo y apoyo al equipo.
+
+### Adriana Polette Gómez Flores
+**Identidad visual y documentación del proyecto.** Diseñó los logotipos y la identidad visual del proyecto, elaboró el anteproyecto y la presentación, y contribuyó con documentación complementaria.
+
+### Abimael Montes Arteaga
+**Desarrollo del simulador EVA y apoyo técnico.** Desarrolló el simulador de misiones planetarias, con mecánicas de búsqueda de recursos y supervivencia. Ayudó a resolver dudas del equipo y facilitó una computadora para la integración final del asistente de voz.
+
+### Israel Hinojosa Sánchez
+**Desarrollo de interfaz e integración de módulos.** Creó la interfaz central de la aplicación en la que se integraron el Explorador de Marte, el Simulador de supervivencia y el módulo de divulgación científica.
+
+### Gael Alejandro Arroyo Muñoz
+**Investigación científica y divulgación interactiva.** Investigó, seleccionó, sintetizó y documentó información científica. Desarrolló el módulo de divulgación científica bajo la dirección del líder del proyecto y colaboró activamente con el equipo durante el desarrollo.
+
+### Diego Armando Roldan Galindo
+**Dirección del proyecto y desarrollo del Explorador de Marte.** Dirigió la planificación, la asignación de roles, la resolución de problemas técnicos y la supervisión del trabajo del equipo. Desarrolló el mapa interactivo de Marte e implementó su asistente de voz durante la integración final.
+
+Las fotografías y los agradecimientos a colaboradores externos se agregarán una vez confirmados. No se atribuye el proyecto entero a una sola persona.
 
 ## Fuentes y software
 - Mars Explorer: NASA Mars Trek y datos científicos citados dentro de los módulos; CesiumJS y Cesium ion para visualización. Mantener los créditos de proveedor que muestra Cesium.
