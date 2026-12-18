@@ -317,16 +317,7 @@ function addMarsMarkers(viewer) {
                 outlineWidth: 2
             },
 
-            label: {
-                text: location.name,
-                font: "14px Arial",
-                fillColor: Cesium.Color.WHITE,
-                outlineColor: Cesium.Color.BLACK,
-                outlineWidth: 3,
-                style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-                verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-                pixelOffset: new Cesium.Cartesian2(0, -16)
-            },
+            label: window.DEIMOS_MAP_LABELS.create(Cesium, location.name, "region"),
 
             description: `
                 <h2>${location.name}</h2>
