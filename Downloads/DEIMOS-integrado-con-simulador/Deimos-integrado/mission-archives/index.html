@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#12060a" />
   <title>Archive</title>
   <link rel="stylesheet" href="styles.css?v=ares1" />
-  <script src="../js/i18n-dictionary.js?v=responsive1"></script>
-  <script src="../js/i18n.js"></script>
+  <script src="../js/i18n-dictionary.js?v=a11y1"></script>
+  <script src="../js/i18n.js?v=a11y1"></script>
   <script src="../js/theme.js?v=ares1"></script>
 </head>
 <body>
@@ -30,14 +30,15 @@
       <header class="story-head">
         <h2 id="storyTitle"></h2>
         <div class="tabs" role="tablist" aria-label="Secciones">
-          <button class="tab on" id="tabH" role="tab" data-tab="h" aria-selected="true">Historia</button>
-          <button class="tab" id="tabD" role="tab" data-tab="d" aria-selected="false">Datos</button>
+          <button class="tab on" id="tabH" role="tab" aria-controls="storyBody" tabindex="0" data-tab="h" aria-selected="true">Historia</button>
+          <button class="tab" id="tabD" role="tab" aria-controls="storyBody" tabindex="-1" data-tab="d" aria-selected="false">Datos</button>
         </div>
         <button class="close" id="storyClose" aria-label="Cerrar">&times;</button>
       </header>
-      <div class="story-body" id="storyBody"></div>
+      <div class="story-body" id="storyBody" role="tabpanel" aria-labelledby="tabH" tabindex="0"></div>
     </section>
   </div>
-  <script src="app.js"></script>
+  <script src="app.js?v=a11y1"></script>
 </body>
 </html>
+

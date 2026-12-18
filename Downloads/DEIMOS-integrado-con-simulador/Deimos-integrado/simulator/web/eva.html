@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Modo EVA · Exploración marciana</title>
   <link rel="stylesheet" href="./src/styles/eva.css?v=mobile2" />
-  <script src="../../js/i18n-dictionary.js?v=mobile2"></script>
-  <script src="../../js/i18n.js"></script>
+  <script src="../../js/i18n-dictionary.js?v=a11y1"></script>
+  <script src="../../js/i18n.js?v=a11y1"></script>
   <script src="../../js/theme.js?v=ares1"></script>
 </head>
 <body>
@@ -43,15 +43,15 @@
       <div class="track"><div class="fill"></div></div>
     </div>
 
-    <section id="inventory" aria-live="polite">
+    <section id="inventory" aria-label="Inventario">
       <div class="inventory-heading"><strong>Inventario</strong><span id="inventory-count">0/12</span></div>
       <p id="inventory-items">Hielo: 0 · Regolito: 0 · Metal: 0</p>
     </section>
-    <section id="rover-panel" aria-live="polite">
+    <section id="rover-panel" aria-label="Flota de rovers">
       <div class="inventory-heading"><strong>Flota de rovers</strong><span id="rover-count">0</span></div>
       <p id="rover-info">Selecciona un modelo y despliega desde una base.</p>
     </section>
-    <section id="base-panel" aria-live="polite">
+    <section id="base-panel" aria-label="Red de bases">
       <div class="inventory-heading"><strong>Red de bases</strong><span id="base-count">EVA</span></div>
       <p id="base-info">Bases desplegadas: 1</p>
     </section>
@@ -125,7 +125,7 @@
   <button id="ui-restore" type="button" aria-label="Mostrar controles de interfaz" hidden>UI</button>
   <div id="dust" aria-hidden="true"></div>
   <div id="event-banner" role="alert" hidden></div>
-  <div id="interaction" aria-live="polite"></div>
+  <div id="interaction" role="status"></div>
   <div id="toast" hidden></div>
 
   <div id="end" hidden>
@@ -141,7 +141,7 @@
   <div id="error" hidden></div>
 
   <script src="./vendor/phaser.min.js"></script>
-  <script type="module" src="./src/eva/main.js?v=perf1"></script>
+  <script type="module" src="./src/eva/main.js?v=a11y1"></script>
 </body>
 </html>
 

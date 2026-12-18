@@ -67,6 +67,7 @@ export function createHud(cfg) {
   }
 
   const shouldUpdate = createHudUpdateGate();
+  let previousInteraction;
   return {
     // Muestra de dónde vienen los datos del terreno (procedural o DEM) y avisos de carga.
     setSource(source, notice = '') {
@@ -117,7 +118,11 @@ export function createHud(cfg) {
       const inventory = extra.inventory ?? state.inventory;
       $('inventory-count').textContent = `${extra.inventoryUsed ?? state.inventoryUsed}/${extra.inventoryCapacity ?? 12}`;
       $('inventory-items').textContent = Object.entries(inventory).map(([id, count]) => `${({ ice: 'Hielo', regolith: 'Regolito', metal: 'Metal' })[id] ?? id}: ${count}`).join(' · ');
-      $('interaction').textContent = extra.interaction || '';
+      const interaction = extra.interaction || '';
+      if (interaction !== previousInteraction) {
+        $('interaction').textContent = interaction;
+        previousInteraction = interaction;
+      }
       $('rover-count').textContent = `${extra.roverCount ?? extra.roverStatus ?? '0'}`;
       $('rover-info').textContent = extra.roverStatus || 'Sin rovers desplegados.';
       $('base-count').textContent = `${extra.baseCount ?? 1} activa(s)`;

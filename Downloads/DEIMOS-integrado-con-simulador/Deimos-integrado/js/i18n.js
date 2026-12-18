@@ -24,6 +24,9 @@
       [/^Latitude: (.+)$/, 'Latitud: $1'],
       [/^Longitude: (.+)$/, 'Longitud: $1'],
       [/^Route (\d+)$/, 'Ruta $1'],
+      [/^Waypoint (\d+) registered\.$/, 'Punto $1 registrado.'],
+      [/^Retrieving (\d+) terrain samples\.\.\.$/, 'Recuperando $1 muestras del terreno...'],
+      [/^Samples: (\d+)$/, 'Muestras: $1'],
       [/^Outbound: (.+) days$/, 'Ida: $1 días'],
       [/^Surface: (.+) days$/, 'Superficie: $1 días'],
       [/^Return: (.+) days$/, 'Regreso: $1 días'],
@@ -39,6 +42,10 @@
       [/^(\d+) activa\(s\)$/, '$1 active'],
       [/^Bases desplegadas: (\d+)$/, 'Deployed bases: $1'],
       [/^Muestras: (.+) · Puntaje: (.+)$/, 'Samples: $1 · Score: $2'],
+      [/^(\d+) min de aire$/, '$1 min of air'],
+      [/^(\d+) rover\(s\) desplegado\(s\) · Kits RAD (\d+) · Selección: Explorador$/, '$1 rover(s) deployed · RAD kits $2 · Selection: Explorer'],
+      [/^(\d+) rover\(s\) desplegado\(s\) · Kits RAD (\d+) · Selección: Carga$/, '$1 rover(s) deployed · RAD kits $2 · Selection: Cargo'],
+      [/^Radiación ahora: (.+) · blindaje (.+)$/, 'Radiation now: $1 · shielding $2'],
     ],
   };
   function translate(value, source, target, dictionaries) {
@@ -69,7 +76,7 @@
   const textRecords = new WeakMap(), attributeRecords = new WeakMap();
   const attrs = ['title', 'aria-label', 'placeholder', 'alt'];
   // Never modify user-entered content, transcriptions, third-party credits, or code.
-  const ignore = 'script,style,textarea,code,pre,[contenteditable], [data-i18n-ignore], #voice-transcript, .cesium-viewer, .cesium-widget, .cesium-credit-container';
+  const ignore = 'script,style,code,pre,[contenteditable], [data-i18n-ignore], #voice-transcript, .cesium-viewer, .cesium-widget, .cesium-credit-container';
   const shouldSkip = el => !el || !!el.closest(ignore);
   function updateRecord(map, key, current, set) {
     let record = map.get(key);
@@ -80,7 +87,7 @@
     if (result !== current) set(result);
   }
   function textNode(node) {
-    if (node.nodeType !== 3 || shouldSkip(node.parentElement) || !node.nodeValue.trim()) return;
+    if (node.nodeType !== 3 || shouldSkip(node.parentElement) || node.parentElement?.closest('textarea') || !node.nodeValue.trim()) return;
     updateRecord(textRecords, node, node.nodeValue, value => { node.nodeValue = value; });
   }
   function element(el) {
@@ -171,3 +178,4 @@
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
   else init();
 })(typeof window === 'object' ? window : globalThis);
+

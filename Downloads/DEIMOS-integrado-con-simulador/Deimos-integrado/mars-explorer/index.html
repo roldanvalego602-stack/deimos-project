@@ -13,16 +13,16 @@
     <link rel="stylesheet"
           href="vendor/cesium/Widgets/widgets.css">
 
-    <link rel="stylesheet" href="css/map.css?v=mapmobile3">
+    <link rel="stylesheet" href="css/map.css?v=a11y1">
     <link rel="stylesheet" href="css/mission.css?v=mapmobile3">
-  <script src="../js/i18n-dictionary.js?v=privacy1"></script>
-  <script src="../js/i18n.js"></script>
+  <script src="../js/i18n-dictionary.js?v=a11y1"></script>
+  <script src="../js/i18n.js?v=a11y1"></script>
   <script src="../js/theme.js?v=ares1"></script>
 </head>
 <body>
 
     <div id="cesiumContainer"></div>
-    <section id="map-failure" class="map-failure" hidden aria-labelledby="map-failure-title">
+    <section id="map-failure" role="alert" class="map-failure" hidden aria-labelledby="map-failure-title">
         <div class="map-failure-card" role="status">
             <span class="map-failure-kicker">DEIMOS / MARS EXPLORER</span>
             <h2 id="map-failure-title"></h2>
@@ -179,7 +179,7 @@
 
     <h2>Expedition Planner</h2>
 
-    <p id="mission-status">
+    <p id="mission-status" role="status">
         Select Start Mapping to create a route.
     </p>
 
@@ -189,16 +189,16 @@
 
     <h3>MISSION PARAMETERS</h3>
 
-    <label>Scientific objective</label>
+    <label for="mission-objective">Scientific objective</label>
     <textarea id="mission-objective"
               placeholder="Describe your scientific objective">
     </textarea>
 
-    <label>Walking speed (km/h) — assumption</label>
+    <label for="mission-speed">Walking speed (km/h) — assumption</label>
     <input id="mission-speed" type="number"
            min="0.1" max="10" step="0.1" value="2">
 
-    <label>Scientific activities (minutes)</label>
+    <label for="mission-science-time">Scientific activities (minutes)</label>
     <input id="mission-science-time" type="number"
            min="0" value="60">
 
@@ -254,11 +254,11 @@
         Analyze Terrain
     </button>
 
-    <canvas id="elevation-chart"
+    <canvas id="elevation-chart" role="img" aria-label="Elevation profile" aria-describedby="terrain-report"
             width="300" height="130"></canvas>
 
     <p>MOLA elevation coverage: 0–44°S, 90–180°E (planetocentric).</p>
-    <p id="terrain-report">
+    <p id="terrain-report" role="status">
         Terrain not evaluated.
     </p>
 
@@ -287,15 +287,15 @@
 <script src="js/nasa-data.js"></script>
 <script src="js/terrain.js?v=mola1"></script>
 <script src="js/mission.js?v=mola1"></script>
-<script src="js/risk.js"></script>
-<script src="js/comparison.js?v=typography2"></script>
-<script src="js/radiation.js"></script>
-<script src="js/landing.js?v=perf1"></script>
-<script src="js/operations.js"></script>
-<script src="js/dashboard.js?v=mapmobile3"></script>
+<script src="js/risk.js?v=a11y1"></script>
+<script src="js/comparison.js?v=a11y1"></script>
+<script src="js/radiation.js?v=a11y1"></script>
+<script src="js/landing.js?v=a11y1"></script>
+<script src="js/operations.js?v=a11y1"></script>
+<script src="js/dashboard.js?v=a11y1"></script>
 <script src="js/ion-config.js"></script>
 <script src="js/mobile-ui.js?v=mapmobile3"></script>
-<script src="js/map.js?v=perf1"></script>
+<script src="js/map.js?v=a11y1"></script>
 </body>
 </html>
 

@@ -26,3 +26,6 @@ Referencias:
 - https://photonstorm.github.io/phaser3-docs/Phaser.Core.TimeStep.html
 
 Dictamen: NO-GO; mejoras implementadas, pendientes de aceptación real. No se modificaron main, Cloudflare ni DNS.
+
+## Actualización
+Diego confirmó que todo funcionó en su prueba local. Se acepta la validación funcional y se continúa; las métricas cuantitativas de rendimiento continúan pendientes.

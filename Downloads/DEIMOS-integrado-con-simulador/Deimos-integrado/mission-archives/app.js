@@ -693,6 +693,9 @@
     tabD.classList.toggle('on', curTab === 'd');
     tabH.setAttribute('aria-selected', curTab === 'h');
     tabD.setAttribute('aria-selected', curTab === 'd');
+    tabH.tabIndex = curTab === 'h' ? 0 : -1;
+    tabD.tabIndex = curTab === 'd' ? 0 : -1;
+    storyBody.setAttribute('aria-labelledby', curTab === 'h' ? 'tabH' : 'tabD');
 
     if (curTab === 'h') {
       h = '<p class="sub">' + it.sub + '</p>' +
@@ -713,6 +716,13 @@
     storyBody.style.animation = '';
   }
   [tabH, tabD].forEach(function (t) {
+    t.addEventListener('keydown', function (e) {
+      if (storyId < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      curTab = e.key === 'Home' ? 'h' : e.key === 'End' ? 'd' : curTab === 'h' ? 'd' : 'h';
+      renderStory();
+      (curTab === 'h' ? tabH : tabD).focus();
+    });
     t.addEventListener('click', function () {
       if (storyId < 0) return;
       curTab = t.getAttribute('data-tab');
@@ -755,9 +765,14 @@
     story.hidden = true;
     storyId = -1;
   }
-  storyClose.addEventListener('click', closeAll);
+  function closeStoryWithFocus() {
+    var prior = storyId;
+    closeAll();
+    if (prior >= 0) ITEMS[prior].btn.focus({ preventScroll: true });
+  }
+  storyClose.addEventListener('click', closeStoryWithFocus);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !story.hidden) closeAll();
+    if (e.key === 'Escape' && !story.hidden) closeStoryWithFocus();
   });
 
   /* ================= SELECCIONAR ================= */

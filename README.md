@@ -45,7 +45,7 @@ Referencias: [Cloudflare Custom Domains](https://developers.cloudflare.com/worke
 
 ## Idioma de la interfaz
 
-El selector **Automático / Español / English** de Mission Control usa los idiomas preferidos por el navegador y guarda la elección en `localStorage`. El idioma se comunica a los módulos incrustados y ajusta inicialmente el reconocimiento de voz. Se traducen la interfaz principal, los controles del mapa y los textos de los paneles locales; los contenidos narrativos originales del archivo y algunos mensajes de EVA, textos de gráficas y proveedores externos todavía requieren una revisión de traducción completa. No se utiliza ningún traductor en línea.
+El selector **Automático / Español / English** de Mission Control usa los idiomas preferidos por el navegador y guarda la elección en `localStorage`. El idioma se comunica a los módulos incrustados y ajusta inicialmente el reconocimiento de voz. Se traducen la interfaz principal, los controles del mapa y los textos de los paneles locales; los 45 textos narrativos del archivo y numerosas etiquetas de sus fichas se traducen al inglés. Algunos mensajes de EVA, textos de gráficas y proveedores externos aún requieren revisión. No se utiliza ningún traductor en línea.
 
 `node tests/i18n.cjs` comprueba la resolución de idioma, traducciones y carga de los scripts. Para el navegador real, revisar las dos opciones y el modo automático, en escritorio y móvil.
 
@@ -91,3 +91,7 @@ Pruebas: `node tests/responsive.cjs`. Revisar también con un dispositivo tácti
 ## Rendimiento — Fase 3
 
 El mapa conserva la escena al navegar, pero suspende su bucle de renderizado cuando no es visible. EVA suspende su bucle y limpia entradas retenidas; su HUD limita actualizaciones rutinarias a 10 Hz. El archivo ESM redundante de Cesium no se distribuye. Consulta [FASE3-PRELANZAMIENTO.md](FASE3-PRELANZAMIENTO.md) y ejecuta `node tests/performance.cjs`, `node tests/map-startup.cjs` y las pruebas de compilación antes de publicar.
+
+## Accesibilidad — Fase 5
+
+Ejecutar `node tests/accessibility.cjs`. Consultar [FASE5-PRELANZAMIENTO.md](FASE5-PRELANZAMIENTO.md) para la evidencia y las pruebas manuales pendientes. La adaptación no constituye certificación WCAG.

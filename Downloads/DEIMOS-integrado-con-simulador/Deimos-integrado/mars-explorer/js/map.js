@@ -268,7 +268,7 @@ function enableKeyboardControls(viewer) {
     document.addEventListener("keydown", (event) => {
         const key = event.key.toLowerCase();
 
-        if (event.target.matches("input, textarea, select, [contenteditable]")) {
+        if (event.target.closest?.("input, textarea, select, button, a, [contenteditable], [role=tab]")) {
             return;
         }
 

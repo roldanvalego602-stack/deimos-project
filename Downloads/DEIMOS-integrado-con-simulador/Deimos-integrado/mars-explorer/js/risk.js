@@ -19,12 +19,12 @@ function enableRiskAssessment() {
 
         <h3>ENVIRONMENTAL RISK ASSESSMENT</h3>
 
-        <label>Operational time limit (hours)</label>
+        <label for="risk-time-limit">Operational time limit (hours)</label>
 
         <input id="risk-time-limit" type="number"
                min="1" max="48" value="8">
 
-        <label>Selected slope limit (degrees)</label>
+        <label for="risk-slope-limit">Selected slope limit (degrees)</label>
 
         <input id="risk-slope-limit" type="number"
                min="1" max="90" value="10">
@@ -440,3 +440,4 @@ function enableRiskAssessment() {
         "DEIMOS: Risk Assessment initialized."
     );
 }
+

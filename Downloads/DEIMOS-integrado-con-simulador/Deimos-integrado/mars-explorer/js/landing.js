@@ -51,7 +51,7 @@ function enableLandingAssessment() {
 
         </div>
 
-        <input id="landing-timeline"
+        <input id="landing-timeline" aria-label="Landing simulation timeline"
                type="range"
                min="0"
                max="420"

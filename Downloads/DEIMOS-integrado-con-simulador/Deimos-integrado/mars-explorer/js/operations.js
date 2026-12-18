@@ -115,43 +115,43 @@ function enableMissionOperations() {
                 Not NASA-certified specifications.
             </p>
 
-            <label>Oxygen capacity (kg)</label>
+            <label for="ops-oxygen">Oxygen capacity (kg)</label>
 
             <input id="ops-oxygen"
                    type="number" min="0.01"
                    step="0.1" value="1">
 
-            <label>Oxygen consumption (kg/h)</label>
+            <label for="ops-oxygen-rate">Oxygen consumption (kg/h)</label>
 
             <input id="ops-oxygen-rate"
                    type="number" min="0.01"
                    step="0.01" value="0.1">
 
-            <label>Battery capacity (Wh)</label>
+            <label for="ops-energy">Battery capacity (Wh)</label>
 
             <input id="ops-energy"
                    type="number" min="1"
                    value="2000">
 
-            <label>Power consumption (W)</label>
+            <label for="ops-power">Power consumption (W)</label>
 
             <input id="ops-power"
                    type="number" min="1"
                    value="180">
 
-            <label>Water capacity (L)</label>
+            <label for="ops-water">Water capacity (L)</label>
 
             <input id="ops-water"
                    type="number" min="0.01"
                    step="0.1" value="3">
 
-            <label>Water consumption (L/h)</label>
+            <label for="ops-water-rate">Water consumption (L/h)</label>
 
             <input id="ops-water-rate"
                    type="number" min="0.01"
                    step="0.01" value="0.35">
 
-            <label>
+            <label for="ops-reserve">
                 Emergency reserve:
                 <span id="ops-reserve-value">25%</span>
             </label>
@@ -264,7 +264,7 @@ function enableMissionOperations() {
 
             <h2>Scientific Objectives</h2>
 
-            <label>Investigation target</label>
+            <label for="ops-objective">Investigation target</label>
 
             <select id="ops-objective">
 
@@ -353,17 +353,17 @@ function enableMissionOperations() {
 
             <h3>HYPOTHETICAL HUMAN MISSION</h3>
 
-            <label>Outbound journey (days)</label>
+            <label for="ops-outbound">Outbound journey (days)</label>
 
             <input id="ops-outbound"
                    type="number" min="1" value="180">
 
-            <label>Surface operations (days)</label>
+            <label for="ops-surface">Surface operations (days)</label>
 
             <input id="ops-surface"
                    type="number" min="0" value="500">
 
-            <label>Return journey (days)</label>
+            <label for="ops-return">Return journey (days)</label>
 
             <input id="ops-return"
                    type="number" min="1" value="180">
@@ -420,7 +420,7 @@ function enableMissionOperations() {
 
             <h3>MISSION REPORT</h3>
 
-            <label>Mission name</label>
+            <label for="ops-mission-name">Mission name</label>
 
             <input id="ops-mission-name"
                    type="text"
@@ -1585,3 +1585,4 @@ function enableMissionOperations() {
         "DEIMOS: Advanced Mission Operations initialized."
     );
 }
+

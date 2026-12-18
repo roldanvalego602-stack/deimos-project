@@ -1,5 +1,5 @@
 // Arranque del modo EVA: carga la configuración, crea el HUD y lanza Phaser.
-import { createHud } from './hud.js?v=perf1';
+import { createHud } from './hud.js?v=a11y1';
 import { EvaScene } from './scene.js?v=mobile2';
 import { createEvaInput } from './touch-input.js?v=mobile2';
 import { loadTerrain } from './terrain.js';

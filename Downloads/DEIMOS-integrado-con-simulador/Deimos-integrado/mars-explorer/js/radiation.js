@@ -205,7 +205,7 @@ function enableRadiationEngine() {
             Dataset not loaded.
         </p>
 
-        <label>Historical observation date (UTC)</label>
+        <label for="rad-date">Historical observation date (UTC)</label>
 
         <select id="rad-date">
 
@@ -241,7 +241,7 @@ function enableRadiationEngine() {
 
         <h3>HISTORICAL RADIATION PROFILE</h3>
 
-        <canvas id="rad-chart"
+        <canvas id="rad-chart" role="img" aria-label="Historical radiation chart" aria-describedby="rad-observations"
                 width="600"
                 height="300">
         </canvas>
@@ -250,7 +250,7 @@ function enableRadiationEngine() {
 
         <h3>EXPEDITION DOSE SCENARIO</h3>
 
-        <label>Reference dose rate</label>
+        <label for="rad-scenario">Reference dose rate</label>
 
         <select id="rad-scenario">
 
@@ -615,3 +615,4 @@ function enableRadiationEngine() {
         "DEIMOS: NASA Radiation Engine initialized."
     );
 }
+

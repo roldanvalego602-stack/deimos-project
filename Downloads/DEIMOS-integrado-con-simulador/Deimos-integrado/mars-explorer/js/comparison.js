@@ -46,7 +46,7 @@ function enableRouteComparison(viewer) {
             Clear Saved Routes
         </button>
 
-        <label>Comparison criterion</label>
+        <label for="comparison-criterion">Comparison criterion</label>
 
         <select id="comparison-criterion">
 
@@ -571,3 +571,4 @@ function enableRouteComparison(viewer) {
         "DEIMOS: Route Comparison initialized."
     );
 }
+

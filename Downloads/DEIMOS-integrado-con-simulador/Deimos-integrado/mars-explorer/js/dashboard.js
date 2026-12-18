@@ -27,12 +27,14 @@ function enableMissionDashboard() {
     const navigation = document.createElement("nav");
 
     navigation.id = "mission-tabs";
+    navigation.setAttribute("role", "tablist");
+    navigation.setAttribute("aria-label", "Mission sections");
 
     navigation.innerHTML = categories.map(tab => `
 
-        <button data-mission-tab="${tab.id}">
+        <button data-mission-tab="${tab.id}" id="mission-tab-${tab.id}" role="tab" aria-controls="mission-page-${tab.id}" type="button">
 
-            <span>${tab.icon}</span>
+            <span aria-hidden="true">${tab.icon}</span>
 
             <small>${tab.name}</small>
 
@@ -53,6 +55,8 @@ function enableMissionDashboard() {
         section.className = "mission-tab-page";
 
         section.id = `mission-page-${tab.id}`;
+        section.setAttribute("role", "tabpanel");
+        section.setAttribute("aria-labelledby", `mission-tab-${tab.id}`);
 
         content.appendChild(section);
 
@@ -148,8 +152,9 @@ if (element.id === "mission-operations") {
                 button.classList.toggle("active", active);
 
                 button.setAttribute(
-                    "aria-pressed", String(active)
+                    "aria-selected", String(active)
                 );
+                button.tabIndex = active ? 0 : -1;
 
             });
 
@@ -167,6 +172,20 @@ if (element.id === "mission-operations") {
 
         });
 
+
+    navigation.addEventListener("keydown", event => {
+        const buttons = [...navigation.querySelectorAll("button")];
+        const index = buttons.indexOf(event.target);
+        if (index < 0) return;
+        const next = {ArrowRight: (index + 1) % buttons.length,
+            ArrowLeft: (index + buttons.length - 1) % buttons.length,
+            Home: 0, End: buttons.length - 1}[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        event.stopPropagation();
+        selectTab(buttons[next].dataset.missionTab);
+        buttons[next].focus();
+    });
 
     // SCIENTIFIC CHART INTERACTION
 
@@ -389,3 +408,4 @@ if (element.id === "mission-operations") {
         "DEIMOS: Mission Intelligence Dashboard initialized."
     );
 }
+

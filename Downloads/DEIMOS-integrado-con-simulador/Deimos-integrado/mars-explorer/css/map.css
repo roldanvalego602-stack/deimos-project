@@ -587,3 +587,9 @@ body {
  [data-dmx-theme="ares"] :is(.map-touch-tools,#science-layers .layers-header,.region-panel .panel-header){background:#2c1d15f5;border-color:#936b50}
 }
 @media(max-width:340px){.map-touch-tools button{font-size:10px}.map-touch-tools{gap:3px;grid-template-columns:repeat(3,minmax(0,1fr)) 40px 40px}}
+
+
+/* Visible keyboard focus across map themes. */
+:where(button,input,select,textarea,a,[tabindex]):focus-visible { outline: 2px solid #86edff; outline-offset: 3px; }
+html[data-dmx-theme="light"] :where(button,input,select,textarea,a,[tabindex]):focus-visible { outline-color: #075985; }
+html[data-dmx-theme="ares"] :where(button,input,select,textarea,a,[tabindex]):focus-visible { outline-color: #f3bd7c; }
