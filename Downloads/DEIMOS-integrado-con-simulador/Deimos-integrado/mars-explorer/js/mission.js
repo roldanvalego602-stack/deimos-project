@@ -16,6 +16,8 @@ function enableMissionPlanner(viewer, tileset) {
     let markers = [];
     let routeEntity = null;
     let mapping = false;
+    const touchFinish=el('map-touch-finish');
+    const compact=matchMedia('(max-width: 760px), (pointer: coarse)');
     let routeVersion = 0;
 
     const handler = viewer.screenSpaceEventHandler;
@@ -73,6 +75,7 @@ function enableMissionPlanner(viewer, tileset) {
         el("start-route").classList.add("active");
 
         viewer.canvas.style.cursor = "crosshair";
+        if(compact.matches && touchFinish){ panel.hidden=true; touchFinish.hidden=false; document.body.classList.add("map-touch-mapping"); }
 
         status.textContent =
             "Click on Mars to add waypoints.";
@@ -88,6 +91,8 @@ function enableMissionPlanner(viewer, tileset) {
         mapping = false;
 
         viewer.canvas.style.cursor = "";
+        if(touchFinish)touchFinish.hidden=true;
+        document.body.classList.remove("map-touch-mapping");
 
         el("start-route").textContent = "Start Mapping";
         el("start-route").classList.remove("active");
@@ -119,6 +124,8 @@ function enableMissionPlanner(viewer, tileset) {
         }
     });
 
+
+    touchFinish?.addEventListener("click",()=>{stopMapping();openPlanner();});
 
     // SELECT POINTS ON MARS
 

@@ -523,3 +523,35 @@ body {
 .map-failure-actions :focus-visible { outline: 2px solid #86edff; outline-offset: 3px; }
 .map-failure-card .map-failure-note { margin: 22px 0 0; font-size: 12px; }
 .map-unavailable :is(#science-layers, #voice-control, #voice-crosshair, #region-panel, #open-mission, #mission-panel, .mission-header) { display: none !important; }
+
+.map-touch-tools,#voice-details{display:none}
+.map-touch-finish{position:absolute;top:86px;left:50%;transform:translateX(-50%);z-index:80;padding:12px 18px;min-height:44px;border:1px solid #22d3ee;border-radius:8px;background:#0b1726;color:#fff;font:600 14px Arial,sans-serif}
+.map-touch-finish[hidden]{display:none}
+.map-unavailable :is(.map-touch-tools,.map-touch-finish){display:none!important}
+#cesiumContainer canvas{touch-action:none}
+@media(max-width:760px),(pointer:coarse){
+ .mission-header{top:12px;left:12px;max-width:calc(100% - 90px)}
+ .mission-header span{font-size:10px;letter-spacing:1.5px}
+ .mission-header h1{font-size:clamp(17px,4.2vw,24px);letter-spacing:.8px;margin:4px 0}
+ .mission-header p{font-size:11px;margin:0}
+ .science-layers{top:84px;left:10px;width:min(300px,calc(100% - 20px));max-height:55%;padding:12px;overscroll-behavior:contain}
+ .science-layers.collapsed{width:54px;padding:5px}
+ #toggle-layers,#close-panel{width:44px;height:44px;min-width:44px}
+ .layer-button,#plan-mission{min-height:44px}
+ .region-panel{top:auto;bottom:65px;left:10px;right:10px;width:auto;max-width:none;max-height:65%;padding:16px;overscroll-behavior:contain;z-index:45}
+ .region-coordinates{flex-wrap:wrap;gap:14px}
+ .voice-control{bottom:14px;left:10px;padding:6px;gap:6px;width:auto;max-width:calc(100% - 112px);flex-wrap:wrap}
+ #voice-button{width:44px;height:44px;font-size:20px}
+ #voice-details{display:block;min-height:44px;border:1px solid #334155;border-radius:7px;background:#111b2e;color:#e2e8f0;font:inherit;font-size:12px;padding:6px 8px}
+ .voice-control:not(.voice-expanded) .voice-info{display:none}
+ .voice-expanded .voice-info{flex-basis:100%;padding:4px 7px}
+ .map-touch-tools{position:absolute;z-index:29;bottom:14px;right:10px;display:flex;gap:5px}
+ .map-touch-tools button{width:44px;height:44px;border:1px solid #334155;border-radius:8px;background:#0b1726;color:white;font-size:23px}
+ .map-touch-mapping .science-layers,.map-touch-mapping .voice-control{display:none}
+ .cesium-viewer-toolbar{top:6px!important;right:5px!important}
+}
+[data-dmx-theme="ares"] .mission-header span{color:#f3bd7c}
+[data-dmx-theme="ares"] :is(.science-layers,.voice-control,.region-panel){background:#2c1d15f5;border-color:#936b50;color:#fff1e0}
+[data-dmx-theme="ares"] :is(.layer-button,#toggle-layers,#voice-details,#voice-button,.map-touch-tools button,.map-touch-finish,#voice-language){background:#462e20;border-color:#a26c4e;color:#f3bd7c}
+[data-dmx-theme="ares"] .layer-button.active{background:#684328;border-color:#f3bd7c}
+[data-dmx-theme="ares"] :is(.science-subtitle,.region-coordinates strong,.panel-header span,.voice-info span,#science-information a){color:#f3bd7c}

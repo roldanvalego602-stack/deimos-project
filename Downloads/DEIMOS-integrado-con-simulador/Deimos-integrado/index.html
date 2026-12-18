@@ -19,9 +19,9 @@
   </script>
 
   <link rel="icon" type="image/png" href="./assets/logo.png" />
-  <link rel="stylesheet" href="./css/styles.css" />
-  <link rel="stylesheet" href="./css/team.css?v=team4" />
-  <script src="./js/i18n-dictionary.js?v=team4"></script>
+  <link rel="stylesheet" href="./css/styles.css?v=responsive1" />
+  <link rel="stylesheet" href="./css/team.css?v=responsive1" />
+  <script src="./js/i18n-dictionary.js?v=responsive1"></script>
   <script src="./js/i18n.js"></script>
 </head>
 <body class="dmx-body" data-dmx-nav-open="false">
@@ -56,10 +56,7 @@
     </div>
     <div class="dmx-topbar__actions">
       <select class="dmx-language-select dmx-language-select--mobile" data-deimos-language aria-label="Language"><option value="auto">Auto</option><option value="es">ES</option><option value="en">EN</option></select>
-      <button class="dmx-theme-btn dmx-theme-btn--icon" id="dmx-theme-btn-mobile" type="button" aria-pressed="false" aria-label="Switch to light theme">
-        <svg class="dmx-icon dmx-icon--sun" aria-hidden="true"><use href="#dmx-i-sun"/></svg>
-        <svg class="dmx-icon dmx-icon--moon" aria-hidden="true"><use href="#dmx-i-moon"/></svg>
-      </button>
+      <select class="dmx-theme-select dmx-theme-select--mobile" data-dmx-theme-select aria-label="Theme"><option value="dark">Control</option><option value="light">Light</option><option value="ares">Ares</option></select>
       <button class="dmx-menu-btn" id="dmx-menu-btn" type="button" aria-controls="dmx-sidebar" aria-expanded="false" aria-label="Open navigation">
         <svg class="dmx-icon dmx-icon--open" aria-hidden="true"><use href="#dmx-i-menu"/></svg>
         <svg class="dmx-icon dmx-icon--close" aria-hidden="true"><use href="#dmx-i-close"/></svg>
@@ -118,11 +115,8 @@
       <div class="dmx-sidebar__footer">
         <label for="dmx-language-desktop" class="dmx-language-label dmx-mono">Language</label>
         <select id="dmx-language-desktop" class="dmx-language-select" data-deimos-language aria-label="Language"><option value="auto">Automatic (browser)</option><option value="es">Español</option><option value="en">English</option></select>
-        <button class="dmx-theme-btn" id="dmx-theme-btn-desktop" type="button" aria-pressed="false" aria-label="Switch to light theme">
-          <svg class="dmx-icon dmx-icon--sun" aria-hidden="true"><use href="#dmx-i-sun"/></svg>
-          <svg class="dmx-icon dmx-icon--moon" aria-hidden="true"><use href="#dmx-i-moon"/></svg>
-          <span class="dmx-theme-btn__label dmx-mono">Theme</span>
-        </button>
+        <label for="dmx-theme-desktop" class="dmx-language-label dmx-mono">Theme</label>
+        <select id="dmx-theme-desktop" class="dmx-theme-select" data-dmx-theme-select aria-label="Theme"><option value="dark">Mission Control</option><option value="light">Light</option><option value="ares">Ares · Mars expedition</option></select>
 
         <span class="dmx-mono">Built by</span>
         <strong>ORBITRON V2</strong>
@@ -441,6 +435,16 @@
           </dialog>
         </section>
 
+        <section class="dmx-team__section dmx-team__news" aria-labelledby="dmx-team-news">
+          <div class="dmx-section-head"><div><h2 id="dmx-team-news">News and coverage</h2><p>Publications shared about the event and the team. Open the original post on Facebook.</p></div></div>
+          <div class="dmx-team__news-grid">
+            <a class="dmx-panel dmx-team__news-card" href="https://www.facebook.com/share/p/1CfG7Z8mQH/" target="_blank" rel="noopener noreferrer"><span class="dmx-team__news-brand">Facebook</span><strong>Shared publication 1</strong><span class="dmx-team__news-cta">View original post <span aria-hidden="true">↗</span></span></a>
+            <a class="dmx-panel dmx-team__news-card" href="https://www.facebook.com/share/p/1CgPTcAQFi/" target="_blank" rel="noopener noreferrer"><span class="dmx-team__news-brand">Facebook</span><strong>Shared publication 2</strong><span class="dmx-team__news-cta">View original post <span aria-hidden="true">↗</span></span></a>
+            <a class="dmx-panel dmx-team__news-card" href="https://www.facebook.com/share/1DeHxw8BA4/" target="_blank" rel="noopener noreferrer"><span class="dmx-team__news-brand">Facebook</span><strong>Shared publication 3</strong><span class="dmx-team__news-cta">View original post <span aria-hidden="true">↗</span></span></a>
+            <a class="dmx-panel dmx-team__news-card" href="https://www.facebook.com/share/p/14wGv757ffz/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><span class="dmx-team__news-brand">Facebook</span><strong>Shared publication 4</strong><span class="dmx-team__news-cta">View original post <span aria-hidden="true">↗</span></span></a>
+          </div>
+        </section>
+
         <section class="dmx-panel dmx-team__thanks" aria-labelledby="dmx-team-thanks">
           <h2 id="dmx-team-thanks">Acknowledgements</h2>
           <p>Thank you to everyone who contributed ideas, time, feedback and support to the creation of this educational project.</p>
@@ -456,9 +460,9 @@
     </main>
   </div>
 
-  <script src="./js/theme.js"></script>
+  <script src="./js/theme.js?v=ares1"></script>
   <script src="./js/navigation.js?v=team1"></script>
-  <script src="./js/integration.js"></script>
+  <script src="./js/integration.js?v=responsive1"></script>
   <script src="./js/team-data.js?v=team4"></script>
   <script src="./js/team.js?v=team2"></script>
 </body>

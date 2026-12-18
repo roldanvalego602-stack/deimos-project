@@ -112,11 +112,11 @@ if (element.id === "mission-operations") {
                 .trim()
                 .toUpperCase();
 
-            if (title === "TERRAIN ANALYSIS") {
+            if (element.dataset.missionSection === "terrain" || title === "TERRAIN ANALYSIS") {
                 currentTab = "terrain";
             }
 
-            if (title === "WAYPOINT COORDINATES") {
+            if (element.dataset.missionSection === "overview" || title === "WAYPOINT COORDINATES") {
                 currentTab = "overview";
             }
 

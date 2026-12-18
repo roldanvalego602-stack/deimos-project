@@ -278,3 +278,14 @@ body{
   .rbtn svg{width:48px}
   .facts{grid-template-columns:1fr}
 }
+@media(max-width:520px){
+ .topbar{gap:8px}
+ .story{max-width:calc(100% - 16px);max-height:calc(100% - 100px)}
+ .story-head .tab,.story-head .close{min-height:44px}
+ .story-body{overflow-wrap:anywhere;overscroll-behavior:contain}
+ .dock{overscroll-behavior-x:contain}
+}
+[data-dmx-theme="ares"] .topbar,[data-dmx-theme="ares"] .dock{background:linear-gradient(#36241a,#1e1510)}
+[data-dmx-theme="ares"] .story{background:#302016f5;border-color:#c28a59}
+[data-dmx-theme="ares"] .story-head h2,[data-dmx-theme="ares"] .rbtn{color:#f3bd7c}
+[data-dmx-theme="ares"] .tab.on{background:#f3bd7c;color:#241710}

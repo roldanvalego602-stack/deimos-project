@@ -1,6 +1,7 @@
 // Arranque del modo EVA: carga la configuración, crea el HUD y lanza Phaser.
 import { createHud } from './hud.js';
-import { EvaScene } from './scene.js';
+import { EvaScene } from './scene.js?v=touch1';
+import { createEvaInput } from './touch-input.js';
 import { loadTerrain } from './terrain.js';
 import { adjustMissionPoints } from '../sim/waypoints.js';
 
@@ -56,6 +57,7 @@ async function boot() {
   }
 
   const hud = createHud(cfg);
+  const touch = createEvaInput();
   hud.setSource(terrain?.source ?? { kind: 'procedural', label: 'Procedural (datos de prueba)', detail: 'relieve aleatorio por campaña' }, notice);
   hud.setSafety(safetyText);
 
@@ -68,17 +70,18 @@ async function boot() {
     scale: { mode: Phaser.Scale.RESIZE },
   });
   game.registry.set('cfg', cfg);
+  game.registry.set('touchInput', touch);
   game.registry.set('hud', hud);
   game.registry.set('externalTerrain', terrain);
   game.registry.set('waypoints', waypoints);
   game.registry.set('route', route);
   game.scene.add('eva', EvaScene, true);
 
-  hud.onRestart(() => game.scene.getScene('eva').scene.restart());
+  hud.onRestart(() => { touch.clear(); game.scene.getScene('eva').scene.restart(); });
   // Suspend the game loop while the parent switches to another module.
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== window.parent || event.data?.type !== 'deimos:eva-visible') return;
-    if (event.data.visible) game.loop.wake(); else game.loop.sleep();
+    if (event.data.visible) game.loop.wake(); else { touch.clear(); game.loop.sleep(); }
   });
   if (window.parent !== window && window.parent.DEIMOS?.getCurrentView() !== 'survival-simulator') game.loop.sleep();
 }

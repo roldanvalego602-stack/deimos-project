@@ -141,6 +141,8 @@ export class EvaScene extends Phaser.Scene {
     });
 
     // Teclado
+    this.touchInput = this.registry.get('touchInput');
+    this.touchInput?.clear();
     this.cursors = this.input.keyboard.createCursorKeys();
     this.keys = this.input.keyboard.addKeys('W,A,S,D,R,N,SPACE,E,Q,B,V,F,ONE,TWO,P,M,C,H,T,Y,DELETE,BACKSPACE');
   }
@@ -524,8 +526,8 @@ export class EvaScene extends Phaser.Scene {
     const rover = this.getDrivingRover();
     if (!rover) { this.drivingRoverId = null; return; }
     const k = this.keys, c = this.cursors;
-    const dx = (c.right.isDown || k.D.isDown ? 1 : 0) - (c.left.isDown || k.A.isDown ? 1 : 0);
-    const dy = (c.down.isDown || k.S.isDown ? 1 : 0) - (c.up.isDown || k.W.isDown ? 1 : 0);
+    const dx = (c.right.isDown || k.D.isDown || this.touchInput?.down("D") ? 1 : 0) - (c.left.isDown || k.A.isDown || this.touchInput?.down("A") ? 1 : 0);
+    const dy = (c.down.isDown || k.S.isDown || this.touchInput?.down("S") ? 1 : 0) - (c.up.isDown || k.W.isDown || this.touchInput?.down("W") ? 1 : 0);
     const dtSec = delta / 1000;
     let moving = false;
     if ((dx || dy) && rover.battery > 0) {
@@ -918,43 +920,56 @@ export class EvaScene extends Phaser.Scene {
     return this.terrain.slopes[row * s + col];
   }
 
+  pressed(key) {
+    const keyboard = Phaser.Input.Keyboard.JustDown(this.keys[key]);
+    const virtual = this.touchInput?.take(key);
+    return keyboard || virtual;
+  }
+
   update(_time, delta) {
-    if (Phaser.Input.Keyboard.JustDown(this.keys.N) && !this.finished && !this.paused) {
+    const zoomIn=this.touchInput?.take('ZOOM_IN'), zoomOut=this.touchInput?.take('ZOOM_OUT');
+    if(zoomIn||zoomOut){
+      const cam=this.cameras.main;
+      cam.setZoom(Phaser.Math.Clamp(cam.zoom*(zoomIn?1.15:0.87),0.55,3.2));
+      const followed=this.getDrivingRover()??this.player;
+      cam.centerOn(followed.x,followed.y);
+    }
+    if (this.pressed('N') && !this.finished && !this.paused) {
       if (window.confirm('¿Crear una nueva campaña con mapa, relieve y recursos aleatorios? Se reiniciará el progreso actual.')) {
         clearCampaign(this.cfg);
         this.scene.restart();
       }
       return;
     }
-    if (Phaser.Input.Keyboard.JustDown(this.keys.R)) {
+    if (this.pressed('R')) {
       this.clearCustomWaypoints();
       this.scene.restart();
       return;
     }
-    if (Phaser.Input.Keyboard.JustDown(this.keys.SPACE) && !this.finished) {
+    if (this.pressed('SPACE') && !this.finished) {
       this.paused = !this.paused;
     }
-    if (Phaser.Input.Keyboard.JustDown(this.keys.E) && !this.finished && !this.paused) this.interact();
-    if (Phaser.Input.Keyboard.JustDown(this.keys.M) && !this.finished && !this.paused && !this.drivingRoverId) {
+    if (this.pressed('E') && !this.finished && !this.paused) this.interact();
+    if (this.pressed('M') && !this.finished && !this.paused && !this.drivingRoverId) {
       this.waypointPlacement = !this.waypointPlacement;
       this.setNotice(this.waypointPlacement ? 'Haz clic en una zona transitable para colocar un waypoint.' : 'Colocación de waypoint cancelada.');
     }
-    if ((Phaser.Input.Keyboard.JustDown(this.keys.DELETE) || Phaser.Input.Keyboard.JustDown(this.keys.BACKSPACE)) && !this.finished && !this.paused) this.removeNearestCustomWaypoint();
-    if (Phaser.Input.Keyboard.JustDown(this.keys.T) && !this.finished && !this.paused) this.cycleBaseModule();
-    if (Phaser.Input.Keyboard.JustDown(this.keys.Y) && !this.finished && !this.paused) this.installBaseModule();
-    if (Phaser.Input.Keyboard.JustDown(this.keys.C) && !this.finished && !this.paused) this.craftRadiationKit();
-    if (Phaser.Input.Keyboard.JustDown(this.keys.H) && !this.finished && !this.paused) this.useRadiationKit();
-    if (Phaser.Input.Keyboard.JustDown(this.keys.P) && !this.finished) {
+    if ((this.pressed('DELETE') || this.pressed('BACKSPACE')) && !this.finished && !this.paused) this.removeNearestCustomWaypoint();
+    if (this.pressed('T') && !this.finished && !this.paused) this.cycleBaseModule();
+    if (this.pressed('Y') && !this.finished && !this.paused) this.installBaseModule();
+    if (this.pressed('C') && !this.finished && !this.paused) this.craftRadiationKit();
+    if (this.pressed('H') && !this.finished && !this.paused) this.useRadiationKit();
+    if (this.pressed('P') && !this.finished) {
       this.showRoute = !this.showRoute;
       this.routeCell = null;
       if (!this.showRoute) { this.routeGraphics.clear(); this.extra.routeInfo = ''; }
     }
-    if (Phaser.Input.Keyboard.JustDown(this.keys.Q) && !this.finished && !this.paused && !this.drivingRoverId) this.withdrawFromBase();
-    if (Phaser.Input.Keyboard.JustDown(this.keys.B) && !this.finished && !this.paused && !this.drivingRoverId) this.buildNewBase();
-    if (Phaser.Input.Keyboard.JustDown(this.keys.ONE)) this.selectedRoverType = 'explorer';
-    if (Phaser.Input.Keyboard.JustDown(this.keys.TWO)) this.selectedRoverType = 'cargo';
-    if (Phaser.Input.Keyboard.JustDown(this.keys.V) && !this.finished && !this.paused && !this.drivingRoverId) this.deployRover();
-    if (Phaser.Input.Keyboard.JustDown(this.keys.F) && !this.finished && !this.paused) this.toggleRover();
+    if (this.pressed('Q') && !this.finished && !this.paused && !this.drivingRoverId) this.withdrawFromBase();
+    if (this.pressed('B') && !this.finished && !this.paused && !this.drivingRoverId) this.buildNewBase();
+    if (this.pressed('ONE')) this.selectedRoverType = 'explorer';
+    if (this.pressed('TWO')) this.selectedRoverType = 'cargo';
+    if (this.pressed('V') && !this.finished && !this.paused && !this.drivingRoverId) this.deployRover();
+    if (this.pressed('F') && !this.finished && !this.paused) this.toggleRover();
     if (this.state.status === 'playing' && !this.paused) {
       this.applyEvents();
       if (this.drivingRoverId) this.driveRover(delta);
@@ -1030,8 +1045,8 @@ export class EvaScene extends Phaser.Scene {
 
     const dtMin = (delta / 1000) * cfg.time.simMinPerRealSec;
     this.processBaseModules(dtMin);
-    const dx = (c.right.isDown || k.D.isDown ? 1 : 0) - (c.left.isDown || k.A.isDown ? 1 : 0);
-    const dy = (c.down.isDown || k.S.isDown ? 1 : 0) - (c.up.isDown || k.W.isDown ? 1 : 0);
+    const dx = (c.right.isDown || k.D.isDown || this.touchInput?.down("D") ? 1 : 0) - (c.left.isDown || k.A.isDown || this.touchInput?.down("A") ? 1 : 0);
+    const dy = (c.down.isDown || k.S.isDown || this.touchInput?.down("S") ? 1 : 0) - (c.up.isDown || k.W.isDown || this.touchInput?.down("W") ? 1 : 0);
 
     const slopeHere = this.slopeAt(this.player.x, this.player.y);
     let moved = false;

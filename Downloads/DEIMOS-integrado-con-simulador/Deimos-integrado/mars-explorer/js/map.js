@@ -70,11 +70,17 @@ async function initMars() {
             geocoder: false,
             animation: false,
             timeline: false,
-            showRenderLoopErrors: false
+            showRenderLoopErrors: false,
+            navigationInstructionsInitiallyVisible: false
 
         });
 
         window.viewer = viewer;
+        const compact = matchMedia('(max-width: 760px), (pointer: coarse)');
+        function setQuality(){ viewer.resolutionScale = compact.matches ? 0.85 : 1; if(window.deimosTileset) window.deimosTileset.maximumScreenSpaceError=compact.matches?24:16; }
+        setQuality();
+        compact.addEventListener?.('change',setQuality);
+        for (const [id,direction] of [['map-zoom-in',1],['map-zoom-out',-1]]) document.getElementById(id)?.addEventListener('click',()=>{ const amount=Math.max(100,Math.abs(viewer.camera.positionCartographic.height)*.18); if(direction>0)viewer.camera.zoomIn(amount); else viewer.camera.zoomOut(amount); });
         viewer.scene.renderError.addEventListener((_scene, error) => showMapFailure("renderer", error));
         viewer.canvas.addEventListener("webglcontextlost", () => showMapFailure("renderer"), { once: true });
         phase = "connection";
@@ -93,6 +99,7 @@ async function initMars() {
         }
         viewer.scene.primitives.add(tileset);
         window.deimosTileset = tileset;
+        setQuality();
 
         await viewer.zoomTo(tileset);
         if (window.DEIMOS_MAP_STATUS?.errorCode) return;
@@ -194,6 +201,15 @@ const modules = [
         });
 
 
+        if(compact.matches){
+            const layers=document.getElementById('science-layers');
+            if(!layers.classList.contains('collapsed'))document.getElementById('toggle-layers').click();
+        }
+        const voiceDetails=document.getElementById('voice-details');
+        voiceDetails?.addEventListener('click',()=>{
+            const open=document.getElementById('voice-control').classList.toggle('voice-expanded');
+            voiceDetails.setAttribute('aria-expanded',String(open));
+        });
         window.DEIMOS_MAP_STATUS = { ready: true, failedModules };
         // INITIALIZATION REPORT
 

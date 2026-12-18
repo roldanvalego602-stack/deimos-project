@@ -25,7 +25,7 @@ REQUIRED = (
     "simulator/web/eva.html", "simulator/web/vendor/phaser.min.js",
     "simulator/web/vendor/LICENSE-phaser.txt", "simulator/web/vendor/LICENSE-leaflet.txt",
     "simulator/web/vendor/LICENSE-chartjs.txt",
-    "simulator/web/src/eva/main.js", "simulator/web/public/data/simulation.json",
+    "simulator/web/src/eva/main.js", "simulator/web/src/eva/touch-input.js", "simulator/web/public/data/simulation.json",
     "simulator/web/public/data/waypoints.json", "simulator/web/public/data/route.geojson",
     "simulator/web/public/data/safety.json",
 )

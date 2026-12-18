@@ -13,10 +13,11 @@
     <link rel="stylesheet"
           href="vendor/cesium/Widgets/widgets.css">
 
-    <link rel="stylesheet" href="css/map.css">
-    <link rel="stylesheet" href="css/mission.css">
-  <script src="../js/i18n-dictionary.js"></script>
+    <link rel="stylesheet" href="css/map.css?v=responsive1">
+    <link rel="stylesheet" href="css/mission.css?v=responsive1">
+  <script src="../js/i18n-dictionary.js?v=responsive1"></script>
   <script src="../js/i18n.js"></script>
+  <script src="../js/theme.js?v=ares1"></script>
 </head>
 <body>
 
@@ -33,6 +34,11 @@
             <p class="map-failure-note">Mission Archives and Survival Simulator are still available from Mission Control.</p>
         </div>
     </section>
+    <div class="map-touch-tools" aria-label="Map controls">
+        <button type="button" id="map-zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="map-zoom-out" aria-label="Zoom out">−</button>
+    </div>
+    <button type="button" id="map-touch-finish" class="map-touch-finish" hidden>Finish Mapping</button>
     <div id="voice-crosshair" aria-hidden="true"></div>
 
     <header class="mission-header">
@@ -87,7 +93,8 @@
         🎙
     </button>
 
-    <div class="voice-info">
+    <button type="button" id="voice-details" aria-expanded="false" aria-controls="voice-info">Voice</button>
+    <div class="voice-info" id="voice-info">
         <span>Project VOICE CONTROL</span>
 
         <p id="voice-status" role="status">
@@ -235,7 +242,7 @@
 
     </div>
 
-    <h3>TERRAIN ANALYSIS</h3>
+    <h3 data-mission-section="terrain">TERRAIN ANALYSIS</h3>
 
     <button id="analyze-terrain">
         Analyze Terrain
@@ -248,7 +255,7 @@
         Terrain not evaluated.
     </p>
 
-    <h3>WAYPOINT COORDINATES</h3>
+    <h3 data-mission-section="overview">WAYPOINT COORDINATES</h3>
 
     <div id="mission-waypoints"></div>
 
@@ -272,14 +279,14 @@
 <script src="js/layers.js"></script>
 <script src="js/nasa-data.js"></script>
 <script src="js/terrain.js"></script>
-<script src="js/mission.js?v=typography2"></script>
+<script src="js/mission.js?v=responsive1"></script>
 <script src="js/risk.js"></script>
 <script src="js/comparison.js?v=typography2"></script>
 <script src="js/radiation.js"></script>
 <script src="js/landing.js"></script>
 <script src="js/operations.js"></script>
-<script src="js/dashboard.js"></script>
+<script src="js/dashboard.js?v=responsive1"></script>
 <script src="js/ion-config.js"></script>
-<script src="js/map.js?v=typography2"></script>
+<script src="js/map.js?v=responsive1"></script>
 </body>
 </html>

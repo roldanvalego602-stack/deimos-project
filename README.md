@@ -54,3 +54,13 @@ El archivo RAD CSV se incluye ahora en el paquete. El dataset MOLA `.img` de 129
 ## Sobre nosotros — ORBITRON V2
 
 La vista `#our-team` reúne los créditos, contribuciones del equipo, fotografías del proceso y agradecimientos. Se incorporaron los seis perfiles y sus aportaciones; quedan pendientes la revisión final del equipo, las fotografías originales autorizadas y los agradecimientos externos. Añadir únicamente material original autorizado en `assets/team/` del sitio integrado, registrar perfiles, fotos y reconocimientos en `js/team-data.js`, traducir los textos nuevos en `js/i18n-dictionary.js` y actualizar `CREDITOS.md`. No subir imágenes de personas sin su permiso ni credenciales visibles en capturas. Ejecutar `node tests/team.cjs` y comprobar la galería en ambos idiomas.
+
+## Interfaz adaptable y tema Ares
+
+El selector de tema conserva **Mission Control**, **Claro** y **Ares** (expedición marciana). La preferencia se conserva localmente y se comunica a los módulos. En pantallas compactas, el Explorador de Marte reduce la resolución de renderizado, presenta paneles compactos y ofrece botones de zoom y cierre del trazado. El mapa sigue requiriendo WebGL 2, conexión y un token limitado válido.
+
+EVA detecta pantallas compactas o punteros táctiles y habilita cruceta, acciones principales, menú avanzado, zoom y paneles de estado/ajustes. El teclado original sigue funcionando. El botón Controles táctiles permite probar la entrada virtual en escritorio. La captura de punteros se libera al soltar, cancelar, cambiar de pestaña o salir del módulo.
+
+La sección **Noticias y cobertura** enlaza cuatro publicaciones de Facebook compartidas por el equipo. Los enlaces abren la publicación original; no se descargan fotografías ni se carga un widget externo que requiera acceder a Facebook antes de pulsar.
+
+Pruebas: `node tests/responsive.cjs`. Revisar también con un dispositivo táctil real en orientación vertical y horizontal: seleccionar regiones, capas, trazar/terminar expedición, conducir un rover, recolectar y crear bases; comprobar navegación, idioma y los tres temas.

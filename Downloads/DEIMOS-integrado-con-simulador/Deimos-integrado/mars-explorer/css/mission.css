@@ -839,3 +839,20 @@
 #mission-tabs {
     grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+@media(max-width:760px),(pointer:coarse){
+ .mission-open{top:84px;right:10px;min-height:44px;max-width:calc(100% - 80px);font-size:11px;letter-spacing:.7px;padding:10px}
+ .mission-planner{top:auto;bottom:12px;left:10px;right:10px;width:auto;max-width:none;max-height:76%;padding:14px;overscroll-behavior:contain}
+ .mission-planner button,#mission-tabs button{min-height:44px}
+ #mission-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ #mission-tabs button{min-width:0;padding:4px}
+ #mission-tabs button small{font-size:10px;overflow-wrap:anywhere}
+ .mission-planner :is(input,textarea,select){font-size:16px}
+ .mission-planner canvas{max-width:100%}
+ .mission-panel-header button{min-width:44px}
+ .mission-metric strong{font-size:19px;overflow-wrap:anywhere}
+ .landing-countdown strong{font-size:42px}
+}
+[data-dmx-theme="ares"] :is(.mission-open,.mission-planner){background:#2c1d15f5;color:#fff1e0;border-color:#a26c4e}
+[data-dmx-theme="ares"] :is(.mission-planner button,.mission-metric,.risk-card,.comparison-card,.landing-countdown,.ops-big-metric,.ops-resource-card,.ops-info,#risk-summary,.mission-planner input,.mission-planner textarea,.mission-planner select,#mission-tabs button){background:#39271d;border-color:#936b50;color:#f3bd7c}
+[data-dmx-theme="ares"] :is(.mission-planner button.active,#mission-tabs button.active){background:#634128;border-color:#f3bd7c}
+[data-dmx-theme="ares"] :is(.mission-metric strong,.mission-panel-header span,.ops-source,.ops-big-metric strong,.landing-countdown strong,.mission-planner a){color:#f3bd7c}

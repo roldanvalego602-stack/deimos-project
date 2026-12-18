@@ -220,3 +220,60 @@ html[data-dmx-theme="light"] .dmx-planet__img { filter: drop-shadow(0 0 40px rgb
 .dmx-language-select--mobile { width: auto; height: 42px; margin: 0; padding: 0 5px; }
 @media (max-width: 370px) { .dmx-topbar__actions { gap: 4px; } .dmx-topbar .dmx-brand__mark { width: 28px; height: 28px; } .dmx-topbar .dmx-brand__name { font-size: .75rem; } }
 @media (max-width: 960px) { .dmx-topbar__actions { display: flex; align-items: center; gap: 6px; } }
+
+/* Responsive module workspaces and three selectable visual identities. */
+.dmx-theme-select{width:100%;min-width:0;padding:9px 8px;min-height:42px;border-radius:8px;border:1px solid var(--dmx-line-strong);font:inherit;font-size:.82rem;background:var(--dmx-space);color:var(--dmx-white)}
+.dmx-theme-select option{background:var(--dmx-space);color:var(--dmx-white)}
+.dmx-theme-select--mobile{width:78px;padding:4px;font-size:.72rem}
+.dmx-main,.dmx-view,.dmx-panel,.dmx-card,.integration-toolbar{min-width:0}
+.dmx-view img{max-width:100%}
+.integration-toolbar a,.integration-toolbar button{min-height:44px}
+.integration-toolbar #map-connection{overflow-wrap:anywhere}
+@media(max-width:960px){
+ .dmx-topbar{padding:10px 12px;gap:6px}
+ .dmx-topbar .dmx-brand{gap:6px;min-width:0}
+ .dmx-topbar .dmx-brand__mark{width:32px;height:32px}
+ .dmx-topbar .dmx-brand__name{font-size:.79rem;letter-spacing:.08em}
+ .dmx-topbar__actions{gap:5px}
+ .dmx-sidebar{top:61px;padding-top:16px;max-height:calc(100dvh - 61px)}
+ .dmx-backdrop{inset:61px 0 0}
+ .dmx-statusbar__path{min-width:0;flex-wrap:wrap;gap:4px}
+ .dmx-main{padding-inline:clamp(10px,3vw,20px)}
+ .dmx-statusbar{margin-inline:calc(-1 * clamp(10px,3vw,20px));padding-inline:clamp(10px,3vw,20px)}
+ .dmx-hero__title{font-size:clamp(2.2rem,10vw,4rem);overflow-wrap:anywhere}
+ .dmx-planet{max-width:min(320px,100%);margin-inline:auto}
+ .dmx-view__header{margin-bottom:18px}
+ .dmx-mount[data-dmx-state="integrated"]{padding:0}
+ .integration-toolbar{padding:8px;gap:6px}
+ .integration-toolbar #map-connection{margin-left:0;flex-basis:100%}
+ .map-frame,.sim-frame{height:clamp(480px,82dvh,820px)}
+ .archive-frame{height:clamp(460px,80dvh,780px)}
+}
+@media(max-width:420px){.dmx-topbar .dmx-brand__sub{display:none}.dmx-topbar .dmx-brand__mark{width:25px;height:25px}.dmx-language-select--mobile{max-width:60px}.dmx-theme-select--mobile{max-width:70px}.dmx-menu-btn{width:40px}.dmx-statusbar__meta{gap:4px}.dmx-section-head{flex-wrap:wrap}.dmx-section-head p{max-width:100%}.dmx-card__foot{flex-wrap:wrap}}
+@media(max-height:520px) and (orientation:landscape){.map-frame,.sim-frame{height:420px}.archive-frame{height:420px}}
+/* Ares: expedition field journal. Warm, restrained contrast and a distinct desktop composition. */
+:root[data-dmx-theme="ares"]{--dmx-space:#1b1411;--dmx-navy:#38241b;--dmx-navy-2:#4c3022;--dmx-mars:#e98d60;--dmx-cyan:#f3bd7c;--dmx-white:#fff1e0;--dmx-slate:#d8bfa8;--dmx-line:#63453699;--dmx-line-strong:#a26c4e;--dmx-cyan-soft:#eab47720;--dmx-mars-soft:#e98d6024;--dmx-radius:18px}
+[data-dmx-theme="ares"] .dmx-body{background:radial-gradient(ellipse at 75% 4%,#432418 0,transparent 50%),#1b1411}
+[data-dmx-theme="ares"] .dmx-body::before{background-image:radial-gradient(ellipse at center,#c27a3b12,transparent 65%);opacity:.85}
+[data-dmx-theme="ares"] .dmx-sidebar,[data-dmx-theme="ares"] .dmx-topbar,[data-dmx-theme="ares"] .dmx-statusbar{background:#211713f5}
+[data-dmx-theme="ares"] .dmx-panel{background:linear-gradient(145deg,#33231c,#241913);box-shadow:0 9px 36px #10090030}
+[data-dmx-theme="ares"] .dmx-nav__btn[aria-current="page"]{border-color:#a56d47;background:#533420}
+[data-dmx-theme="ares"] .dmx-hero__title{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500}
+[data-dmx-theme="ares"] .dmx-hero__title span{color:#f3bd7c;-webkit-text-stroke:0}
+[data-dmx-theme="ares"] .dmx-planet__ring{border-color:#e9a96f60}
+[data-dmx-theme="ares"] .dmx-planet__img{filter:drop-shadow(0 0 44px #e2763650)}
+[data-dmx-theme="ares"] .dmx-btn--primary{background:#f3bd7c;color:#211713}
+[data-dmx-theme="ares"] .dmx-card__code{color:#d8bfa8}
+[data-dmx-theme="ares"] .dmx-card::after{background:radial-gradient(circle,#d3824040,transparent 70%)}
+[data-dmx-theme="ares"] .dmx-team__award-photo,[data-dmx-theme="ares"] .dmx-team__photo img{background:#1c130f}
+@media(min-width:961px){
+ [data-dmx-theme="ares"] .dmx-hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:42px}
+ [data-dmx-theme="ares"] .dmx-planet{grid-column:1;grid-row:1}
+ [data-dmx-theme="ares"] .dmx-hero>div:first-child{grid-column:2;grid-row:1}
+ [data-dmx-theme="ares"] .dmx-cards{grid-template-columns:1fr}
+ [data-dmx-theme="ares"] .dmx-card{display:grid;grid-template-columns:70px minmax(120px,.8fr) minmax(180px,1.4fr) auto;align-items:center;gap:18px;padding:20px}
+ [data-dmx-theme="ares"] .dmx-card__top{margin:0;display:grid;gap:6px;justify-items:start}
+ [data-dmx-theme="ares"] .dmx-card__title,[data-dmx-theme="ares"] .dmx-card__text,[data-dmx-theme="ares"] .dmx-card__foot{margin:0}
+ [data-dmx-theme="ares"] .dmx-card__foot{flex-wrap:wrap}
+}
+@media(min-width:961px) and (max-width:1250px){[data-dmx-theme="ares"] .dmx-card{grid-template-columns:60px 1fr 1fr}[data-dmx-theme="ares"] .dmx-card__foot{grid-column:2/-1}}

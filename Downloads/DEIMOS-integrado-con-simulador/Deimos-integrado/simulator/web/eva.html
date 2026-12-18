@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Modo EVA · Exploración marciana</title>
-  <link rel="stylesheet" href="./src/styles/eva.css" />
-  <script src="../../js/i18n-dictionary.js"></script>
+  <link rel="stylesheet" href="./src/styles/eva.css?v=touch1" />
+  <script src="../../js/i18n-dictionary.js?v=responsive1"></script>
   <script src="../../js/i18n.js"></script>
+  <script src="../../js/theme.js?v=ares1"></script>
 </head>
 <body>
   <div id="game"></div>
@@ -62,6 +63,7 @@
   <div id="controls" class="panel">
     <p class="mission-conditions">Condiciones operativas estándar · Recursos, energía, oxígeno y radiación según parámetros de misión.</p>
     <button id="btn-restart" type="button">Reiniciar</button>
+    <button id="btn-touch-mode" type="button" aria-pressed="false">Controles táctiles</button>
     <button id="btn-ui-settings" type="button" aria-expanded="false">Ajustes de interfaz</button>
     <div id="ui-settings" hidden>
       <label>Opacidad de paneles <output id="ui-opacity-value">88%</output>
@@ -76,6 +78,44 @@
     <p class="muted">WASD/flechas: mover/conducir · E: muestra/recolectar/guardar/descargar · M: colocar waypoint (clic en mapa) · clic en marcador: eliminar waypoint · Supr/Retroceso: eliminar el más cercano · P: ruta al waypoint · Q: retirar · B: construir puesto · T: elegir módulo de base (cada módulo tiene una función) · Y: instalar módulo junto a una base · C/H: fabricar/activar kit RAD · 1/2: elegir rover · V: desplegar · F: entrar/salir · Rueda: zoom · Espacio: pausa · R: reiniciar misión y borrar waypoints manuales · N: nueva campaña.</p>
   </div>
 
+  <div id="eva-touch" class="eva-touch" hidden aria-label="Controles táctiles">
+    <div class="eva-touch-top">
+      <button type="button" data-eva-panel="stats" aria-expanded="false" aria-controls="stats">Estado</button>
+      <button type="button" data-eva-panel="controls" aria-expanded="false" aria-controls="controls">Ajustes</button>
+      <button type="button" data-eva-action="ZOOM_IN" aria-label="Acercar">+</button>
+      <button type="button" data-eva-action="ZOOM_OUT" aria-label="Alejar">−</button>
+    </div>
+    <div class="eva-touch-bottom">
+      <div class="eva-dpad" aria-label="Movimiento">
+        <button type="button" data-eva-hold="W" aria-label="Arriba">↑</button>
+        <button type="button" data-eva-hold="A" aria-label="Izquierda">←</button>
+        <button type="button" data-eva-hold="S" aria-label="Abajo">↓</button>
+        <button type="button" data-eva-hold="D" aria-label="Derecha">→</button>
+      </div>
+      <div class="eva-primary-actions">
+        <button type="button" data-eva-action="E">Interactuar</button>
+        <button type="button" data-eva-action="M">Waypoint</button>
+        <button type="button" data-eva-action="SPACE">Pausa</button>
+        <button type="button" data-eva-panel="actions" aria-expanded="false" aria-controls="eva-more-actions">Más acciones</button>
+      </div>
+    </div>
+    <section id="eva-more-actions" class="panel eva-more-actions" hidden aria-label="Más acciones">
+      <button type="button" data-eva-action="P">Trazar ruta</button>
+      <button type="button" data-eva-action="DELETE">Borrar waypoint</button>
+      <button type="button" data-eva-action="Q">Retirar recursos</button>
+      <button type="button" data-eva-action="B">Construir base</button>
+      <button type="button" data-eva-action="T">Elegir módulo</button>
+      <button type="button" data-eva-action="Y">Instalar módulo</button>
+      <button type="button" data-eva-action="C">Fabricar kit RAD</button>
+      <button type="button" data-eva-action="H">Activar kit RAD</button>
+      <button type="button" data-eva-action="ONE">Rover explorador</button>
+      <button type="button" data-eva-action="TWO">Rover de carga</button>
+      <button type="button" data-eva-action="V">Desplegar rover</button>
+      <button type="button" data-eva-action="F">Entrar / salir</button>
+      <button type="button" data-eva-action="R">Reiniciar misión</button>
+      <button type="button" data-eva-action="N">Nueva campaña</button>
+    </section>
+  </div>
   <button id="ui-restore" type="button" aria-label="Mostrar controles de interfaz" hidden>UI</button>
   <div id="dust" aria-hidden="true"></div>
   <div id="event-banner" role="alert" hidden></div>
@@ -95,7 +135,7 @@
   <div id="error" hidden></div>
 
   <script src="./vendor/phaser.min.js"></script>
-  <script type="module" src="./src/eva/main.js"></script>
+  <script type="module" src="./src/eva/main.js?v=touch1"></script>
 </body>
 </html>
 
