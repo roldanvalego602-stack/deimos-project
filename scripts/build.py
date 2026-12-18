@@ -16,6 +16,7 @@ PUBLIC_DIRS = (
 REQUIRED = (
     "index.html", "assets/logo.png", "assets/mars.png", "css/styles.css",
     "js/theme.js", "js/navigation.js", "js/integration.js",
+    "js/i18n.js", "js/i18n-dictionary.js", "mars-explorer/data/rad/radiation.csv",
     "mars-explorer/index.html", "mars-explorer/js/map.js",
     "mars-explorer/vendor/cesium/Cesium.js",
     "mars-explorer/vendor/cesium/Widgets/widgets.css",
@@ -71,7 +72,7 @@ def build(source, output, token, approved, preview=False):
     with tempfile.TemporaryDirectory(prefix="deimos-build-", dir=output.parent) as tmp:
         staged = Path(tmp) / "site"
         staged.mkdir()
-        for relative in ("index.html", "mars-explorer/index.html"):
+        for relative in ("index.html", "mars-explorer/index.html", "mars-explorer/data/rad/radiation.csv"):
             copy_asset(source / relative, staged / relative)
         for folder in PUBLIC_DIRS:
             directory = source / folder
