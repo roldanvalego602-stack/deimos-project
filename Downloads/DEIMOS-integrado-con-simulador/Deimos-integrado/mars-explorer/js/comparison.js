@@ -201,29 +201,7 @@ function enableRouteComparison(viewer) {
 
             position: destination.position,
 
-            label: {
-
-                text: route.name,
-
-                font: "13px monospace",
-
-                fillColor: color,
-
-                outlineColor:
-                    Cesium.Color.BLACK,
-
-                outlineWidth: 3,
-
-                style:
-                    Cesium.LabelStyle.FILL_AND_OUTLINE,
-
-                pixelOffset:
-                    new Cesium.Cartesian2(0, -36),
-
-                disableDepthTestDistance:
-                    Number.POSITIVE_INFINITY
-
-            }
+            label: window.DEIMOS_MAP_LABELS.create(Cesium, route.name, "route")
         });
 
         route.entities.push(label);
