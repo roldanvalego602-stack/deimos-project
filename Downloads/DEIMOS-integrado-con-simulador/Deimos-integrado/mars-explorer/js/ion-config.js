@@ -1,2 +1,3 @@
-// Cesium ion browser token from the original project. Restrict its scope before public deployment.
-window.DEIMOS_ION_TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6IklRWEFWanMzckNPZi1lQ1ciLCJqdGkiOiI5YzJlNjk4OS1iZDE5LTRmOGEtYjk1YS1jMDY4YjMyM2E5NTAiLCJpZCI6NTQ5NTUwLCJzdWIiOiJWYWxlZ28iLCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoiZGVpbW9zLXByb2plY3QiLCJpYXQiOjE3OTQ2ODgxMTV9.HP-L1EhA2WNQLbx4sHt4yw3Y5_i5bTq7KHvsywRK3fc";
+// The deployment build generates this file from DEIMOS_ION_TOKEN.
+// Use a dedicated, read-only, URL-restricted Cesium ion browser token.
+window.DEIMOS_ION_TOKEN = "";
