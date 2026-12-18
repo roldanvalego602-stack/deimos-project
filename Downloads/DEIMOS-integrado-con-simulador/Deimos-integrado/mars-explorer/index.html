@@ -21,6 +21,18 @@
 <body>
 
     <div id="cesiumContainer"></div>
+    <section id="map-failure" class="map-failure" hidden aria-labelledby="map-failure-title">
+        <div class="map-failure-card" role="status">
+            <span class="map-failure-kicker">DEIMOS / MARS EXPLORER</span>
+            <h2 id="map-failure-title"></h2>
+            <p id="map-failure-message"></p>
+            <div class="map-failure-actions">
+                <button id="map-retry" type="button">Retry map</button>
+                <a id="map-webgl-help" href="https://get.webgl.org/webgl2/" target="_blank" rel="noopener noreferrer">Test WebGL 2</a>
+            </div>
+            <p class="map-failure-note">Mission Archives and Survival Simulator are still available from Mission Control.</p>
+        </div>
+    </section>
     <div id="voice-crosshair" aria-hidden="true"></div>
 
     <header class="mission-header">
