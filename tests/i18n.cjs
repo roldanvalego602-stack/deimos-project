@@ -1,0 +1,32 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const base = process.env.DEIMOS_TEST_SOURCE || path.resolve(__dirname, '../Downloads/DEIMOS-integrado-con-simulador/Deimos-integrado');
+const { resolve, normalize, translate } = require(path.join(base, 'js/i18n.js'));
+const sandbox = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(base, 'js/i18n-dictionary.js'), 'utf8'), sandbox);
+const dict = sandbox.window.DEIMOS_TRANSLATIONS;
+assert.equal(resolve('auto', ['es-MX', 'en-US']), 'es');
+assert.equal(resolve('auto', ['fr-FR', 'en-GB']), 'en');
+assert.equal(resolve('auto', ['fr-FR', 'es-ES']), 'es');
+assert.equal(resolve('auto', ['de-DE']), 'en');
+assert.equal(resolve('en', ['es-MX']), 'en');
+assert.equal(resolve('es', ['en-US']), 'es');
+assert.equal(normalize('invalid'), 'auto');
+assert.equal(normalize(null), 'auto');
+assert.equal(translate('  Mars Explorer  ', 'en', 'es', dict), '  Explorador de Marte  ');
+assert.equal(translate('3 module(s) need attention', 'en', 'es', dict), '3 módulo(s) requieren atención');
+assert.equal(translate('Mission Control · DEIMOS PROJECT', 'en', 'es', dict), 'Centro de control · DEIMOS PROJECT');
+assert.equal(translate('Historia', 'es', 'en', dict), 'History');
+assert.equal(translate('Hielo: 3 · Regolito: 8 · Metal: 1', 'es', 'en', dict), 'Ice: 3 · Regolith: 8 · Metal: 1');
+assert.equal(translate('2.5 mSv', 'en', 'es', dict), '2.5 mSv');
+assert.equal(translate('unrecognized text', 'en', 'es', dict), 'unrecognized text');
+assert.equal(translate('Mars Explorer', 'en', 'en', dict), 'Mars Explorer');
+for (const file of ['index.html', 'mars-explorer/index.html', 'mission-archives/index.html', 'simulator/web/eva.html']) {
+  const html = fs.readFileSync(path.join(base, file), 'utf8');
+  assert.match(html, /data-source-language="(?:en|es)"/);
+  assert.match(html, /js\/i18n-dictionary\.js/);
+  assert.match(html, /js\/i18n\.js/);
+}
+console.log('PASS · 16 comprobaciones de idioma y 4 documentos enlazados');
