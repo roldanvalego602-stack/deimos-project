@@ -1,7 +1,7 @@
 // Arranque del modo EVA: carga la configuración, crea el HUD y lanza Phaser.
-import { createHud } from './hud.js';
-import { EvaScene } from './scene.js?v=touch1';
-import { createEvaInput } from './touch-input.js';
+import { createHud } from './hud.js?v=mobile2';
+import { EvaScene } from './scene.js?v=mobile2';
+import { createEvaInput } from './touch-input.js?v=mobile2';
 import { loadTerrain } from './terrain.js';
 import { adjustMissionPoints } from '../sim/waypoints.js';
 
@@ -16,6 +16,7 @@ async function fetchOptional(url) {
 }
 
 async function boot() {
+  const touch = createEvaInput();
   const res = await fetch('./public/data/simulation.json');
   if (!res.ok) throw new Error(`No se pudo cargar simulation.json (${res.status})`);
   const cfg = await res.json();
@@ -57,7 +58,6 @@ async function boot() {
   }
 
   const hud = createHud(cfg);
-  const touch = createEvaInput();
   hud.setSource(terrain?.source ?? { kind: 'procedural', label: 'Procedural (datos de prueba)', detail: 'relieve aleatorio por campaña' }, notice);
   hud.setSafety(safetyText);
 

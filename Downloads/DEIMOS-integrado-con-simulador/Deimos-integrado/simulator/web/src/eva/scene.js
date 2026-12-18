@@ -123,7 +123,7 @@ export class EvaScene extends Phaser.Scene {
     // Cámara: sigue al astronauta, zoom con la rueda del mouse
     const cam = this.cameras.main;
     cam.setBounds(0, 0, this.worldPx, this.worldPx);
-    cam.setZoom(1.45);
+    cam.setZoom(document.documentElement.classList.contains('eva-touch-mode') ? 1.0 : 1.45);
     cam.setDeadzone(0, 0);
     cam.startFollow(this.player, true, 0.1, 0.1);
     this.input.on('wheel', (_pointer, _objs, _dx, dy) => {

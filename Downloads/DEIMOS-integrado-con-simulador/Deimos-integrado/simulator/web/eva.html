@@ -4,13 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Modo EVA · Exploración marciana</title>
-  <link rel="stylesheet" href="./src/styles/eva.css?v=touch1" />
-  <script src="../../js/i18n-dictionary.js?v=responsive1"></script>
+  <link rel="stylesheet" href="./src/styles/eva.css?v=mobile2" />
+  <script src="../../js/i18n-dictionary.js?v=mobile2"></script>
   <script src="../../js/i18n.js"></script>
   <script src="../../js/theme.js?v=ares1"></script>
 </head>
 <body>
-  <div id="game"></div>
+  <div id="game" aria-label="Terreno de exploración"></div>
+  <div id="eva-telemetry" aria-label="Estado de la misión">
+    <div class="eva-mini" id="mini-bar-o2"><span>Oxígeno</span><strong class="val">—</strong><div class="track"><div class="fill"></div></div></div>
+    <div class="eva-mini" id="mini-bar-stamina"><span>Estamina</span><strong class="val">—</strong><div class="track"><div class="fill"></div></div></div>
+    <div class="eva-mini" id="mini-bar-temp"><span>Temperatura</span><strong class="val">—</strong><div class="track"><div class="fill"></div></div></div>
+    <div class="eva-mini" id="mini-bar-rad"><span>Radiación</span><strong class="val">—</strong><div class="track"><div class="fill"></div></div></div>
+  </div>
 
   <div id="stats" class="panel">
     <h1>Modo EVA</h1>
@@ -61,8 +67,8 @@
   </div>
 
   <div id="controls" class="panel">
-    <p class="mission-conditions">Condiciones operativas estándar · Recursos, energía, oxígeno y radiación según parámetros de misión.</p>
-    <button id="btn-restart" type="button">Reiniciar</button>
+    <h2 class="eva-mobile-heading">Ajustes</h2><p class="mission-conditions">Condiciones operativas estándar · Recursos, energía, oxígeno y radiación según parámetros de misión.</p>
+    <p class="eva-mobile-help">Usa las flechas para moverte, toca Interactuar cerca de un recurso o base y usa Marcar punto para seleccionar un lugar en el terreno.</p><button id="btn-restart" type="button">Reiniciar</button>
     <button id="btn-touch-mode" type="button" aria-pressed="false">Controles táctiles</button>
     <button id="btn-ui-settings" type="button" aria-expanded="false">Ajustes de interfaz</button>
     <div id="ui-settings" hidden>
@@ -94,7 +100,7 @@
       </div>
       <div class="eva-primary-actions">
         <button type="button" data-eva-action="E">Interactuar</button>
-        <button type="button" data-eva-action="M">Waypoint</button>
+        <button type="button" data-eva-action="M">Marcar punto</button>
         <button type="button" data-eva-action="SPACE">Pausa</button>
         <button type="button" data-eva-panel="actions" aria-expanded="false" aria-controls="eva-more-actions">Más acciones</button>
       </div>
@@ -135,7 +141,7 @@
   <div id="error" hidden></div>
 
   <script src="./vendor/phaser.min.js"></script>
-  <script type="module" src="./src/eva/main.js?v=touch1"></script>
+  <script type="module" src="./src/eva/main.js?v=mobile2"></script>
 </body>
 </html>
 

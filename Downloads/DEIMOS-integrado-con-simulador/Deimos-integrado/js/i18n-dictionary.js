@@ -1,6 +1,25 @@
 /* Original interface translations; no remote translation services. */
 window.DEIMOS_TRANSLATIONS = {
   "en-es": {
+    "Our recognition and coverage of the event in external publications.": "Nuestro reconocimiento y la cobertura del evento en publicaciones externas.",
+    "ORBITRON V2 award trophy": "Trofeo de ORBITRON V2",
+    "ORBITRON V2 photographic archive": "Archivo fotográfico de ORBITRON V2",
+    "Team news · Durango · 2026": "Noticias del equipo · Durango · 2026",
+    "ORBITRON V2, local winner": "ORBITRON V2, ganador local",
+    "DEIMOS received the Best Use of Science and Technology recognition at the local NASA Space Apps Challenge in Durango. This award marks the culmination of the team's work on the Mars explorer, survival simulator and science outreach.": "DEIMOS recibió el reconocimiento al Mejor uso de la ciencia y la tecnología en la edición local del NASA Space Apps Challenge en Durango. Este premio culminó el trabajo del equipo en el explorador de Marte, el simulador de supervivencia y la divulgación científica.",
+    "Editorial note by DEIMOS · not an excerpt from Facebook": "Nota editorial de DEIMOS · no es un extracto de Facebook",
+    "Media and community publications": "Publicaciones de medios y comunidad",
+    "Previews connect to Facebook only when requested.": "Las vistas previas se conectan a Facebook solo cuando las solicitas.",
+    "Coverage on Facebook": "Cobertura en Facebook",
+    "Young talent in Durango": "Talento joven de Durango",
+    "El Sol de Durango shares a post about young talent in the state. Read the original publication for the full report.": "El Sol de Durango comparte una publicación sobre el talento joven del estado. Consulta la publicación original para conocer la nota completa.",
+    "Open the original post or load the Facebook preview to read the publication.": "Abre la publicación original o carga la vista previa de Facebook para leerla.",
+    "Load preview": "Cargar vista previa",
+    "Facebook may require sign-in or restrict embedded posts. If the preview is unavailable, open the original post.": "Facebook puede solicitar inicio de sesión o restringir publicaciones incrustadas. Si no aparece la vista previa, abre la publicación original.",
+    "External publication · 1": "Publicación externa · 1",
+    "External publication · 2": "Publicación externa · 2",
+    "Local press · 3": "Prensa local · 3",
+    "External publication · 4": "Publicación externa · 4",
     "Mission Control · DEIMOS PROJECT": "Centro de control · DEIMOS PROJECT",
     "Skip to content": "Saltar al contenido",
     "DEIMOS Logo": "Logotipo DEIMOS",
@@ -567,6 +586,12 @@ window.DEIMOS_TRANSLATIONS = {
     "Shared publication 4": "Publicación compartida 4"
   },
   "es-en": {
+    "Radiación": "Radiation",
+    "Terreno de exploración": "Exploration terrain",
+    "Estado de la misión": "Mission status",
+    "Marcar punto": "Mark point",
+    "Usa las flechas para moverte, toca Interactuar cerca de un recurso o base y usa Marcar punto para seleccionar un lugar en el terreno.": "Use the arrows to move, tap Interact near a resource or base, and use Mark point to select a spot on the terrain.",
+    "En pausa. Pulsa Pausa o Espacio para continuar.": "Paused. Tap Pause or press Space to continue.",
     "Archive": "Archive",
     "Misiones a Marte": "Mars missions",
     "Secciones": "Sections",

@@ -1,13 +1,20 @@
 // HUD del modo EVA. Solo dibuja lo que le da la simulación; no calcula nada.
 const $ = (id) => document.getElementById(id);
 
-function setBar(id, fraction, text) {
+function setBar(id, fraction, text, compactText = text) {
   const root = $(id);
   const f = Math.min(1, Math.max(0, fraction));
   root.querySelector('.fill').style.width = `${(f * 100).toFixed(1)}%`;
   root.querySelector('.val').textContent = text;
   root.classList.toggle('warn', f < 0.5 && f >= 0.25);
   root.classList.toggle('low', f < 0.25);
+  const mini = $('mini-' + id);
+  if (mini) {
+    mini.querySelector('.fill').style.width = `${(f * 100).toFixed(1)}%`;
+    mini.querySelector('.val').textContent = compactText;
+    mini.classList.toggle('warn', f < .5 && f >= .25);
+    mini.classList.toggle('low', f < .25);
+  }
 }
 
 export function createHud(cfg) {
@@ -41,6 +48,7 @@ export function createHud(cfg) {
   const rad = cfg.radiation;
   if (!rad?.enabled) {
     $('bar-rad').hidden = true;
+    $('mini-bar-rad').hidden = true;
     $('r-rad').hidden = true;
   }
 
@@ -59,14 +67,14 @@ export function createHud(cfg) {
     },
 
     update(state, extra) {
-      setBar('bar-o2', state.oxygen / a.oxygenMinutes, `${Math.ceil(state.oxygen)} min de aire`);
+      setBar('bar-o2', state.oxygen / a.oxygenMinutes, `${Math.ceil(state.oxygen)} min de aire`, `${Math.ceil(state.oxygen)} min`);
       setBar('bar-stamina', state.stamina / a.staminaMax, state.exhausted ? 'Agotado' : `${Math.round(state.stamina)}%`);
       const tempFrac = (state.suitTempC - a.suitTempMinC) / (a.suitTempStartC - a.suitTempMinC);
-      setBar('bar-temp', tempFrac, `${state.suitTempC.toFixed(1)} °C en el traje`);
+      setBar('bar-temp', tempFrac, `${state.suitTempC.toFixed(1)} °C en el traje`, `${state.suitTempC.toFixed(1)} °C`);
 
       if (rad?.enabled) {
         const spent = state.radiationMSv / rad.limitMSv;
-        setBar('bar-rad', 1 - spent, `${(state.radiationMSv * 1000).toFixed(1)} / ${(rad.limitMSv * 1000).toFixed(0)} µSv`);
+        setBar('bar-rad', 1 - spent, `${(state.radiationMSv * 1000).toFixed(1)} / ${(rad.limitMSv * 1000).toFixed(0)} µSv`, `${(state.radiationMSv * 1000).toFixed(1)} µSv`);
         const shieldPct = Math.round((extra.radiationShield ?? 0) * 100);
         $('r-rad').textContent = `Radiación ahora: ${state.radiationRateMSvPerDay.toFixed(2)} mSv/día · blindaje ${shieldPct} %`;
       }
@@ -103,7 +111,7 @@ export function createHud(cfg) {
 
       const toast = $('toast');
       let msg = extra.notice || '';
-      if (!msg && extra.paused) msg = 'En pausa. Presiona Espacio para continuar.';
+      if (!msg && extra.paused) msg = 'En pausa. Pulsa Pausa o Espacio para continuar.';
       else if (!msg && extra.blocked) msg = 'Pendiente demasiado fuerte para pasar por ahí.';
       else if (!msg && state.exhausted && state.status === 'playing') msg = 'Estás agotado: camina lento y gasta más aire. Descansa para recuperarte.';
       toast.textContent = msg;

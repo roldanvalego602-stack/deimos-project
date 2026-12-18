@@ -18,7 +18,12 @@ const read=p=>fs.readFileSync(path.join(base,p),'utf8');
  for(const key of ['ZOOM_IN','ZOOM_OUT']){assert(eva.includes('data-eva-action="'+key+'"'));assert(scene.includes("take('"+key+"')"))}
  const map=read('mars-explorer/index.html'), mission=read('mars-explorer/js/mission.js');
  assert(map.includes('id="map-touch-finish"'));assert(mission.includes('touchFinish.hidden=false'));assert(mission.includes('stopMapping();openPlanner();'));
- const host=read('index.html');assert.equal((host.match(/https:\/\/www\.facebook\.com\/share\//g)||[]).length,4);
+ const host=read('index.html');
+ for(const id of ['mini-bar-o2','mini-bar-stamina','mini-bar-temp','mini-bar-rad'])assert(eva.includes('id="'+id+'"'));
+ const css=read('simulator/web/src/styles/eva.css');assert(css.includes('inset:var(--eva-top) 0 var(--eva-bottom)'));assert(css.includes('html:not(.eva-touch-mode)'));
+ assert.match(read('js/integration.js'),/eva\.html\?v=mobile2/);
+ assert.equal((host.match(/data-post="https:\/\/www\.facebook\.com\/\d+\/posts\/\d+\//g)||[]).length,4);
+ assert.match(read('js/news.js'),/facebook\.com\/plugins\/post\.php/);assert.equal((host.match(/https:\/\/www\.facebook\.com\/share\//g)||[]).length,4);
  assert.equal((host.match(/value="ares"/g)||[]).length,2);
  for(const f of ['index.html','mars-explorer/index.html','simulator/web/eva.html','mission-archives/index.html'])assert.match(read(f),/js\/theme\.js/);
  // Theme persistence, all three modes, unknown fallback and cross-frame message validation.

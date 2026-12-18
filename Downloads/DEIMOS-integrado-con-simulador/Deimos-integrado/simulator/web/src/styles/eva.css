@@ -168,22 +168,56 @@ button:hover, select:hover { border-color: var(--accent); }
 .eva-primary-actions{display:grid;grid-template-columns:repeat(2,minmax(58px,1fr));gap:5px;max-width:185px}
 .eva-primary-actions button{padding:6px 5px;overflow-wrap:anywhere}
 .eva-more-actions{position:absolute;right:10px;bottom:118px;width:min(340px,calc(100% - 20px));max-height:calc(100% - 180px);overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px;transform:none}
-.eva-touch-mode #stats{top:8px;left:8px;width:40%;min-width:112px;max-width:235px;max-height:44%;padding:8px;transform:none}
-.eva-touch-mode #stats h1{font-size:.86rem}
-.eva-touch-mode #stats .bar{margin-top:6px}
-.eva-touch-mode #stats .bar .row{font-size:.68rem;gap:2px}
-.eva-touch-mode #stats .track{height:5px}
-.eva-touch-mode:not([data-eva-panel="stats"]) #stats>:not(h1):not(.bar){display:none}
-.eva-touch-mode[data-eva-panel="stats"] #stats{width:min(290px,calc(100% - 16px));max-height:calc(100% - 130px);top:60px;z-index:17}
-.eva-touch-mode #controls{display:none;transform:none}
-.eva-touch-mode[data-eva-panel="controls"] #controls:not([hidden]){display:grid;top:60px;bottom:auto;right:8px;width:min(290px,calc(100% - 16px));max-height:calc(100% - 185px);z-index:17}
-.eva-touch-mode #ui-restore{display:none}
-.eva-touch-mode #interaction{bottom:116px;font-size:.76rem;max-width:88%;width:max-content;text-align:center}
-.eva-touch-mode #toast{bottom:158px;width:max-content;max-width:88%;font-size:.8rem}
-.eva-touch-mode #event-banner{top:155px;max-width:90%;font-size:.75rem}
-#end .card{max-height:90%;overflow:auto}
-@media(max-height:420px){.eva-touch-mode #stats{max-height:38%}.eva-touch-mode #stats .bar{margin-top:3px}.eva-touch-mode #stats .track{height:3px}.eva-touch-mode #event-banner{top:58px;left:60%;max-width:56%}.eva-touch-mode #interaction{bottom:118px}}
 [data-dmx-theme="ares"]{--bg:#1b1411;--border:#936b50;--text:#fff1e0;--muted:#d8bfa8;--accent:#f3bd7c}
 [data-dmx-theme="ares"] :is(.panel,#toast,#end .card){background:rgba(51,33,24,var(--ui-opacity))}
 [data-dmx-theme="ares"] :is(button,select,.eva-touch button){background:#432c20;color:#fff1e0;border-color:#936b50}
 [data-dmx-theme="ares"] .eva-touch button.held{background:#78502e;border-color:#f3bd7c}
+
+/* EVA compact cockpit: separate display, telemetry and touch controls. */
+#eva-telemetry,.eva-mobile-heading,.eva-mobile-help{display:none}
+.eva-touch-mode{
+  --eva-top:58px; --eva-bottom:148px; --eva-surface:#111923;
+  --eva-control:#182534;
+}
+.eva-touch-mode[data-dmx-theme="ares"]{--eva-surface:#332118;--eva-control:#432c20}
+.eva-touch-mode #game,.eva-touch-mode #dust{inset:var(--eva-top) 0 var(--eva-bottom)}
+.eva-touch-mode #game{overflow:hidden}
+.eva-touch-mode #eva-telemetry{position:fixed;inset:0 0 auto;height:var(--eva-top);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px;padding:7px 9px;background:var(--eva-surface);border-bottom:1px solid var(--border);z-index:13}
+.eva-mini{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.eva-mini span{font-size:clamp(9px,2.8vw,12px);color:var(--muted);white-space:nowrap}
+.eva-mini strong{font-size:clamp(11px,3.2vw,14px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.eva-mini .track{height:4px;margin:0}
+.eva-mini.warn .fill{background:var(--warn)}.eva-mini.low .fill{background:var(--low)}
+.eva-touch-mode .eva-touch-top{inset:auto 0 98px;max-width:none;height:50px;display:grid;grid-template-columns:1fr 1fr .62fr .62fr;gap:6px;padding:3px 8px;background:var(--eva-surface);border-top:1px solid var(--border)}
+.eva-touch-mode .eva-touch-bottom{inset:auto 0 0;height:98px;align-items:center;padding:4px 8px;gap:8px;background:var(--eva-surface)}
+.eva-touch-mode .eva-primary-actions{flex:1;max-width:280px}
+.eva-touch-mode .eva-touch button{font-weight:600;border-radius:8px;background:var(--eva-control);border:1px solid var(--border)}
+.eva-touch-mode .eva-touch button[data-eva-action="E"]{background:var(--accent);color:#171313;border-color:var(--accent)}
+.eva-touch-mode .eva-touch button:active,.eva-touch-mode .eva-touch button.held,.eva-touch-mode .eva-touch button[aria-expanded="true"]{background:#245768;border-color:#65eaff;color:white}
+.eva-touch-mode :is(#stats,#controls,.eva-more-actions){display:none;position:fixed;inset:calc(var(--eva-top) + 5px) 7px calc(var(--eva-bottom) + 5px);width:auto;max-width:none;max-height:none;overflow:auto;transform:none!important;background:var(--eva-surface)!important;z-index:17;padding:12px;overscroll-behavior:contain}
+.eva-touch-mode[data-eva-panel="stats"] #stats{display:block!important}
+.eva-touch-mode[data-eva-panel="controls"] #controls,.eva-touch-mode[data-eva-panel="actions"] .eva-more-actions{display:grid!important;align-content:start}
+.eva-touch-mode #controls > .muted,.eva-touch-mode #controls #btn-ui-settings,.eva-touch-mode #controls #ui-settings,.eva-touch-mode #controls #btn-touch-mode[hidden],.eva-touch-mode #ui-restore{display:none!important}
+.eva-touch-mode .eva-mobile-heading{display:block;margin:0;color:var(--accent);font-size:1.1rem}
+.eva-touch-mode .eva-mobile-help{display:block;color:var(--muted);margin:0;font-size:.82rem;line-height:1.5}
+.eva-touch-mode #interaction{bottom:calc(var(--eva-bottom) + 7px);width:max-content;max-width:94%;text-align:center;font-size:.76rem;background:var(--eva-surface)}
+.eva-touch-mode #toast{bottom:calc(var(--eva-bottom) + 62px);width:max-content;max-width:94%;font-size:.76rem;background:var(--eva-surface)}
+.eva-touch-mode #event-banner{top:calc(var(--eva-top) + 5px);font-size:.73rem;max-width:94%}
+.eva-touch-mode #end .card{max-height:90%;overflow:auto}
+@media(max-width:820px),(pointer:coarse){
+ html:not(.eva-touch-mode) :is(#stats,#controls,#ui-restore){display:none!important}
+}
+@media(max-height:390px) and (min-width:450px){
+ .eva-touch-mode{--eva-top:48px;--eva-bottom:52px;--eva-side:142px}
+ .eva-touch-mode #game,.eva-touch-mode #dust{inset:var(--eva-top) var(--eva-side) var(--eva-bottom)}
+ .eva-touch-mode .eva-touch-top{bottom:0;height:52px;left:0;right:0}
+ .eva-touch-mode .eva-touch-bottom{inset:var(--eva-top) 0 var(--eva-bottom);height:auto;background:none;pointer-events:none;align-items:end;padding:5px}
+ .eva-touch-mode .eva-dpad,.eva-touch-mode .eva-primary-actions{background:var(--eva-surface);padding:2px;pointer-events:auto}
+ .eva-touch-mode .eva-primary-actions{flex:0 0 132px}
+ .eva-touch-mode #interaction{max-width:calc(100% - 286px)}
+}
+@media(max-width:340px){.eva-touch-mode .eva-dpad{grid-template-columns:repeat(3,40px)}.eva-touch-mode .eva-primary-actions button{font-size:11px}}
+
+.eva-touch-mode .eva-primary-actions button{min-width:0;white-space:normal;line-height:1.18}
+.eva-touch-mode #controls button{min-height:44px}
+.eva-touch-mode #error{left:8px;right:8px;bottom:calc(var(--eva-bottom) + 8px);max-width:none}

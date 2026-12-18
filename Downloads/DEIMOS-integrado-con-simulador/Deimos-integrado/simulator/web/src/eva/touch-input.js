@@ -23,6 +23,7 @@ export function createEvaInput(doc=document, win=window){
     root.dataset.evaPanel=panel;
     more.hidden=panel!=='actions';
     ui.querySelectorAll('[data-eva-panel]').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.evaPanel===panel)));
+    state.clear();
     if(panel==='stats'||panel==='controls'){
       const checkbox=doc.getElementById('ui-'+panel+'-visible');
       if(checkbox&&!checkbox.checked){checkbox.checked=true;checkbox.dispatchEvent(new Event('change'))}
@@ -50,7 +51,7 @@ export function createEvaInput(doc=document, win=window){
   ui.addEventListener('click',e=>{
     const action=e.target.closest('[data-eva-action]'), choice=e.target.closest('[data-eva-panel]');
     if(choice)setPanel(choice.dataset.evaPanel);
-    if(action){state.press(action.dataset.evaAction);if(more.contains(action))setPanel('actions')}
+    if(action){if(more.contains(action))setPanel('actions');state.press(action.dataset.evaAction)}
   });
   win.addEventListener('blur',cleanup);
   doc.addEventListener('visibilitychange',()=>{if(doc.hidden)cleanup()});

@@ -24,9 +24,9 @@
   function loadArchive(){if(archiveFrame)return; archiveFrame=document.createElement('iframe'); archiveFrame.className='integration-frame archive-frame'; archiveFrame.title='Interactive Mars mission archives'; archiveFrame.src='./mission-archives/index.html'; archiveMount.append(archiveFrame);}
   let simFrame;
   const simBar=document.createElement('div'); simBar.className='integration-toolbar';
-  simBar.innerHTML='<button class="dmx-btn dmx-btn--ghost" id="sim-reload">Reload simulator</button><button class="dmx-btn dmx-btn--ghost" id="sim-fullscreen">Full screen</button><a class="dmx-btn dmx-btn--ghost" href="./simulator/web/eva.html" target="_blank" rel="noopener">Open separately</a><span> EVA training · independent simulation</span>';
+  simBar.innerHTML='<button class="dmx-btn dmx-btn--ghost" id="sim-reload">Reload simulator</button><button class="dmx-btn dmx-btn--ghost" id="sim-fullscreen">Full screen</button><a class="dmx-btn dmx-btn--ghost" href="./simulator/web/eva.html?v=mobile2" target="_blank" rel="noopener">Open separately</a><span> EVA training · independent simulation</span>';
   simMount.before(simBar);
-  function loadSim(){if(simFrame)return; simFrame=document.createElement('iframe'); simFrame.className='integration-frame sim-frame'; simFrame.title='EVA Mars survival simulator'; simFrame.allowFullscreen=true; simFrame.src='./simulator/web/eva.html'; simMount.append(simFrame);}
+  function loadSim(){if(simFrame)return; simFrame=document.createElement('iframe'); simFrame.className='integration-frame sim-frame'; simFrame.title='EVA Mars survival simulator'; simFrame.allowFullscreen=true; simFrame.src='./simulator/web/eva.html?v=mobile2'; simMount.append(simFrame);}
   $('sim-reload').onclick=()=>{simFrame?.remove();simFrame=null;loadSim();};
   $('sim-fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else simMount.requestFullscreen?.().catch(()=>{});};
   window.addEventListener('message',e=>{if(e.origin===location.origin && e.source===simFrame?.contentWindow && e.data?.type==='deimos:eva-back') api.navigateTo('mars-explorer');});
