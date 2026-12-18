@@ -14,7 +14,8 @@
     "mars-explorer": "Mars Explorer",
     "survival-simulator": "Survival Simulator",
     "mission-archives": "Mission Archives",
-    "about-mission": "About Mission"
+    "about-mission": "About Mission",
+    "our-team": "About us"
   };
 
   // Stable mount points for external modules. Do not rename these IDs.
