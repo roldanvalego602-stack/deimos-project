@@ -1,5 +1,5 @@
 # Fase 6 — Autoría, licencias y procedencia
-Fecha: 18 de diciembre de 2026. Alcance: demostración educativa web de DEIMOS, no la venta de un producto ni la modificación de la entrega original al hackathon.
+Fecha: 18 de diciembre de 2026; actualización: 19 de diciembre de 2026. Alcance: demostración educativa web de DEIMOS, no la venta de un producto ni la modificación de la entrega original al hackathon.
 
 ## Autorizaciones registradas
 Diego, líder del proyecto, confirmó expresamente que los seis integrantes aprobaron la publicación de sus nombres y contribuciones en deimos.quorumhex.com, que existe autorización de los autores de las seis fotos (incluida la versión editada) y que la demostración será gratuita, independiente y sin publicidad ni promoción comercial. Se registra su declaración, sin adjuntar permisos personales al repositorio ni afirmar que se han verificado documentos individuales. Conservar las autorizaciones en privado. No se agregan fotos adicionales de terceros.
@@ -14,9 +14,10 @@ Diego, líder del proyecto, confirmó expresamente que los seis integrantes apro
 | Noticias | Cuatro enlaces/embeds originales de Facebook | Mantener publicación original y atribución; no descargar ni redistribuir contenido de terceros. Si una publicación deja de ser pública, conservar solo enlace o retirar. |
 | CesiumJS 1.146.0 | Apache-2.0 y avisos de dependencias incluidos en distribución | Conservar LICENSE.md y ThirdParty*.json. |
 | Phaser 3.80.1, Leaflet 1.9.4, Chart.js 4.4.1 | MIT, BSD-2-Clause y MIT; versiones según archivos y documentación del simulador | Conservar licencias locales; verificar avisos de subdependencias en las actualizaciones. |
-| Cesium Mars | Cesium ion asset 3644333, servicio remoto (no se descarga ni se empaqueta un espejo de los tiles) | Condicionado al plan y a las condiciones de contenido. Confirmar con Cesium que la cuenta permite la demo interactiva pública y revisar crédito exacto del asset y cuotas. El token limitado no es una licencia. |
+| Cesium Mars | Cesium ion asset 3644333, servicio remoto (no se descarga ni se empaqueta un espejo de los tiles) | Condicionado al plan y a las condiciones de contenido. Consulta enviada por Diego a Cesium el 19 de diciembre de 2026; pendiente de respuesta sobre demo interactiva pública, plan y atribución. Revisar cuotas. El token limitado no es una licencia. |
 | MOLA | NASA PDS / MOLA Science Team, megt00n090hb v1.1, D. E. Smith y M. N. Hughes (2026); etiqueta XML y hash conservados, celdas copiadas sin pérdida | Archivo público identificado. Mantener etiqueta, atribución y restricciones específicas que indique el archivo. |
-| Mars Trek | Mars_MGS_MOLA_ClrShade_merge_global_463m, Mars_Viking_MDIM21_ClrMosaic_global_232m, CTX_beta01_uncontrolled_5m_Caltech | Streaming; conservar créditos por capa. Verificar términos/metadata de las tres capas exactas, en particular beta01: el permiso de Murray Lab consultado identifica V01, no necesariamente beta01. Si no se confirma, cambiar a fuente autorizada o desactivar la capa CTX antes de publicar. |
+| Mars Trek | Mars_MGS_MOLA_ClrShade_merge_global_463m, Mars_Viking_MDIM21_ClrMosaic_global_232m | Streaming; conservar créditos por capa. Verificar términos/metadata de las dos capas exactas. |
+| Mosaico CTX independiente (beta01) | Retirado por decisión de Diego el 19 de diciembre de 2026: sin botón, proveedor de teselas, comando de voz ni referencia pública activa | No requiere confirmación de derechos para esa capa retirada. No altera la composición ni los créditos de Cesium Mars. |
 | RAD | NASA CDAWeb MSL_RAD_OBS-L2; CSV conserva cabeceras y reglas de uso, PI D. Hassler, SwRI Boulder; observaciones históricas calibradas | Crédito explícito en mapa y fuentes; cotejar condiciones específicas de redistribución del CSV si se requieren. No es un pronóstico. |
 | Datos EVA | DEM de prueba generado, recursos y parámetros modelados; referencia bibliográfica Hassler et al. (2014) | No presentar datos simulados como mediciones ni atribuirlos como un conjunto de datos de NASA. |
 | Archivo de misiones | Narrativa y dibujos SVG del proyecto; hechos de divulgación | Mantener redacción propia, no copiar bloques o imágenes de terceros. |
@@ -27,11 +28,12 @@ Diego, líder del proyecto, confirmó expresamente que los seis integrantes apro
 - Cesium ion: https://cesium.com/legal/terms-of-service/ (2.2, 2.2.3 y términos de terceros), https://cesium.com/platform/cesium-ion/pricing/ — plan personal no comercial, sujeto a restricciones; no asumir permiso por ser gratuito ni por haber funcionado.
 - NASA PDS MOLA: https://pds-geosciences.wustl.edu/missions/mgs/megdr.html
 - Mars Trek: https://trek.nasa.gov/tiles/apidoc/trekAPI.html?body=mars
-- Murray Lab: https://murray-lab.caltech.edu/CTX/index.html — cita del mosaico y autorización explícita para V01.
+- Murray Lab: https://murray-lab.caltech.edu/CTX/index.html — antecedente de la decisión de retirar la capa independiente beta01; no se sirve ese mosaico por separado.
 - NASA RAD: https://cdaweb.gsfc.nasa.gov/ ; instrumento https://doi.org/10.1007/s11214-012-9913-1 ; las cabeceras del CSV contienen el crédito requerido y reglas de uso.
 - Simulador: simulator/docs/fuentes.md y simulator/docs/supuestos.md.
 
 ## Cambios y aceptación
+- Actualización del 19 de diciembre: eliminada la capa CTX independiente y sus controles, traducciones y carga remota. Se mantienen superficie natural, MOLA, Viking y RAD. Se conservan todos los avisos del proveedor del globo. La solicitud de confirmación a Cesium fue enviada por Diego; no se ha recibido una respuesta en esta revisión.
 - Evidencia en entorno de revisión: 13 suites Node (incluida rights.cjs), 5 pruebas Python, smoke EVA y preview de 436 archivos. El raster MOLA original no está presente en este entorno; la prueba de división y hash usa fixture y la vista previa indica que no hay elevación MOLA. No se verificaron sesiones externas con credenciales reales ni el renderizado de créditos en dispositivos.
 Créditos públicos bilingües, enlaces de archivo y licencias, distinción entre datos observados/simulados, reconocimiento específico a RAD, créditos de capas y aviso de independencia. El build exige también DEIMOS_RIGHTS_APPROVED=1 en producción. No se incluye esa variable en preview ni se configuran Cloudflare/DNS aquí. Esta validación es declarativa, no una verificación automatizada de derechos.
 

@@ -39,17 +39,7 @@ function enableScientificLayers(viewer, tileset) {
             resolution: "232 m/pixel",
             credit: "NASA Mars Trek / Viking Orbiters",
             maximumLevel: 7
-        },
-        ctx: {
-    id: "CTX_beta01_uncontrolled_5m_Caltech",
-    name: "CTX Global Mosaic",
-    mission: "Mars Reconnaissance Orbiter",
-    instrument: "Context Camera",
-    description: "High-resolution optical imagery.",
-    resolution: "5 m/pixel",
-    credit: "NASA Mars Trek / Murray Lab, Caltech / NASA/JPL-Caltech/MSSS",
-    maximumLevel: 11
-}
+        }
     };
 
 
