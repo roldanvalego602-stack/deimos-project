@@ -109,3 +109,7 @@ Consultar [CREDITOS.md](CREDITOS.md) y [FASE6-PRELANZAMIENTO.md](FASE6-PRELANZAM
 ## Infraestructura y operación — Fase 7
 
 Ver [FASE7-PRELANZAMIENTO.md](FASE7-PRELANZAMIENTO.md). Ejecutar `python3 scripts/release.py --preview` para pruebas, compilación y verificación local automática; no despliega. La publicación requiere cerrar fase 6, un árbol Git limpio, `DEIMOS_RELEASE_COMMIT` igual al SHA aprobado, token de navegador y ambas aprobaciones. No conectar a producción todavía. Tras la publicación autorizada, `python3 scripts/check_live.py --commit SHA_COMPLETO` comprueba el dominio y la versión sin imprimir credenciales. Mantener constancia del ID de versión de Cloudflare para rollback.
+
+## Cierre y lanzamiento — Fase 8
+
+Ver [FASE8-LANZAMIENTO.md](FASE8-LANZAMIENTO.md) para estado y lista GO/NO-GO. La validación local de fase 7 y disponibilidad MOLA se confirmaron por Diego. Las fuentes exactas de MOLA visual, Viking y RAD se documentaron. El lanzamiento sigue bloqueado por confirmación de Cesium y revisión de licencia/referencias de la entrega original de Space Apps; no activar las aprobaciones ni el dominio hasta que se resuelvan y se revise el commit final.

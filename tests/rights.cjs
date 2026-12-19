@@ -9,7 +9,7 @@ const section = html.match(/<section class="dmx-creditos-fuentes"[\s\S]*?<\/sect
 const context = {window:{}};
 vm.runInNewContext(read('js/i18n-dictionary.js'), context);
 const dictionary = context.window.DEIMOS_TRANSLATIONS['en-es'];
-for(const text of ['Scientific data and imagery','Software licenses','Project authorship and media','Original PDS archive','Mars Trek catalog','RAD instrument reference','Space Apps terms']) {
+for(const text of ['Scientific data and imagery','Software licenses','Project authorship and media','Original PDS archive','Mars Trek catalog','USGS MOLA shaded relief','USGS Viking colorized mosaic','RAD dataset record','RAD instrument reference','Space Apps terms']) {
   assert.ok(section.includes(text),text);
   assert.ok(dictionary[text],text);
 }
@@ -26,7 +26,7 @@ assert.match(section,/Cesium ion service terms/);
 assert.match(read('mars-explorer/js/radiation.js'),/Dr\. Don Hassler/);
 assert.match(read('mars-explorer/data/rad/radiation.csv'),/ACKNOWLEDGEMENT\s+Please acknowledge the RAD Principal Investigator Dr\. Hassler/);
 const layers=read('mars-explorer/js/layers.js');
-for(const name of ['MGS MOLA Science Team','Viking Orbiters']) assert.ok(layers.includes(name),name);
+for(const name of ['MGS MOLA Science Team','Viking Orbiters','NASA Ames','USGS Astrogeology']) assert.ok(layers.includes(name),name);
 assert.match(layers,/credit: dataset\.credit/);
 const mapHtml = read('mars-explorer/index.html');
 assert.deepEqual([...mapHtml.matchAll(/data-layer="([^"]+)"/g)].map(match=>match[1]), ['base','topography','optical','radiation']);

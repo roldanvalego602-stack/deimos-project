@@ -40,7 +40,7 @@ La dirección confirmó autorización de los autores de las seis fotografías pu
 Un agradecimiento especial a Pink Floyd por «Time», que acompañó las horas de trabajo de ORBITRON V2 y se convirtió en la banda sonora del desarrollo de DEIMOS. Este reconocimiento es un agradecimiento; no se reproduce música ni se implica afiliación o patrocinio.
 
 ## Fuentes y software
-- Mars Explorer: NASA Mars Trek y datos científicos citados dentro de los módulos; CesiumJS y Cesium ion para visualización. Mantener los créditos de proveedor que muestra Cesium.
+- Mars Explorer: NASA Mars Trek, USGS Astrogeology (MOLA visual y mosaico Viking coloreado con NASA Ames), NASA CDAWeb/RAD y datos científicos citados dentro de los módulos; CesiumJS y Cesium ion para visualización. Mantener los créditos de proveedor que muestra Cesium.
 - Simulador EVA: referencias y supuestos en `simulator/docs/fuentes.md` y `docs/supuestos.md` dentro del proyecto integrado. Los materiales y escenarios de prueba no representan depósitos científicos confirmados.
 - Imagen ilustrativa de Marte: `assets/mars.png` es generada, no una imagen oficial de NASA.
 - CesiumJS, Phaser, Leaflet y Chart.js: conservar sus licencias distribuidas con el código.

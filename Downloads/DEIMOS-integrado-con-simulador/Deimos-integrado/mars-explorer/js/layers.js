@@ -26,7 +26,7 @@ function enableScientificLayers(viewer, tileset) {
             instrument: "Mars Orbiter Laser Altimeter",
             description: "Color representation of Martian relief.",
             resolution: "463 m/pixel",
-            credit: "NASA Mars Trek / MGS MOLA Science Team",
+            credit: "NASA Mars Trek / MGS MOLA Science Team / USGS Astrogeology",
             maximumLevel: 6
         },
 
@@ -37,7 +37,7 @@ function enableScientificLayers(viewer, tileset) {
             instrument: "Visual Imaging System",
             description: "Global optical imagery of the Martian surface.",
             resolution: "232 m/pixel",
-            credit: "NASA Mars Trek / Viking Orbiters",
+            credit: "NASA Mars Trek / Viking Orbiters / NASA Ames / USGS Astrogeology",
             maximumLevel: 7
         }
     };

@@ -1,5 +1,5 @@
 # Fase 7 — Preparación de infraestructura y operación
-Fecha: 19 de diciembre de 2026. Estado: preparado para revisión; **no autorizado para publicar**. Cesium ion y la revisión externa de fase 6 siguen pendientes. No se ha cambiado Cloudflare, DNS, main ni ningún servicio de quorumhex.com.
+Fecha: 19 de diciembre de 2026. Estado: validación local confirmada por Diego; **no autorizado para publicar**. Cesium ion y la revisión externa de fase 6 siguen pendientes. No se ha cambiado Cloudflare, DNS, main ni ningún servicio de quorumhex.com.
 
 ## Candidato y comprobaciones
 - `python3 scripts/release.py --preview`: ejecuta todas las suites, compila únicamente preview-dist y verifica el contenido. No despliega; permite ausencia de raster original en preview. `scripts/build.py --preview` sigue disponible para vista rápida.
@@ -25,6 +25,7 @@ Registrar SHA Git, ID de versión Cloudflare, fecha, responsable, resultado de c
 Vigilar disponibilidad, errores de carga WebGL/servicios, límites y cambios de términos de Cesium, enlaces de noticias, certificados y compatibilidad; revisar después de cambios y de forma periódica. No incorporar telemetría nueva ni almacenar datos personales para esta fase.
 
 ## Evidencia y limitaciones
+- Diego confirmó que funcionan las pruebas locales de fase 7 y que release.json indica mola_available: true en su equipo. Es confirmación del usuario, no ejecución remota independiente ni validación del servidor público.
 - 13 suites Node, 9 pruebas Python (incluyen aprobación vinculada a commit, fuentes no rastreadas, metadata/paquete y smoke HTTPS simulado), smoke EVA y preflight real de preview.
 - Sin el raster MOLA íntegro en el espejo de revisión, no se certifica la distribución de producción completa. Validar de nuevo en el clon de Diego, con el raster y un token de revisión. No se ha ejecutado Wrangler ni solicitado el dominio; sin despliegue no se verifican cabeceras de Cloudflare, DNS, TLS, 404 remoto, cuotas ni respuesta real del mapa.
 - Pendiente para GO: fase 6 cerrada, revisión humana de accesibilidad y atribuciones, candidato completo en el clon autorizado, prueba de navegadores y autorización explícita para publicar.
