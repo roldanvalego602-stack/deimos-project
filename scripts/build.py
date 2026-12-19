@@ -15,7 +15,7 @@ PUBLIC_DIRS = (
     "mission-archives", "simulator/web",
 )
 REQUIRED = (
-    "index.html", "assets/logo.png", "assets/mars.png", "css/styles.css",
+    "index.html", "404.html", "assets/logo.png", "assets/mars.png", "css/styles.css",
     "js/theme.js", "js/navigation.js", "js/integration.js",
     "js/accessibility.js", "css/accessibility.css", "js/reading.js", "mars-explorer/js/locations.js",
     "js/i18n.js", "js/i18n-dictionary.js", "mars-explorer/data/rad/radiation.csv",
@@ -120,7 +120,7 @@ def prepare_mola(source, staged, preview):
     (dest / "manifest.json").write_text(json.dumps({**spec, "available": available}) + "\n", encoding="utf-8")
 
 
-def build(source, output, token, approved, preview=False, rights_approved=False):
+def build(source, output, token, approved, preview=False, rights_approved=False, revision=None):
     if not preview and (not approved or not token):
         raise ValueError("Release blocked: confirm team authorization and configure a new restricted Cesium browser token.")
     if not preview and not rights_approved:
@@ -136,7 +136,7 @@ def build(source, output, token, approved, preview=False, rights_approved=False)
     with tempfile.TemporaryDirectory(prefix="deimos-build-", dir=output.parent) as tmp:
         staged = Path(tmp) / "site"
         staged.mkdir()
-        for relative in ("index.html", "mars-explorer/index.html", "mars-explorer/data/rad/radiation.csv"):
+        for relative in ("index.html", "404.html", "mars-explorer/index.html", "mars-explorer/data/rad/radiation.csv"):
             copy_asset(source / relative, staged / relative)
         for folder in PUBLIC_DIRS:
             directory = source / folder
@@ -165,6 +165,16 @@ def build(source, output, token, approved, preview=False, rights_approved=False)
                 stream.write("  X-Robots-Tag: noindex, nofollow\n")
         with (staged / "_headers").open("a", encoding="utf-8") as stream:
             stream.write("\n/mars-explorer/js/ion-config.js\n  ! Cache-Control\n  Cache-Control: no-store\n")
+        if revision is not None and (len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision)):
+            raise ValueError("Invalid release revision.")
+        (staged / "release.json").write_text(json.dumps({
+            "schema": 1, "project": "DEIMOS PROJECT",
+            "mode": "preview" if preview else "production",
+            "commit": revision,
+            "mola_available": json.loads((staged / "mars-explorer/data/mola/manifest.json").read_text())["available"],
+        }, indent=2) + "\n", encoding="utf-8")
+        with (staged / "_headers").open("a", encoding="utf-8") as stream:
+            stream.write("\n/release.json\n  ! Cache-Control\n  Cache-Control: no-store\n")
         if output.exists():
             shutil.rmtree(output)
         staged.rename(output)
@@ -174,8 +184,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--preview", action="store_true", help="Local review without team approval; output is preview-dist, never dist.")
     args = parser.parse_args()
+    if not args.preview:
+        parser.exit(1, "Production requires scripts/release.py --production (commit-bound approval).\n")
     try:
-        build(SOURCE, ROOT / ("preview-dist" if args.preview else "dist"),
+        build(SOURCE, ROOT / "preview-dist",
               os.environ.get("DEIMOS_ION_TOKEN", "").strip(),
               os.environ.get("DEIMOS_RELEASE_APPROVED") == "1", args.preview,
               rights_approved=os.environ.get("DEIMOS_RIGHTS_APPROVED") == "1")

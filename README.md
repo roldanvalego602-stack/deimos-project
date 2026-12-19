@@ -23,7 +23,7 @@ Revisar navegación entre Mission Control, Mars Explorer, EVA, Mission Archives 
 - Rama preparada: `feature/deimos-deploy` (mantener main sin cambios hasta revisión).
 - Aplicación independiente: `deimos-project`
 - Directorio raíz: `/`
-- Comando de compilación: `python3 scripts/build.py`
+- Comando de compilación: `python3 scripts/release.py --production`
 - Comando de implementación: `npx wrangler deploy`
 - Salida estática: `dist/`, indicada en wrangler.jsonc.
 
@@ -31,11 +31,11 @@ Antes de conectar la rama a producción:
 
 1. Confirmar atribución individual con ORBITRON V2 y derechos de recursos de terceros.
 2. Revocar los tokens históricos personalizados publicados que ya no se usen; si el anterior es el predeterminado, no usarlo en producción (Cesium indica que no se puede eliminar ni modificar). Crear un token de Cesium dedicado de solo lectura (`assets:read`), con acceso al recurso Mars 3D (ID 3644333) y a cualquier otro recurso realmente necesario; limitar URL a https://deimos.quorumhex.com (y localhost durante pruebas, si hace falta). Revisar límites de uso de la cuenta. No proporcionar tokens administrativos.
-3. En Cloudflare, agregar las variables **de compilación** `DEIMOS_ION_TOKEN` (nuevo valor) y `DEIMOS_RELEASE_APPROVED=1` y `DEIMOS_RIGHTS_APPROVED=1` solamente tras la revisión y confirmación de derechos externos de la fase 6. No imprimir ni publicar el valor en el repositorio.
+3. En Cloudflare, agregar las variables **de compilación** `DEIMOS_ION_TOKEN` (nuevo valor) y `DEIMOS_RELEASE_APPROVED=1` y `DEIMOS_RIGHTS_APPROVED=1`, y `DEIMOS_RELEASE_COMMIT` (SHA completo del commit revisado) solamente tras la revisión y confirmación de derechos externos de la fase 6. No imprimir ni publicar el valor en el repositorio.
 4. Tras una implementación exitosa, abrir Dominios y rutas del Worker independiente y agregar el dominio personalizado `deimos.quorumhex.com`. No modificar el Worker comercial de quorumhex.com.
 5. Verificar HTTPS, navegación, datos y licencias desplegadas.
 
-La compilación de producción se bloquea si falta aprobación, token o el raster original MOLA íntegro. Los dominios de workers.dev y vistas previas están desactivados en la configuración de Wrangler; ninguna ruta está declarada aún. El modo local usa `preview-dist` y no es el directorio de producción.
+La compilación de producción se bloquea si falta aprobación del commit exacto, token o el raster original MOLA íntegro. El CLI de build.py es únicamente para preview; para producción se usa release.py. Los dominios de workers.dev y vistas previas están desactivados en la configuración de Wrangler; ninguna ruta está declarada aún. El modo local usa `preview-dist` y no es el directorio de producción.
 
 ## Alcance de compilación
 
@@ -75,7 +75,7 @@ Pruebas: `node tests/mola.cjs`, `node tests/map-startup.cjs`, `python3 -m unitte
 
 ## Sobre nosotros — ORBITRON V2
 
-La vista `#our-team` reúne los créditos, contribuciones del equipo, fotografías del proceso y agradecimientos. Se incorporaron los seis perfiles y sus aportaciones; quedan pendientes la revisión final del equipo, las fotografías originales autorizadas y los agradecimientos externos. Añadir únicamente material original autorizado en `assets/team/` del sitio integrado, registrar perfiles, fotos y reconocimientos en `js/team-data.js`, traducir los textos nuevos en `js/i18n-dictionary.js` y actualizar `CREDITOS.md`. No subir imágenes de personas sin su permiso ni credenciales visibles en capturas. Ejecutar `node tests/team.cjs` y comprobar la galería en ambos idiomas.
+La vista `#our-team` reúne los créditos, contribuciones del equipo, fotografías del proceso y agradecimientos. Se incorporaron los seis perfiles y sus aportaciones; la autorización del equipo y de las seis fotografías fue confirmada por Diego el 18 de diciembre de 2026. Añadir únicamente material original autorizado en `assets/team/` del sitio integrado, registrar perfiles, fotos y reconocimientos en `js/team-data.js`, traducir los textos nuevos en `js/i18n-dictionary.js` y actualizar `CREDITOS.md`. No subir imágenes de personas sin su permiso ni credenciales visibles en capturas. Ejecutar `node tests/team.cjs` y comprobar la galería en ambos idiomas.
 
 ## Interfaz adaptable y tema Ares
 
@@ -105,3 +105,7 @@ En Accesibilidad: tonos neutro y ámbar, menos efectos decorativos, patrones/sí
 ## Autoría, licencias y procedencia — Fase 6
 
 Consultar [CREDITOS.md](CREDITOS.md) y [FASE6-PRELANZAMIENTO.md](FASE6-PRELANZAMIENTO.md). Producción exige además `DEIMOS_RIGHTS_APPROVED=1`, solo cuando se haya verificado el alcance del servicio Cesium ion para la demo pública, los derechos de las capas exactas y los demás requisitos del inventario. La compilación de vista previa no requiere este indicador. Los créditos y las licencias están disponibles en Acerca de la misión.
+
+## Infraestructura y operación — Fase 7
+
+Ver [FASE7-PRELANZAMIENTO.md](FASE7-PRELANZAMIENTO.md). Ejecutar `python3 scripts/release.py --preview` para pruebas, compilación y verificación local automática; no despliega. La publicación requiere cerrar fase 6, un árbol Git limpio, `DEIMOS_RELEASE_COMMIT` igual al SHA aprobado, token de navegador y ambas aprobaciones. No conectar a producción todavía. Tras la publicación autorizada, `python3 scripts/check_live.py --commit SHA_COMPLETO` comprueba el dominio y la versión sin imprimir credenciales. Mantener constancia del ID de versión de Cloudflare para rollback.
